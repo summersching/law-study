@@ -1,0 +1,18 @@
+{
+  "id": "lawstudy",
+  "name": "法律學習",
+  "short_name": "法律學習",
+  "description": "用漫畫案例學台灣的法律：條文原文配白話、圖解、比較表、技巧、練習題。免費、沒有廣告、可以離線讀。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffd43b",
+  "theme_color": "#ffd43b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

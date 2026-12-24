@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>法律學習</title>
+<meta name="description" content="用漫畫案例學台灣的法律：條文原文配白話、圖解、比較表、技巧、練習題。">
+<meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
+<script src="lock_config.js"></script>
+<script src="lock.js?v=3"></script>
+<script src="prefs.js?v=3"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="ui.css?v=3">
+<link rel="stylesheet" href="law.css?v=3">
+</head>
+<body data-sj="amber">
+<header><div class="wrap">
+  <a class="home" href="https://summersching.github.io/tour-exam/">我的基地</a>
+  <h1>法律學習</h1>
+  <p>台灣的法律，從一個案子開始學。</p>
+</div></header>
+<main id="main"></main>
+<footer><div class="wrap">
+  <p>這裡的內容是學習用，不是法律意見。遇到自己的案子，請找律師或法律扶助。</p>
+  <p>條文都是台灣現行的法律，引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>。案例、白話、圖和題目都是自己寫、自己畫的，人物和情節是虛構的。</p>
+  <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
+  <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
+</div></footer>
+<script src="law_text.js?v=3"></script>
+<script src="terms.js?v=3"></script>
+<script src="cast.js?v=3"></script>
+<script src="figs.js?v=3"></script>
+<script src="blocks.js?v=3"></script>
+<script src="sheet.js?v=3"></script>
+<script src="jy_intro.js?v=3"></script>
+<script src="store.js?v=3"></script>
+<script src="pwa.js?v=3" defer></script>
+<script>
+/* index.html — 首頁：獬獬打招呼、開始／接著讀、書架（13 科）、每日一則
+   寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */
+(function () {
+  'use strict';
+  var B = window.BLK, K = window.CAST, S = window.STORE, JY = window.JY;
+  /* 書名、書背顏色、高度、這一科講什麼、生活例子 */
+  var BOOK = [
+    { n: '法學入門', k: '#fff', h: 178, go: '講義.html' },
+    { n: '刑法', k: '#ff8f80', h: 126, d: '怎樣算犯罪、會怎麼罰。', e: '偷東西、打傷人、喝酒開車。' },
+    { n: '刑事訴訟法', k: '#ffb98f', h: 162, d: '警察、檢察官和法院怎麼辦案，被告有哪些權利。', e: '被警察問話時，可不可以不說話？' },
+    { n: '民法', k: '#8fe3c4', h: 138, d: '人和人之間的事：契約、賠償、財產、結婚、繼承。', e: '搬走了，房東不還押金。' },
+    { n: '民事訴訟法', k: '#c8f0a8', h: 168, d: '人和人的糾紛，怎麼打官司。', e: '朋友借錢不還，要怎麼告？' },
+    { n: '憲法', k: '#cdb8ff', h: 130, d: '國家怎麼組成，人民有哪些基本權利。', e: '政府可以限制我說話嗎？' },
+    { n: '行政法', k: '#9fcbff', h: 150, d: '政府做決定要守哪些規則，不服可以怎麼辦。', e: '收到罰單，覺得開錯了。' },
+    { n: '商事法', k: '#ffc48a', h: 142, d: '公司、保險、證券、票據。', e: '買了保險，出事卻不理賠。' },
+    { n: '強制執行法', k: '#ffa3bd', h: 168, d: '官司打贏之後，怎麼真的拿到錢。', e: '對方輸了還是不還，可以查封他的財產嗎？' },
+    { n: '法律倫理', k: '#bfe8f5', h: 150, d: '律師、法官、檢察官該守的規矩。', e: '一個律師可以同時幫吵架的兩邊嗎？' },
+    { n: '國際公私法', k: '#a9e6b0', h: 170, d: '國際公法是國家和國家之間的規則；國際私法是跨國的事，要用哪一國的法律。', e: '和外國人結婚，財產照哪一國的規定？' },
+    { n: '法學英文', k: '#e6d9ff', h: 148, d: '律師、司法官第一試會考的法律英文。', e: 'contract 是契約，crime 是犯罪。' },
+    { n: '選試科目', k: '#ffe9a8', h: 158, d: '律師第二試要從四科選一科：智慧財產法、勞動社會法、財稅法、海商法與海洋法。', e: '勞動社會法會講加班費、特休、資遣，生活裡最常用到，所以先寫這一科。' }
+  ];
+
+  /* ---- 打招呼、開始／接著讀 ---- */
+  function hello() {
+    var last = S.get('law_last', null), x = last && S.find(last.ch), z = x && S.SEC.filter(function (s) { return s.k === last.s; })[0];
+    var first = JY.intro.ch.filter(function (c) { return c.sec; })[0], stamp = S.getIn('law_stamp', 'intro-' + first.no, null);
+    var t, go, bt, f = 'smile', p = 'sit';
+    if (z && !(stamp && z.k === 'prac')) { t = '你回來啦！上次讀到「' + z.t + '」，我幫你夾了書籤。'; go = x.id + '/' + z.k; bt = '接著讀：' + x.c.t; f = 'happy'; p = 'book'; }
+    else if (stamp) { t = '第 1 個案子結案了，辛苦你！新的案子還在調查，先翻翻每日一則吧。'; go = 'intro-1'; bt = '再讀一次第 1 章'; f = 'happy'; p = 'stamp'; }
+    else { t = '我是獬獬，唸起來跟「謝謝」一樣。傳說裡，我的祖先獬豸會用角頂理虧的人。今天要辦哪個案子？'; go = 'intro-1'; bt = '開始辦第 1 個案子'; }
+    return '<div class="hello">' + K.xie({ f: f, p: p }) + '<p class="bal">' + B.rich(t) + '</p></div><a class="go wide" href="講義.html#' + go + '">' + B.esc(bt) + '</a>';
+  }
+
+  /* ---- 書架 ---- */
+  function shelf(from, to, extra) {
+    return '<div class="shelf">' + BOOK.slice(from, to).map(function (b, i) {
+      var st = ' style="--h:' + b.h + 'px;--k:' + b.k + '"';
+      return b.go ? '<a class="bk on" href="' + b.go + '"' + st + '>' + b.n + '</a>' : '<button type="button" class="bk" data-bk="' + (from + i) + '"' + st + '>' + b.n + '</button>';
+    }).join('') + (extra || '') + '</div>';
+  }
+
+  /* ---- 每日一則：五種輪流，照日期換 ---- */
+  var POOL = [], all = JY.intro.ch.filter(function (c) { return c.sec; });
+  function each(t, f) { all.forEach(function (c) { Object.keys(c.sec).forEach(function (k) { c.sec[k].forEach(function (b) { if (b.t === t) f(b); }); }); }); }
+  var tips = [], funs = [], myths = [];
+  each('tip', function (b) { tips.push({ k: '技巧', c: 'purple', h: B.rich(b.h), x: '<p>' + B.rich(b.x) + '</p>' + b.eg.slice(0, 1).map(function (s) { return '<div class="eg"><i>例</i><span>' + B.rich(s) + '</span></div>'; }).join('') }); });
+  each('fun', function (b) { b.l.forEach(function (s) { funs.push({ k: '冷知識', c: 'blue', x: '<p>' + B.rich(s) + '</p>' }); }); });
+  each('myth', function (b) { b.l.forEach(function (r) { myths.push({ k: '迷思', c: 'coral', h: '「' + B.rich(r[0]) + '」？', x: '<p>' + B.rich(r[1]) + '</p>' }); }); });
+  var laws = Object.keys(window.LAW_TEXT).map(function (id) { var a = window.LAW_TEXT[id]; return { k: '條文', c: a.law === 'crim' ? 'coral' : 'teal', h: B.cite(id) + '：' + B.esc(a.t), x: '<p>' + B.rich(a.p[0].zh) + '</p>', law: id }; });
+  var words = Object.keys(window.TERMS).map(function (w) { return { k: '用語', c: 'amber', h: B.esc(w), x: '<p>' + B.rich(window.TERMS[w]) + '</p>' }; });
+  POOL = [laws, myths, words, tips, funs].filter(function (l) { return l.length; });
+  var now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), step = 0;
+  function pick() { var n = day + step, g = POOL[n % POOL.length]; return g[Math.floor(n / POOL.length) % g.length]; }
+  function daily() {
+    var d = pick();
+    return '<div class="card daily" data-c="' + d.c + '"><span class="kind">' + d.k + '</span>' + (d.h ? '<h3>' + d.h + '</h3>' : '') + d.x +
+      '<div class="btnrow">' + (d.law ? '<button type="button" class="tbtn" data-law="' + d.law + '">看原文和白話</button>' : '') + '<button type="button" class="tbtn" data-next>換一則</button></div></div>';
+  }
+
+  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() +
+    '<div class="sub"><h2>每日一則</h2><p>' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日，每天換一則，一分鐘讀完。</p></div><div id="daily" aria-live="polite">' + daily() + '</div>' +
+    '<div class="sub"><h2>書架</h2><p>一共 13 科，照這個順序一本一本開。點書背，看那一科在講什麼。</p></div>' + shelf(0, 7) + shelf(7, 13, K.nap()) + '</div>';
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-bk],[data-next]'); if (!t) return;
+    if ('next' in t.dataset) { step++; document.getElementById('daily').innerHTML = daily(); document.querySelector('[data-next]').focus({ preventScroll: true }); return; }
+    var b = BOOK[+t.dataset.bk];
+    window.SHEET.open(b.n, '<p>' + b.d + '</p><div class="eg"><i>例</i><span>' + b.e + '</span></div><p class="told">這一本還在寫。先讀《法學入門》，後面會輕鬆很多。</p>');
+  });
+  var lk = document.getElementById('lockNow');
+  if (window.APPLOCK && window.APPLOCK.enabled()) { lk.hidden = false; lk.onclick = function () { window.APPLOCK.lock(); }; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* ui.css — 法律學習 全站共用：主題配色、頁首、分段按鈕、黏頂導覽、Aa 面板、下方小視窗、頁尾
+   ------------------------------------------------------------------
+   操作和「我的基地」一樣（返回連結、大標題、右上角 Aa、分段按鈕 .segc），長相是自己的「漫畫法庭」。
+   主題寫在 html[data-theme]：沒有 = 自動（白天繽紛、手機深色模式用深色）、pop 繽紛、warm 暖米、white 清爽白、dark 深色（prefs.js 設定）。
+   底色 --g-amber --g-teal --g-blue --g-purple --g-coral：五段各一個；暖米和清爽白五段同色，看起來最安靜。
+   分類色 --teal --blue --purple --coral --amber：文字用；-b 淡底；-f 深底（上面放白字）。
+   重點文字 --m-y 什麼情況（藍）、--m-x 會怎樣（綠）、--m-b 例外（紫）、--m-n 數字期限（橘）、--hl 重點（螢光筆）。 */
+:root{
+  --g-amber:#ffd43b;--g-teal:#9fe8cb;--g-blue:#a8d8ff;--g-purple:#d2c1ff;--g-coral:#ffb8ac;
+  --card:#fff;--ink:#1f1b2e;--sub:#524c66;--line:#e2dcef;--edge:#1f1b2e;--wire:#1f1b2e;--seg-on:#fff;--tray:rgba(31,27,46,.13);--shadow:none;--focus:#2563eb;--soft:#f5f2fb;
+  --teal:#00705a;--teal-b:#d3f7e9;--teal-f:#007a62;--blue:#1a55d6;--blue-b:#dfeaff;--blue-f:#2b66ea;--purple:#6b35d4;--purple-b:#ece2ff;--purple-f:#7c48e8;
+  --coral:#bd2b16;--coral-b:#ffe4dd;--coral-f:#d63a21;--amber:#875100;--amber-b:#fff0bf;--amber-f:#a35f00;
+  --m-y:#1a55d6;--m-yb:#dfeaff;--m-x:#1b7a2f;--m-xb:#dcf5dc;--m-b:#7a2fc0;--m-bb:#f0e2ff;--m-n:#b34700;--m-nb:#ffe6cf;--hl:#ffe45c;
+  --ok:#1b7a2f;--no:#c62f1c;--no-b:#ffe4e0;--paper:#fffdf6;--cap:#fff6cf;--bal:#fff;--lens:#fff7c9;--foot:#1f1b2e;--foot-t:#d9d3ea}
+:root[data-theme="warm"]{
+  --g-amber:#f6f3ec;--g-teal:#f6f3ec;--g-blue:#f6f3ec;--g-purple:#f6f3ec;--g-coral:#f6f3ec;--sub:#645f70;--line:#e8e3d8;--shadow:0 1px 3px rgba(43,42,39,.13);--soft:#f7f4ec;--tray:#ebe6db;--foot:#f6f3ec;--foot-t:#645f70}
+:root[data-theme="white"]{
+  --g-amber:#f4f7fb;--g-teal:#f4f7fb;--g-blue:#f4f7fb;--g-purple:#f4f7fb;--g-coral:#f4f7fb;--sub:#5a6272;--line:#e0e6ee;--shadow:0 1px 3px rgba(31,42,60,.12);--soft:#f4f7fb;--tray:#e4eaf2;--paper:#fcfdff;--foot:#f4f7fb;--foot-t:#5a6272}
+@media (prefers-color-scheme:dark){:root:not([data-theme="pop"]):not([data-theme="warm"]):not([data-theme="white"]){
+  --g-amber:#2a2412;--g-teal:#11291f;--g-blue:#12263a;--g-purple:#251d40;--g-coral:#371d19;
+  --card:#211e2c;--ink:#f0ecf7;--sub:#b3adc4;--line:#3b3650;--edge:#0a0911;--wire:#8f88a8;--seg-on:#5a5374;--tray:rgba(255,255,255,.12);--focus:#5b8cff;--soft:#2a2638;
+  --teal:#66d9b4;--teal-b:#123a2c;--blue:#93bdff;--blue-b:#1b2f52;--purple:#c5b0ff;--purple-b:#33265c;--coral:#ffa18f;--coral-b:#4a211a;--amber:#ffcf6b;--amber-b:#40300d;
+  --m-y:#93bdff;--m-yb:#1b2f52;--m-x:#8be08f;--m-xb:#17371c;--m-b:#dcb2ff;--m-bb:#3c2155;--m-n:#ffb77a;--m-nb:#472a10;--hl:rgba(255,212,84,.32);
+  --ok:#8be08f;--no:#ff9686;--no-b:#451f1a;--paper:#272335;--cap:#3a3115;--bal:#2c283a;--lens:#4a4220;--foot:#0f0d17;--foot-t:#b3adc4}}
+:root[data-theme="dark"]{
+  --g-amber:#2a2412;--g-teal:#11291f;--g-blue:#12263a;--g-purple:#251d40;--g-coral:#371d19;
+  --card:#211e2c;--ink:#f0ecf7;--sub:#b3adc4;--line:#3b3650;--edge:#0a0911;--wire:#8f88a8;--seg-on:#5a5374;--tray:rgba(255,255,255,.12);--focus:#5b8cff;--soft:#2a2638;
+  --teal:#66d9b4;--teal-b:#123a2c;--blue:#93bdff;--blue-b:#1b2f52;--purple:#c5b0ff;--purple-b:#33265c;--coral:#ffa18f;--coral-b:#4a211a;--amber:#ffcf6b;--amber-b:#40300d;
+  --m-y:#93bdff;--m-yb:#1b2f52;--m-x:#8be08f;--m-xb:#17371c;--m-b:#dcb2ff;--m-bb:#3c2155;--m-n:#ffb77a;--m-nb:#472a10;--hl:rgba(255,212,84,.32);
+  --ok:#8be08f;--no:#ff9686;--no-b:#451f1a;--paper:#272335;--cap:#3a3115;--bal:#2c283a;--lens:#4a4220;--foot:#0f0d17;--foot-t:#b3adc4}
+
+/* 科目主色：頁首和封面的底色 */
+body{--bg:var(--g-amber)}
+body[data-sj="teal"]{--bg:var(--g-teal)}body[data-sj="blue"]{--bg:var(--g-blue)}body[data-sj="purple"]{--bg:var(--g-purple)}body[data-sj="coral"]{--bg:var(--g-coral)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);line-height:1.75;overflow-wrap:anywhere;
+  font-family:"Segoe UI","Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+main{flex:1 0 auto}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+.li{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 16px}
+.stk{display:block;height:auto;overflow:visible;filter:drop-shadow(1.500px 0 0 #fff) drop-shadow(-1.500px 0 0 #fff) drop-shadow(0 1.500px 0 #fff) drop-shadow(0 -1.500px 0 #fff)}
+
+/* 頁首：返回連結在標題上方 */
+header{padding:calc(14px + env(safe-area-inset-top)) 0 2px}
+header .wrap{position:relative}
+header .home{display:inline-flex;align-items:center;gap:6px;min-height:30px;color:var(--sub);font-size:.86rem;font-weight:700;text-decoration:none;line-height:1.2}
+header .home::before{content:"";width:7px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 1px 0 3px;border-radius:1px}
+header .home:hover{color:var(--ink)}
+header h1{margin:0 0 2px;font-size:2rem;font-weight:900;line-height:1.3;letter-spacing:.01em;text-wrap:balance}
+header h1 small{display:block;font-size:.92rem;font-weight:800;color:var(--sub);letter-spacing:0;line-height:1.7}
+header p{margin:0;color:var(--sub);font-size:.95rem;line-height:1.65}
+header p:empty{display:none}
+
+/* 分段按鈕：多選一的按鈕組（用法同我的基地） */
+.segc{display:inline-flex;align-items:center;gap:2px;padding:3px;max-width:100%;background:var(--tray);border-radius:12px;vertical-align:middle}
+.segc>button{flex:0 0 auto;border:0;border-radius:9px;background:transparent;color:var(--ink);padding:4px 14px;font-size:.88rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.segc>button.on{background:var(--seg-on);font-weight:800;box-shadow:0 1px 3px rgba(31,27,46,.22)}
+@media (max-width:600px){.segc{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.segc::-webkit-scrollbar{display:none}.segc>button{padding:4px 12px}}
+@media (pointer:coarse){.segc>button{min-height:36px}}
+.srow{display:flex;align-items:center;gap:7px;min-width:0}
+.srow .lb{flex:none;font-size:.84rem;font-weight:800}
+
+/* 黏頂導覽：一條深色膠囊，選到的那格是那一段的顏色；沒有底色帶，直接浮在內容上 */
+.bar{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:6;pointer-events:none}
+.bar .segc{display:flex;pointer-events:auto;background:var(--edge);padding:4px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.bar .segc>button{flex:1 0 auto;min-width:0;color:#fff;padding:4px 8px;font-size:.94rem;border-radius:10px}
+.bar .segc>button.on{color:#1f1b2e;box-shadow:none;background:#ffd43b}
+.bar .segc>button.on[data-c=teal]{background:#9fe8cb}.bar .segc>button.on[data-c=blue]{background:#a8d8ff}.bar .segc>button.on[data-c=purple]{background:#d2c1ff}.bar .segc>button.on[data-c=coral]{background:#ffb8ac}
+.bar :focus-visible{outline-color:#fff;outline-offset:-3px}
+
+/* Aa 顯示設定：頁首右上角 */
+#aaBtn{position:absolute;right:16px;top:0;width:38px;height:38px;border:0;border-radius:50%;background:var(--card);box-shadow:var(--shadow);font-size:15px;font-weight:700;line-height:1;padding:0}
+#aaPanel{position:absolute;right:16px;top:46px;z-index:30;width:300px;max-width:calc(100vw - 32px);padding:13px 14px 15px;border:2px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:0 8px 26px rgba(0,0,0,.22)}
+#aaPanel .pl{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
+#aaPanel .pl+.segc+.pl{margin-top:13px}
+#aaPanel .segc{display:flex;background:var(--soft)}
+#aaPanel .segc>button{flex:1 1 auto;min-width:0;padding:6px 3px;font-size:13px;text-align:center}
+#aaPanel [data-g=font]>button:nth-child(1){font-size:12px}#aaPanel [data-g=font]>button:nth-child(2){font-size:14.500px}#aaPanel [data-g=font]>button:nth-child(3){font-size:17px}#aaPanel [data-g=font]>button:nth-child(4){font-size:18.500px}
+
+/* 從下面滑上來的小視窗：點條文、用語、放大圖 */
+dialog.sheet{width:100%;max-width:720px;max-height:82vh;max-height:min(82vh,82dvh);margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink);box-shadow:0 -8px 40px rgba(0,0,0,.28);overflow:auto;overscroll-behavior:contain}
+dialog.sheet:not([open]){display:none}
+dialog.sheet.old{position:fixed;left:0;right:0;bottom:0;z-index:50}
+dialog.sheet::backdrop{background:rgba(20,16,34,.5)}
+dialog.sheet .sh-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 16px 8px;background:var(--card)}
+dialog.sheet .sh-h b{flex:1;font-size:1.12rem;font-weight:900}
+dialog.sheet .sh-x{border:0;border-radius:999px;background:var(--soft);padding:5px 15px;font-size:.88rem;font-weight:700;min-height:36px}
+dialog.sheet .sh-x:focus-visible{outline-offset:-1px}
+dialog.sheet .sh-b{padding:2px 16px calc(22px + env(safe-area-inset-bottom))}
+dialog.sheet .sh-b>p{margin:4px 0}
+dialog.sheet .law{padding:0;box-shadow:none;background:none}
+@media (min-width:760px){dialog.sheet{margin:auto;border-radius:20px}}
+@media (prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:sheet .22s ease-out}@keyframes sheet{from{transform:translateY(28px);opacity:.4}}}
+
+/* 有新版的提醒（pwa.js） */
+.toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 8px 7px 17px;border-radius:999px;background:#1f1b2e;color:#fff;font-size:.92rem;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 6px 22px rgba(0,0,0,.3)}
+.toast button{border:0;border-radius:999px;min-height:36px;padding:4px 14px;background:none;color:#fff;font-weight:700}
+.toast .y{margin-left:4px;background:#ffd43b;color:#1f1b2e}
+
+footer{background:var(--foot);color:var(--foot-t);padding:22px 0 calc(28px + env(safe-area-inset-bottom));font-size:.84rem;line-height:1.75}
+footer p{margin:0 0 8px}
+footer a{color:inherit}
+@media print{#aaBtn,#aaPanel,.bar,.say,dialog{display:none!important}}
