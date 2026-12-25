@@ -25,7 +25,8 @@
     for (var p = ''; p !== s;) { p = s; s = s.replace(/\{詞:([^{}=]*)(?:=[^{}]*)?\}/g, '$1').replace(/\{[要效但數]:([^{}]*)\}/g, '$1'); }
     return s.replace(/\*\*/g, '');
   }
-  function soft(s) { return esc(s).replace(/的(?=[^，。、：；？！「」]{2})/g, '的<wbr>'); }
+  var DE = /的(?=[^，。、：；？！「」<&]{2})/g;
+  function soft(s) { return esc(s).replace(DE, '的<wbr>'); }
   function lawId(n, a, b) { return LAWKEY[n] + '-' + a + (b ? '-' + b : ''); }
   function links(h) {
     return h.replace(CITE, function (m, n, a, b) {
@@ -50,6 +51,8 @@
     var n = a.no.split('-');
     return LAWS[a.law].n + '第 ' + n[0] + ' 條' + (n[1] ? '之 ' + n[1] : '');
   }
+  /* 關係圖的條號：標題就是那部法律才省略名稱，不然會出現兩個分不清楚的「第 12 條」 */
+  function leaf(id, h) { var n = LAWS[TEXT[id].law].n, s = cite(id).slice(n.length); return h === n ? s : n + '<wbr><span class="nw">' + s + '</span>'; }
   function url(id) { var a = TEXT[id]; return 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=' + LAWS[a.law].pcode + '&flno=' + a.no; }
   function roc(d) { var p = d.split('-'); return '民國 ' + p[0] + ' 年 ' + (+p[1]) + ' 月 ' + (+p[2]) + ' 日'; }
 
@@ -114,7 +117,7 @@
     return (list || []).map(function (s) { return '<div class="eg' + (no ? ' no' : '') + '"><i>' + (no ? '反例' : '例') + '</i><span data-say="' + (no ? '反例：' : '例如：') + esc(plain(s)) + '">' + rich(s) + '</span></div>'; }).join('');
   }
   function P(s, c) { return '<p data-say' + (c ? ' class="' + c + '"' : '') + '>' + rich(s) + '</p>'; }
-  function H(b) { return b.h ? '<h3 data-say>' + rich(b.h) + '</h3>' : ''; }
+  function H(b) { return b.h ? '<h3 data-say>' + rich(b.h).replace(DE, '的<wbr>') + '</h3>' : ''; }
   /* 四步驟固定顏色：爭點紫、規定藍、套用橘、結論綠 */
   var STEP = { '爭點': 'purple', '抓爭點': 'purple', '規定': 'blue', '找規定': 'blue', '套用': 'amber', '結論': 'teal', '畫關係圖': 'coral' };
   function steps(s) {
@@ -122,9 +125,9 @@
   }
   /* 對話框：[誰, 說什麼, 1 = 靠右] */
   function bal(r) { var n = CAST.name(r[0]); return '<p class="bal' + (r[2] === 2 ? ' w' : r[2] ? ' r' : '') + '" data-say="' + n + '說：' + esc(plain(r[1])) + '"><b class="w-' + r[0] + '">' + n + '</b>' + rich(r[1]) + '</p>'; }
-  /* 一句錯的（阿哲）配一句對的（獬獬） */
-  function duel(l1, t1, l2, t2) {
-    return '<div><p class="who f">' + CAST.avatar('zhe', 'grin') + '<span data-say="' + l1 + '：' + esc(plain(t1)) + '"><b>' + l1 + '</b>' + rich(t1) + '</span></p><p class="who x">' + CAST.avatar('xie', 'stern') + '<span data-say="' + l2 + '：' + esc(plain(t2)) + '"><b>' + l2 + '</b>' + rich(t2) + '</span></p></div>';
+  /* 一句錯的（阿哲，或指定的人）配一句對的（獬獬） */
+  function duel(l1, t1, l2, t2, w) {
+    return '<div><p class="who f">' + CAST.avatar(w || 'zhe', 'grin') + '<span data-say="' + l1 + '：' + esc(plain(t1)) + '"><b>' + l1 + '</b>' + rich(t1) + '</span></p><p class="who x">' + CAST.avatar('xie', 'stern') + '<span data-say="' + l2 + '：' + esc(plain(t2)) + '"><b>' + l2 + '</b>' + rich(t2) + '</span></p></div>';
   }
   function src1(l) { return l ? '<span class="src1">' + rich(l) + '</span>' : ''; }
   function legend() {
@@ -161,7 +164,7 @@
       return '<div class="blk card">' + H(b) + '<table class="cmp"><thead><tr>' + b.c.map(function (x, i) { return '<th scope="col" class="k-' + b.cc[i] + '">' + rich(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         b.r.map(function (r) {
           return '<tr class="lab"><th colspan="' + n + '" data-say="' + esc(plain(r[0])) + '。' + r[1].map(function (t, i) { return esc(plain(b.c[i]) + '：' + plain(t)); }).join('。') + '">' + rich(r[0]) + '</th></tr>' +
-            '<tr>' + r[1].map(function (t, i) { return '<td class="k-' + b.cc[i] + '">' + rich(t) + '</td>'; }).join('') + '</tr>';
+            '<tr>' + r[1].map(function (t, i) { return '<td class="k-' + b.cc[i] + '">' + rich(t).replace(/<\/a>、(?=<a class="lkl)/g, '</a><br>') + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table>' + (b.note ? '<ul class="nt">' + b.note.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
     },
     egs: function (b) { return '<div class="blk card">' + H(b) + eg(b.eg) + eg(b.no, 1) + '</div>'; },
@@ -171,14 +174,15 @@
     },
     tree: function (b) {
       return '<div class="blk card">' + H(b) + '<div class="tree"><span class="root">' + esc(b.root) + '</span><div class="bs">' + b.b.map(function (r) {
-        return '<div class="br k-' + r.k + '"><h4>' + esc(r.h) + '<small>' + esc(r.d) + '</small></h4>' + r.i.map(function (x) { return '<a role="button" tabindex="0" data-law="' + x[0] + '"><b>' + cite(x[0]).replace(/^\D+?第/, '第') + '</b><span data-say="' + cite(x[0]) + '：' + esc(x[1]) + '">' + esc(x[1]) + '</span></a>'; }).join('') + '</div>';
+        return '<div class="br k-' + r.k + '"><h4>' + esc(r.h) + '<small>' + esc(r.d) + '</small></h4>' + r.i.map(function (x) { return '<a role="button" tabindex="0" data-law="' + x[0] + '"><b>' + leaf(x[0], r.h) + '</b><span data-say="' + cite(x[0]) + '：' + esc(x[1]) + '">' + esc(x[1]) + '</span></a>'; }).join('') + '</div>';
       }).join('') + '</div></div></div>';
     },
     laws: function (b, c) {
       return '<div class="blk laws">' + H(c.quick ? { h: '條文重點' } : b) + (c.quick ? '' : '<p class="told tight">點條文打開。想練習的話，按「遮住白話」，自己先翻一次，再點白話對答案。</p><div class="btnrow"><button type="button" class="tbtn" data-allopen aria-pressed="false">全部打開</button><button type="button" class="tbtn" data-hidezh aria-pressed="false">' + icon('eye') + '<span>遮住白話</span></button></div>') +
-        b.ids.map(function (id, i) { return law(id, c.quick ? { mini: 1 } : { fold: 1, open: !i }); }).join('') + '</div>';
+        (c.quick && b.qk || b.ids).map(function (id, i) { return law(id, c.quick ? { mini: 1 } : { fold: 1, open: !i }); }).join('') +
+        (c.quick && b.qk ? '<p class="told tight">只放最重要的 ' + b.qk.length + ' 條，其他 ' + (b.ids.length - b.qk.length) + ' 條在「完整」裡。</p>' : '') + '</div>';
     },
-    tip: function (b) { return '<div class="blk card tip"><span class="pill">' + esc(b.k) + '</span>' + H(b) + P(b.x) + eg(b.eg) + eg(b.no, 1) + '</div>'; },
+    tip: function (b, c) { return '<div class="blk card tip"><span class="pill">' + esc(b.k) + '</span>' + H(b) + P(b.x) + eg(b.eg) + (c.quick ? '' : eg(b.no, 1)) + '</div>'; },
     demo: function (b) {
       return '<div class="blk card"><span class="pill">例題</span>' + H(b) + P(b.q, 'q1') + steps(b.s) +
         (b.more ? '<details class="more"><summary>' + rich(b.more.q) + '</summary>' + P(b.more.a) + '</details>' : '') + '</div>';
@@ -186,12 +190,12 @@
     back: function (b, c) {
       var g = c.st.guess, o = c.guess && c.guess.o, m = '';
       if (o) m = '<p class="back1" data-back>' + (g == null ? '正確答案是 ' + ABC[b.a] + '：' + rich(o[b.a]) + '。' : '你一開始選 ' + ABC[g] + '，' + (g === b.a ? '答對了！' : '正確答案是 ' + ABC[b.a] + '：' + rich(o[b.a]) + '。')) + '</p>';
-      return '<div class="blk card">' + H(b) + m + steps(b.s) + '<div class="vd">' + b.v.map(function (r) { return duel('阿哲說', r[0], '獬獬判定', r[1]); }).join('') + '</div>' +
+      return '<div class="blk card">' + H(b) + m + steps(b.s) + '<div class="vd">' + b.v.map(function (r) { return duel(CAST.name(r[2] || 'zhe') + '說', r[0], '獬獬判定', r[1], r[2]); }).join('') + '</div>' +
         '<ul class="nt">' + b.real.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul></div>';
     },
     /* 範例文件：n 文件名稱、l 每一行、w 提醒；可以一次複製全部文字 */
     paper: function (b) {
-      return '<div class="blk card">' + H(b) + P(b.x) + '<div class="paper"><b>' + esc(b.n) + '</b>' + b.l.map(function (s) { return '<p' + (/^[一二三四五六七八九十]、/.test(s) ? ' class="it"' : '') + '>' + esc(s).replace(/＿+/g, function (m) { return '<u style="width:' + m.length + 'em">' + m + '</u>'; }) + '</p>'; }).join('') + '</div>' +
+      return '<div class="blk card">' + H(b) + P(b.x) + '<div class="paper"><b>' + esc(b.n) + '</b>' + b.l.map(function (s) { return '<p' + (/^[一二三四五六七八九十]、/.test(s) ? ' class="it"' : '') + '>' + esc(s).replace(/(＿+)([）、，。：]*)/g, function (m, u, z) { u = '<u style="width:' + u.length + 'em">' + u + '</u>'; return z ? '<span class="nw">' + u + z + '</span>' : u; }) + '</p>'; }).join('') + '</div>' +
         '<div class="btnrow"><button type="button" class="tbtn" data-copy>複製這份範例</button></div><ul class="nt">' + b.w.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul></div>';
     },
     ruling: function (b) {

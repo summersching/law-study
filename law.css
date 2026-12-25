@@ -27,9 +27,9 @@ a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoratio
 .bal{position:relative;max-width:86%;margin:0;padding:8px 14px 9px;border:2.500px solid var(--edge);border-radius:18px;background:var(--bal);line-height:1.62}
 .bal::before{content:"";position:absolute;top:-9px;left:var(--tx,30px);width:14px;height:14px;border:2.500px solid var(--edge);border-right:0;border-bottom:0;background:inherit;transform:rotate(45deg) skew(14deg,14deg)}
 .bal.w{max-width:none;align-self:stretch}.bal.r{align-self:flex-end}.bal.r::before{left:auto;right:var(--tx,42px)}
-.bal b{display:block;font-size:.8rem;font-weight:800;line-height:1.4}
+.bal>b:first-child{display:block;font-size:.8rem;font-weight:800;line-height:1.4}
 .pn.h .bal{max-width:none;padding:6px 10px 7px;font-size:.95rem;line-height:1.55}.pn.h .bals{padding:0 7px 8px}
-.w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}.w-shop{color:var(--amber)}
+.w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}.w-shop{color:var(--amber)}.w-mom{color:var(--no)}
 @media (min-width:700px){.strip{grid-template-columns:repeat(4,1fr)}.strip .pn{grid-column:span 2}.strip .pn.w{grid-column:1/-1}.strip .pn.h{grid-column:span 2}}
 
 /* ── 封面 ── */
@@ -134,8 +134,9 @@ a.cvr:active{transform:scale(.99)}
 .card{padding:16px 17px 17px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .card p{margin:0 0 8px}.card>:last-child{margin-bottom:0}
 .card ul{margin:6px 0 0;padding-left:1.250em}.card li{margin:3px 0}.card li::marker{color:var(--c)}
-.h3r{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px}
-.h3r h3{flex:1;margin:0;padding-top:2px}
+/* 標題剩不到 9 個字寬時，「放大」排到下一行 */
+.h3r{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin:0 0 8px}
+.h3r h3{flex:1 1 9em;margin:0;padding-top:2px}
 /* 例、反例 */
 .eg{display:flex;gap:9px;margin:9px 0 0;padding:9px 12px;border-radius:12px;background:var(--m-xb);line-height:1.7}
 .eg>i{flex:none;align-self:flex-start;margin-top:.16em;padding:0 9px;border-radius:7px;background:#1b7a2f;color:#fff;font-style:normal;font-size:.84rem;font-weight:800;line-height:1.7}
@@ -273,8 +274,8 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .who>span{flex:1;min-width:0;padding:6px 13px 7px;border-radius:4px 14px 14px 14px;background:var(--card)}
 .who.x>span{background:var(--m-xb)}
 .card .who{margin:0}.card .who+.who{margin-top:8px}
-.who b{display:block;font-size:.84rem;font-weight:800;line-height:1.5}
-.who.f b{color:var(--no)}.who.x b{color:var(--ok)}
+.who>span>b:first-child{display:block;font-size:.84rem;font-weight:800;line-height:1.5}
+.who.f>span>b:first-child{color:var(--no)}.who.x>span>b:first-child{color:var(--ok)}
 .back1{margin:0 0 10px;padding:10px 14px;border-radius:13px;background:var(--cap);font-weight:700}
 
 /* ── 實務見解卡 ── */
@@ -370,4 +371,5 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .mn .cp span{writing-mode:vertical-rl;padding:16px 9px 14px;border-radius:5px;background:#c8281d;color:#ffe9b5;font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif;font-size:1.4rem;font-weight:800;line-height:1.35;letter-spacing:.14em;box-shadow:inset 0 0 0 2px #c8281d,inset 0 0 0 3px #f0c45c}
 .mn p{margin:11px 0 0;text-align:center;line-height:1.7}
 .mn>div+div{margin-top:22px}
-@media (max-width:350px){.hello .stk{width:100px}.nums,.fork,.tree .bs{grid-template-columns:1fr}.tree .bs::before,.tree .bs::after{display:none}.tree .bs{margin-top:10px}.hd>.stk{width:84px}}
+/* 最窄的手機：條號可以在「第 n 條」前面換行，不然括號、冒號會被擠到下一行開頭 */
+@media (max-width:350px){.lkl.nb{white-space:normal}.hello .stk{width:100px}.nums,.fork,.tree .bs{grid-template-columns:1fr}.tree .bs::before,.tree .bs::after{display:none}.tree .bs{margin-top:10px}.hd>.stk{width:84px}}

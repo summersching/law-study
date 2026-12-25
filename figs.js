@@ -4,6 +4,7 @@
      法學入門第 1 章：cover1 封面、c1a～c1f 六格漫畫、relation 人物關係圖、venn 圖解、hold 三種犯罪、essay1 申論題的圖
      法學入門第 2 章：cover2 封面、c2a～c2f 六格漫畫、relation2 人物關係圖、sources 法源、doors 三道門、similar 找最像的、essay2 申論題的圖
      法學入門第 3 章：cover3 封面、c3a～c3f 六格漫畫、relation3 規定是誰訂的、pyramid 金字塔、names 名字、seven 七種例外、levels 法律保留、essay3 申論題的圖
+     法學入門第 4 章：cover4 封面、c4a～c4f 六格漫畫、relation4 半夜 12 點前後、life 法律的一生、third 第三天生效、seats 條號、reading 三讀、essay4 申論題的圖
      目錄小圖：t2～t11（還沒寫的章）
    漫畫格寬 360（半格 180）、圖解寬 340，手機上約等於實際大小。
    漫畫格的顏色固定（像印好的漫畫）；圖解的底色和文字用 CSS 變數，跟著主題變。 */
@@ -345,6 +346,120 @@
         ghost(118, '法律') + ghost(222, '自治條例') + '<path d="M118 42V58M222 42V58" stroke-width="2.400" stroke-dasharray="4 5" stroke-linecap="round" style="stroke:var(--no)"/>' + office(44, 100, .92, '環保局') + T(44, 146, 'A 縣環保局', { b: 1 }) + T(44, 163, '自己訂的', { z: 11.5, c: 'sub' }) +
         ink(P('M126 64H214V136H126Z', '#fffdf4', sw(2.6)) + P('M138 106H202M138 116H202M138 126H184', '', 'stroke="#8d86a6" ' + sw(2.4))) + '<text x="170" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="' + INK + '">作業要點</text><text x="170" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#c62f1c">晾衣服罰 3,000</text>' + arrow(82, 100, 120, 100, 'blue') + arrow(220, 100, 264, 100, 'no') + T(241, 90, '罰錢', { b: 800, z: 12, c: 'no' }) +
         pawn(296, 112, 'coral', '甲') + ink(P('M262 66H332', '', sw(2.4)) + P('M272 66L268 72 273 76V84H287V76L292 72 288 66C284 70 276 70 272 66Z', '#8fd0ff', sw(2.2)) + P('M304 66H322L324 84H315L313 74 311 84H302Z', '#ff9f8c', sw(2.2))) + T(296, 152, '在自家陽台', { b: 1 }) + T(296, 169, '晾衣服', { b: 1 }) + T(170, 160, '上面沒有東西撐著', { b: 800, z: 13.5, c: 'purple' }));
+    },
+
+    /* ──────── 第 4 章：封面和六格漫畫 ──────── */
+    cover4: function () {
+      return scene(214, R(0, 0, 360, 214, '#2b3a82') + P('M34 30v7M30.500 33.500h7M92 58v7M88.500 61.500h7M22 74v5M19.500 76.500h5M128 24v6M125 27h6', '', 'stroke="#ffe9a8" stroke-width="2.400" stroke-linecap="round"') +
+        ink(P('M186 -10L170 34 190 66 168 110 188 150 172 190 180 230H372V-10Z', '#ffb52e')) + '<defs><clipPath id="cv4"><path d="M186 -10L170 34 190 66 168 110 188 150 172 190 180 230H372V-10Z"/></clipPath></defs><g clip-path="url(#cv4)">' + K.rays(180, 92, 330, 18, '#ffd43b', .95) + '</g>' +
+        ink(R(-10, 186, 380, 60, '#8a5a3c')) + K.fw(318, 44, 26, '#ff5a4d', 12) + K.fw(262, 30, 16, '#fff', 10) + put(K.kid('an', { f: 'wow' }), 58, 116, 1.04) + K.guitar(96, 162, .78, 24) + put(K.kid('shop', { f: 'greedy', m: 1 }) + K.hat('#e8507a'), 304, 118, 1.02) +
+        K.sheet(246, 160, .62, -7, '契約書', [['48,000 元', 27, '#e5392d']], 140, 104, 1) + K.clock(178, 84, 1.02, 11, 59) + mark(120, 40, '?'));
+    },
+    /* 樂器行 */
+    c4a: function () {
+      return scene(200, R(0, 0, 360, 200, '#7fd6c2') + K.tone(0, 0, 360, 200, '#00705a', .14) + ink(R(14, 14, 92, 66, '#17235a', 'rx="5"')) + C(84, 32, 9, '#ffe9a8') + P('M30 28v6M27 31h6M52 24v5M49.500 26.500h5', '', 'stroke="#ffe9a8" stroke-width="2.200" stroke-linecap="round"') +
+        P('M18 78V58H32V50H46V62H60V44H74V56H88V66H102V78Z', '#3b4aa0') + P('M36 56v4M52 68v4M66 52v4M66 62v4M80 64v4M94 72v3', '', 'stroke="#ffe45c" stroke-width="3" stroke-linecap="round"') + ink(R(14, 14, 92, 66, 'none', 'rx="5" stroke="#fff" ' + sw(3.4)) + P('M60 14V80', '', 'stroke="#fff" ' + sw(3))) +
+        K.clock(318, 44, .62, 11, 50) + ink(R(136, 10, 118, 30, '#e5392d', 'rx="7"')) + '<text x="195" y="32" text-anchor="middle" font-size="17.500" font-weight="900" fill="#fff">包你紅樂器行</text>' +
+        P('M196 52H284', '', 'stroke="' + INK + '" stroke-width="5" stroke-linecap="round"') + K.guitar(222, 120, .6, 0, '#3f86f4') + K.guitar(262, 120, .6, 0, '#ffc933') + ink(R(-10, 168, 380, 60, '#c98a4b')) +
+        ink(R(292, 104, 60, 66, '#3a3347', 'rx="6"') + C(322, 142, 18, '#6b6580') + C(322, 142, 6, '#3a3347') + R(300, 111, 44, 8, '#cfcadd', sw(2))) +
+        put(K.kid('an', { f: 'wow' }), 88, 106, 1.08) + K.guitar(138, 156, .82, 22) + K.limb('M112 158C126 168 136 166 144 158', 12, '#3f86f4') + ink(C(148, 154, 9, '#ffdcb8')) + P('M38 96l-12-3M42 118l-12 4M180 100l11-6M182 122l12 2', '', 'stroke="#ff8b2b" stroke-width="4.500" stroke-linecap="round"'));
+    },
+    /* 簽契約 */
+    c4b: function () {
+      return scene(206, R(0, 0, 360, 206, '#ffc933') + K.rays(184, 116, 330, 16, '#ff9f2e', .55) + fade(360, 206, '#ffc933') + put(K.kid('shop', { f: 'greedy' }), 58, 96, 1.04) + put(K.kid('an', { f: 'wow', m: 1 }), 308, 96, 1.04) +
+        ink(R(-10, 164, 380, 60, '#b9783c')) + K.sheet(180, 128, 1, -2, '契約書', [['電吉他一把', 17], ['48,000 元', 25, '#e5392d']], 168, 124, 1) + K.limb('M84 150C88 168 94 176 102 178', 12, '#2f9e8f') + ink(C(106, 178, 9, '#ffdcb8')) +
+        K.limb('M288 150C286 162 282 168 274 170', 12, '#3f86f4') + ink(P('M250 178L272 156 279 163 256 183Z', '#1a55d6', sw(2.6)) + C(271, 167, 9, '#ffdcb8')) + K.idcard(160, 36, -5, .8) + boom('18 歲', 232, 44, 27, '#fff', 4, 6) + P('M116 34H100M118 48l-13 6M120 20l-12-8', '', 'stroke="#e5392d" stroke-width="4" stroke-linecap="round"'));
+    },
+    /* 媽媽打電話來 */
+    c4c: function () {
+      return scene(216, R(0, 0, 360, 216, '#ff8fa8') + K.speed(126, 116, 380, 44, '#ffd3dc', 124, 100) + fade(360, 216, '#ff8fa8') + K.clock(40, 152, .56, 11, 55) +
+        put(ink(C(-52, -40, 10, '#fff', sw(2.6)) + C(-68, -56, 7.5, '#fff', sw(2.4)) + C(-80, -70, 5, '#fff', sw(2.2))), 128, 112, 1.08) + put(K.kid('mom', { f: 'angry' }), 128, 112, 1.18) +
+        K.limb('M160 178C186 178 184 152 168 134', 14, '#e8507a') + ink(P('M154 100C160 96 168 98 171 104L180 138C181 144 176 149 170 149L162 148Z', '#3a3347') + C(170, 128, 10, '#ffdcb8')) +
+        boom('不答應！', 262, 66, 42, '#ffe45c', -7, 9) + P('M206 104q9 8 7 19M222 96q13 13 10 32M238 90q17 18 13 44', '', 'stroke="#e5392d" stroke-width="5" stroke-linecap="round"') +
+        put(K.kid('shop', { f: 'shock', m: 1 }), 312, 142, .68) + ink(P('M272 124C268 118 260 120 259 127L258 148C259 155 268 156 271 150Z', '#fff', sw(2.6))));
+    },
+    c4d: function () {
+      return half(152, R(0, 0, 180, 152, '#1f2f7a') + K.fw(40, 34, 27, '#ff8fa8', 12) + K.fw(142, 40, 32, '#ffd43b', 14) + K.fw(94, 20, 15, '#9fe8cb', 10) + fade(180, 152, '#1f2f7a', 50) + P('M0 140V104H18V92H38V110H58V84H76V152H0ZM118 152V98H136V84H154V104H180V152Z', '#3b4aa0') +
+        P('M26 102v5M46 118v5M66 96v5M66 110v5M128 108v5M144 96v5M144 112v5M164 114v5', '', 'stroke="#ffe45c" stroke-width="3.400" stroke-linecap="round"') + put(K.kid('zhe', { f: 'grin', arm: 'up' }), 88, 100, .82) + boom('3、2、1', 92, 48, 33, '#ffe45c', -4, 7));
+    },
+    c4e: function () {
+      var i, c = ['#ff5a4d', '#ffe45c', '#3f86f4', '#fff', '#36a269'], d = '';
+      for (i = 0; i < 16; i++) d += '<rect x="' + (6 + i * 47 % 170) + '" y="' + (6 + i * 29 % 84) + '" width="8" height="5" rx="1" fill="' + c[i % 5] + '" stroke="' + INK + '" stroke-width="1.600" transform="rotate(' + i * 37 + ' ' + (10 + i * 47 % 170) + ' ' + (8 + i * 29 % 84) + ')"/>';
+      return half(152, R(0, 0, 180, 152, '#ffb3d1') + K.rays(66, 96, 200, 12, '#ff8fba', .5) + fade(180, 152, '#ffb3d1') + d + put(K.kid('shop', { f: 'greedy' }) + K.hat('#ffd43b'), 58, 100, .84) + K.sheet(132, 102, .6, 6, '契約書', [['48,000 元', 25, '#e5392d']], 128, 100, 1) + boom('有效！', 126, 50, 31, '#fff', 5, 7));
+    },
+    /* 半夜的時鐘：左半邊舊法、右半邊新法 */
+    c4f: function () {
+      return scene(222, R(0, 0, 360, 222, '#b79bff') + K.speed(180, 122, 380, 46, '#dccfff', 150, 108) + fade(360, 222, '#b79bff') +
+        ink(P('M180 46A76 76 0 0 0 180 198Z', '#39508f', sw(4)) + P('M180 46A76 76 0 0 1 180 198Z', '#ffe45c', sw(4))) + P('M180 48V196', '', 'stroke="#fff" stroke-width="4"') + P('M180 53V63M180 181V191M111 122H121M239 122H249', '', 'stroke="' + INK + '" stroke-width="4.500" stroke-linecap="round"') +
+        '<g font-weight="900" text-anchor="middle"><text x="147" y="154" font-size="22" fill="#fff">舊法</text><text x="149" y="174" font-size="15" fill="#fff">20 歲</text><text x="214" y="154" font-size="22" fill="' + INK + '">新法</text><text x="212" y="174" font-size="15" fill="' + INK + '">18 歲</text></g>' +
+        ink('<path d="M180 126V84" transform="rotate(-5 180 122)" stroke-width="8" stroke="' + INK + '"/>' + '<path d="M180 126V64" transform="rotate(-60 180 122)" stroke-width="5" stroke="#e5392d"/>' + C(180, 122, 6, '#e5392d', sw(2.4))) + K.sheet(118, 86, .46, -14, '契約書', [['48,000 元', 27, '#e5392d']], 140, 104, 1) +
+        put(K.kid('qing', { f: 'calm', arm: 'point' }), 42, 134, .9) + put(K.xieG({ f: 'stern', p: 'lens' }), 308, 142, .8) + boom('差 10 分鐘', 180, 35, 30, '#ffe45c', -2, 8));
+    },
+
+    /* ──────── 第 4 章：圖解 ──────── */
+    /* 上半是舊法、下半是新法，中間是半夜 12 點 */
+    relation4: function () {
+      function band(y, h, c) { return '<rect x="2" y="' + y + '" width="336" height="' + h + '" rx="12" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>'; }
+      function name(x, y, a, b) { return T(x, y, a, { b: 800, z: 13.5 }) + (b ? T(x, y + 15, b, { z: 11.5 }) : ''); }
+      return fig(400, band(4, 238, 'coral') + band(274, 122, 'teal') + T(16, 25, '舊法：滿 20 歲才成年', { a: 'start', b: 900, z: 14, c: 'coral' }) + T(16, 296, '新法：滿 18 歲就成年', { a: 'start', b: 900, z: 14, c: 'teal' }) +
+        arrow(80, 66, 256, 66, 'coral') + tagbox(168, 66, 118, 42, '① 簽了契約', '晚上 11 點 50 分', 'purple') + arrow(80, 176, 258, 98, 'no') + tagbox(166, 142, 124, 42, '② 我們不答應', '晚上 11 點 55 分', 'coral') +
+        face('an', 46, 66) + name(46, 109, '小安', '18 歲，未成年') + face('mom', 46, 168) + name(46, 211, '媽媽', '爸爸也不答應') + face('shop', 294, 66) + name(294, 109, '店家', '看過證件了') +
+        '<rect x="196" y="186" width="132" height="44" rx="10" stroke-width="2.400" style="fill:var(--card);stroke:var(--no)"/>' + T(262, 205, '契約到這裡結束', { b: 900, z: 14, c: 'no' }) + T(262, 222, '民法第 79 條', { z: 11.5 }) + arrow(284, 142, 284, 182, 'no') +
+        K.clock(46, 258, .4, 12, 0) + '<path d="M74 258H332" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" style="stroke:var(--sub)"/>' + '<rect x="100" y="246" width="196" height="24" rx="12" style="fill:var(--card)"/>' + T(198, 263, '半夜 12 點，新法開始施行', { b: 800, z: 13.5 }) +
+        arrow(258, 338, 82, 338, 'no', 1) + tagbox(170, 338, 132, 42, '③ 新法了，付錢！', '1 月 1 日零點以後', 'teal') + face('an', 46, 334, 48) + face('shop', 294, 334, 48) + T(46, 376, '小安', { b: 800, z: 13.5 }) + T(294, 376, '店家', { b: 800, z: 13.5 }) + T(170, 382, '契約已經結束了，新法管不到', { b: 800, z: 13, c: 'no' }));
+    },
+    /* 法律的一生：六站 */
+    life: function () {
+      function eyes(y, k) { return C(-7, y, 2.2 * k, INK, NO) + C(8, y, 2.2 * k, INK, NO); }
+      function book(x, y, s, more, c, mouth) {
+        return put(ink(P('M-22 -26H18C23 -26 25 -24 25 -19V26H-17C-22 26 -25 24 -25 19V-22C-25 -25 -24 -26 -22 -26Z', c || '#ff6f5e') + P('M-25 19C-25 15 -22 13 -17 13H25V26H-17C-22 26 -25 24 -25 19Z', '#fffdf4', sw(2.4)) + P('M-12 26v8M12 26v8', '', sw(3.4) + ' style="stroke:var(--wire)"'), 2.8) + eyes(-8, 1) + E(-13, -1, 3.6, 2.2, '#ffb3a6', NO) + E(14, -1, 3.6, 2.2, '#ffb3a6', NO) + (mouth === 0 ? '' : '<path d="' + (mouth || 'M-4 -1Q0.500 4 5 -1') + '" fill="none" stroke="' + INK + '" stroke-width="2.400" stroke-linecap="round"/>') + (more || ''), x, y, s);
+      }
+      function st(x, y, no, t, d, c) { return '<circle cx="' + (x - 40) + '" cy="' + (y - 40) + '" r="12" style="fill:var(--' + c + '-f)"/><text x="' + (x - 40) + '" y="' + (y - 35) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">' + no + '</text>' + T(x, y + 56, t, { b: 900, z: 16, c: c }) + T(x, y + 74, d[0], { z: 12 }) + T(x, y + 90, d[1], { b: 800, z: 12.5 }); }
+      return fig(332,
+        arrow(100, 60, 122, 60, 'sub') + arrow(214, 60, 236, 60, 'sub') + '<path d="M326 78C338 100 338 160 330 196" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6" style="stroke:var(--sub)"/>' + arrow(331, 192, 326, 212, 'sub') + arrow(240, 230, 218, 230, 'sub') + arrow(134, 230, 112, 230, 'sub') +
+        put(ink(P('M0 -30C17 -30 27 -8 27 8 27 23 15 32 0 32S-27 23 -27 8C-27 -8 -17 -30 0 -30Z', '#fffdf4') + P('M-26 4L-17 -4 -9 5 0 -5 9 5 17 -4 26 4', '', sw(2.4)), 2.8) + '<text x="0" y="25" text-anchor="middle" font-size="17" font-weight="900" fill="#e5392d">§</text>' + eyes(-12, .9), 56, 58) + st(56, 58, 1, '提案', ['有人想要一部法律', '還是一顆蛋'], 'amber') +
+        book(170, 62, .8, ink(C(.500, 2, 6.5, '#8fd0ff', sw(2.2)) + C(.500, 2, 2.4, '#fff', sw(1.6)) + P('M0 -26C-2 -36 8 -38 9 -32', '', sw(2.6) + ' style="stroke:var(--wire)"')), '', 0) + st(170, 58, 2, '三讀通過', ['立法院表決通過', '生下來了'], 'blue') +
+        book(284, 60, .92, ink(P('M-15 4H16V22H-15Z', '#ffe45c', sw(2.4)) + P('M-9 10H10M-9 16H5', '', sw(2)))) + st(284, 58, 3, '公布', ['總統告訴全國', '報戶口'], 'purple') +
+        book(284, 228, 1, ink(P('M-4 6H5L8 22 .500 28 -7 22Z', '#3f86f4', sw(2.2)) + P('M24 10H46V28H24Z', '#b9783c', sw(2.4)) + P('M30 10V5H40V10', '', sw(2.4) + ' style="stroke:var(--wire)"') + P('M24 18H46', '', sw(2)))) + st(284, 228, 4, '施行', ['開始有效力', '開始上班'], 'teal') +
+        book(170, 228, 1, ink(P('M-26 -28L.500 -40 28 -28 .500 -17Z', '#4b4260', sw(2.4) + ' style="stroke:var(--wire)"') + P('M22 -30V-14', '', 'stroke="#ffc933" ' + sw(3)) + C(22, -12, 3, '#ffc933', sw(1.8)))) + st(170, 228, 5, '修正', ['改幾條、加幾條', '進修'], 'coral') +
+        book(56, 228, 1, ink(P('M-13 -1C-15 12 -9 24 .500 26 10 24 16 12 14 -1 9 4 5 1 .500 1 -4 1 -8 4 -13 -1Z', '#fff', sw(2.2)) + P('M31 34V2C31 -6 42 -6 42 2', '', sw(4.4) + ' style="stroke:var(--wire)"')), '#c9877c', 'M-4 5h9') + st(56, 228, 6, '廢止、到期', ['不再有效力', '退休'], 'amber'));
+    },
+    /* 第三天生效：和「第一天不算」放在一起比 */
+    third: function () {
+      function day(x, y, c, d, t, n, on) {
+        return '<rect x="' + x + '" y="' + y + '" width="100" height="92" rx="11" stroke-width="' + (on ? 3.4 : 2.2) + '" style="fill:var(' + (on ? '--' + c + '-b' : '--card') + ');stroke:var(--' + c + ')"/><path d="M' + x + ' ' + (y + 22) + 'v-11a11 11 0 0 1 11-11h78a11 11 0 0 1 11 11v11Z" style="fill:var(--' + c + '-f)"/><text x="' + (x + 50) + '" y="' + (y + 16.5) + '" text-anchor="middle" font-size="13.500" font-weight="900" fill="#fff">' + d + '</text>' +
+          T(x + 50, y + 55, n, { b: 900, z: n.length > 2 ? 19 : 25, c: n === '不算' ? 'sub' : c }) + T(x + 50, y + 80, t, { b: 800, z: 13 });
+      }
+      return fig(286, T(4, 17, '法律「自公布日施行」', { a: 'start', b: 900, z: 15.5, c: 'blue' }) + T(336, 17, '當天就算第 1 天', { a: 'end', b: 800, z: 13 }) + day(4, 28, 'blue', '5 月 1 日', '公布', '第 1 天') + day(120, 28, 'blue', '5 月 2 日', '還沒生效', '第 2 天') + day(236, 28, 'blue', '5 月 3 日', '開始有效力', '第 3 天', 1) + arrow(104, 74, 119, 74, 'blue') + arrow(220, 74, 235, 74, 'blue') +
+        T(4, 161, '網購 7 天反悔', { a: 'start', b: 900, z: 15.5, c: 'amber' }) + T(336, 161, '當天不算', { a: 'end', b: 800, z: 13 }) + day(4, 172, 'amber', '5 月 1 日', '收到包裹', '不算') + day(120, 172, 'amber', '5 月 2 日', '開始算', '第 1 天', 1) + day(236, 172, 'amber', '5 月 3 日', '數到第 7 天', '第 2 天') + arrow(104, 218, 119, 218, 'amber') + arrow(220, 218, 235, 218, 'amber'));
+    },
+    /* 條號：插隊的拿「之 1」，走掉的留空位 */
+    seats: function () {
+      function chair(x, y) { return ink(P('M' + (x - 24) + ' ' + (y - 34) + 'H' + (x + 24) + 'V' + (y + 14) + 'H' + (x - 24) + 'Z', '#ffc48a', sw(2.6)) + P('M' + (x - 28) + ' ' + (y + 14) + 'H' + (x + 28) + 'V' + (y + 24) + 'H' + (x - 28) + 'Z', '#d99e5f', sw(2.6)) + P('M' + (x - 22) + ' ' + (y + 24) + 'V' + (y + 36) + 'M' + (x + 22) + ' ' + (y + 24) + 'V' + (y + 36), '', sw(4) + ' style="stroke:var(--wire)"')); }
+      function guy(x, y, c, f) { return ink(P('M' + (x - 16) + ' ' + (y - 24) + 'H' + (x + 10) + 'L' + (x + 17) + ' ' + (y - 17) + 'V' + (y + 17) + 'H' + (x - 16) + 'Z', c, sw(2.6)) + P('M' + (x + 10) + ' ' + (y - 24) + 'V' + (y - 17) + 'H' + (x + 17), '#fff', sw(2))) + C(x - 6, y - 5, 2.1, INK) + C(x + 7, y - 5, 2.1, INK) + '<path d="' + (f ? 'M' + (x - 4) + ' ' + (y + 5) + 'Q' + (x + .5) + ' ' + (y + 11) + ' ' + (x + 5) + ' ' + (y + 5) : 'M' + (x - 3) + ' ' + (y + 6) + 'h7') + '" fill="none" stroke="' + INK + '" stroke-width="2.200" stroke-linecap="round"/>'; }
+      function plate(x, y, t, c, w) { w = w || 58; return '<rect x="' + (x - w / 2) + '" y="' + y + '" width="' + w + '" height="24" rx="7" stroke-width="2" style="fill:var(--card);stroke:var(--' + c + ')"/>' + T(x, y + 17, t, { b: 900, z: 13, c: c }); }
+      return fig(290, T(4, 16, '多一條：插隊的拿「之 1」', { a: 'start', b: 900, z: 15, c: 'teal' }) + '<path d="M2 118H338" stroke-width="3" stroke-linecap="round" style="stroke:var(--wire)"/>' +
+        chair(42, 80) + guy(42, 74, '#fff') + plate(42, 122, '805', 'sub') + chair(127, 80) + guy(127, 74, '#9fe8cb', 1) + plate(127, 122, '805 之 1', 'teal', 78) + chair(212, 80) + guy(212, 74, '#fff') + plate(212, 122, '806', 'sub') + chair(297, 80) + guy(297, 74, '#fff') + plate(297, 122, '807', 'sub') +
+        put(boom('新來的', 0, 0, 16, '#ffe45c', -6, 4.5), 140, 40) + T(4, 172, '少一條：人走了，號碼留著', { a: 'start', b: 900, z: 15, c: 'coral' }) + '<path d="M2 258H338" stroke-width="3" stroke-linecap="round" style="stroke:var(--wire)"/>' +
+        chair(60, 220) + guy(60, 214, '#fff') + plate(60, 262, '980', 'sub') + chair(170, 220) + put(ink(P('M-22 -12H22V12H-22Z', '#fff', sw(2.4)) + P('M-14 -12L0 -24 14 -12', '', sw(2))) + '<text x="0" y="5.500" text-anchor="middle" font-size="14" font-weight="900" fill="#c62f1c">刪除</text>', 170, 210, 1, -5) + plate(170, 262, '981', 'coral') + chair(280, 220) + guy(280, 214, '#fff') + plate(280, 262, '982', 'sub'));
+    },
+    /* 三讀 */
+    reading: function () {
+      function row(i, c, t, d, w) {
+        var y = 4 + i * 62;
+        return '<rect x="4" y="' + y + '" width="' + (w || 332) + '" height="46" rx="11" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/><circle cx="28" cy="' + (y + 23) + '" r="14" style="fill:var(--' + c + '-f)"/><text x="28" y="' + (y + 28.5) + '" text-anchor="middle" font-size="15.500" font-weight="900" fill="#fff">' + (i + 1) + '</text>' + T(52, y + 29, t, { a: 'start', b: 900, z: 17, c: c }) + T(t.length > 2 ? 108 : 98, y + 28, d, { a: 'start', z: 13 });
+      }
+      function dn(i) { return arrow(28, 50 + i * 62, 28, 65 + i * 62, 'sub'); }
+      return fig(324, row(0, 'amber', '提案', '政府機關或立法委員提出草案') + row(1, 'blue', '一讀', '唸出標題，交給委員會審查') + row(2, 'blue', '二讀', '回到院會，逐條討論') + row(3, 'blue', '三讀', '通常只改文字，整部表決') + row(4, 'purple', '公布', '總統 10 天內', 192) + dn(0) + dn(1) + dn(2) + dn(3) +
+        '<rect x="210" y="252" width="126" height="68" rx="11" stroke-width="2.200" stroke-dasharray="6 5" style="fill:var(--card);stroke:var(--no)"/>' + T(273, 272, '或是走覆議', { b: 900, z: 13.5, c: 'no' }) + T(273, 290, '行政院覺得做不到', { z: 11.5 }) + T(273, 307, '請立法院再投一次', { z: 11.5 }) + arrow(300, 237, 300, 251, 'no', 1));
+    },
+    /* 申論題：時間線 */
+    essay4: function () {
+      function dot(x, c) { return '<circle cx="' + x + '" cy="104" r="8" stroke-width="3" style="fill:var(--card);stroke:var(--' + c + ')"/>'; }
+      return fig(196, '<rect x="2" y="2" width="146" height="192" rx="12" style="fill:var(--coral-b)"/><rect x="152" y="2" width="186" height="192" rx="12" style="fill:var(--teal-b)"/>' + T(75, 21, '舊法：20 歲成年', { b: 900, z: 13.5, c: 'coral' }) + T(245, 21, '新法：18 歲成年', { b: 900, z: 13.5, c: 'teal' }) +
+        '<path d="M14 104H322" stroke-width="4" stroke-linecap="round" style="stroke:var(--wire)"/><path d="M150 30V192" stroke-width="2.400" stroke-dasharray="6 5" style="stroke:var(--sub)"/>' + arrow(300, 104, 330, 104, 'wire') + dot(75, 'coral') + dot(150, 'purple') + dot(252, 'teal') +
+        pawn(52, 66, 'purple', '甲') + pawn(98, 66, 'amber', '乙') + T(75, 132, '12 月 31 日', { b: 900, z: 13.5 }) + T(75, 150, '甲 18 歲，簽約', { z: 12.5 }) + T(75, 170, '父母是法定代理人', { b: 800, z: 12, c: 'coral' }) +
+        pawn(238, 66, 'coral', '父') + pawn(270, 66, 'coral', '母') + T(252, 132, '1 月 3 日', { b: 900, z: 13.5 }) + T(252, 150, '父母說不承認', { z: 12.5 }) + T(252, 170, '甲已經成年了', { b: 800, z: 12, c: 'teal' }) + T(172, 94, '1 月 1 日', { a: 'start', b: 800, z: 11.5 }).replace('x="172"', 'x="160"'));
     },
 
     /* ──────── 目錄小圖（2～11 章） ──────── */
