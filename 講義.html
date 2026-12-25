@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
 <script src="lock_config.js"></script>
-<script src="lock.js?v=4"></script>
-<script src="prefs.js?v=4"></script>
+<script src="lock.js?v=5"></script>
+<script src="prefs.js?v=5"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=4">
-<link rel="stylesheet" href="law.css?v=4">
+<link rel="stylesheet" href="ui.css?v=5">
+<link rel="stylesheet" href="law.css?v=5">
 </head>
 <body data-sj="amber">
 <header class="pk"><div class="wrap">
@@ -27,21 +27,22 @@
   <p>條文都是台灣現行的法律，引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>，修正日期和查證日期寫在每張條文卡下面。案例、白話、圖和題目都是自己寫、自己畫的，人物和情節是虛構的。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=4"></script>
-<script src="terms.js?v=4"></script>
-<script src="cast.js?v=4"></script>
-<script src="figs.js?v=4"></script>
-<script src="blocks.js?v=4"></script>
-<script src="sheet.js?v=4"></script>
-<script src="jy_intro.js?v=4"></script>
-<script src="store.js?v=4"></script>
-<script src="pwa.js?v=4" defer></script>
+<script src="law_text.js?v=5"></script>
+<script src="terms.js?v=5"></script>
+<script src="cast.js?v=5"></script>
+<script src="figs.js?v=5"></script>
+<script src="blocks.js?v=5"></script>
+<script src="sheet.js?v=5"></script>
+<script src="jy_intro.js?v=5"></script>
+<script src="store.js?v=5"></script>
+<script src="review.js?v=5"></script>
+<script src="pwa.js?v=5" defer></script>
 <script>
 /* 講義.html — 目錄（沒有 #）和章節（#intro-1，或 #intro-1/way 直接到某一段）
-   紀錄的格式寫在 store.js；區塊的畫法在 blocks.js；小視窗在 sheet.js。 */
+   紀錄的格式寫在 store.js；區塊的畫法在 blocks.js；小視窗在 sheet.js；答錯的題目放進錯題本（review.js）。 */
 (function () {
   'use strict';
-  var B = window.BLK, K = window.CAST, S = window.STORE, SEC = S.SEC, $ = function (id) { return document.getElementById(id); };
+  var B = window.BLK, K = window.CAST, S = window.STORE, R = window.REV, SEC = S.SEC, $ = function (id) { return document.getElementById(id); };
   var level = S.get('law_level', 'base') === 'exam' ? 'exam' : 'base', mode = S.get('law_mode', 'full') === 'quick' ? 'quick' : 'full';
 
   function guessOf(c) { return (c.sec.case || []).filter(function (b) { return b.t === 'guess'; })[0]; }
@@ -50,6 +51,7 @@
   function ctx(x, lv, md) {
     var q = S.getIn('law_quiz', x.id, null), v = x.c.qv || 1;
     return { id: x.id, next: nextOf(x), lv: (lv || level) === 'exam' ? 2 : 1, quick: (md || mode) === 'quick', guess: guessOf(x.c),
+      note: function (q) { var r = R.get(x.id + ':' + q.i); return r ? '<p class="rv">這題在錯題本裡，' + R.when(r.d) + '再考你一次。</p>' : ''; },
       st: { guess: S.getIn('law_case', x.id, null), quiz: q && q.v === v && q.a ? q.a : {}, stamp: S.getIn('law_stamp', x.id, null) } };
   }
   function blocks(x, k, c) { return (x.c.sec[k] || []).filter(function (b) { return (!b.lv || b.lv <= c.lv) && (!c.quick || b.q === 1); }); }
@@ -67,10 +69,13 @@
     var c = x.c, st = S.getIn('law_stamp', x.id, null), tag = link ? 'a' : 'div';
     return '<' + tag + (link ? ' href="#' + x.id + '"' : '') + ' class="cvr">' + K.xie({ f: st ? 'happy' : 'smile', p: 'peek' }) +
       '<div class="pn">' + window.FIGS.draw(c.fig).replace('<svg ', '<svg aria-hidden="true" ') + '<span class="tag">' + (link ? '第 ' + c.no + ' 章' : B.esc(c.cs)) + '</span></div>' + (st ? B.seal(st) : '') +
-      '<p class="q">' + B.esc(c.q) + '</p><div class="ft"><div class="tx">' +
+      '<p class="q">' + B.soft(c.q) + '</p><div class="ft"><div class="tx">' +
       (link ? '<b>' + B.esc(c.t) + '</b>入門約 ' + minutes(x, 'base', 'full') + ' 分鐘，國考約 ' + minutes(x, 'exam', 'full') + ' 分鐘</div><span class="go">' + (st ? '再讀一次' : '開始讀') + '</span>'
         : (st ? '練習全部答對，這個案子結案了。' : '練習全部答對，就能蓋「結案」章。') + '</div>') + '</div></' + tag + '>';
   }
+
+  /* 去練習頁的連結 */
+  function drill() { var n = R.due().length; return '<a class="tbtn" href="練習.html">' + (n ? '今天要複習 ' + n + ' 題' : '練習和錯題本') + '</a>'; }
 
   /* ---- 目錄 ---- */
   function contents() {
@@ -82,7 +87,7 @@
     $('lead').textContent = s.d;
     var ls = lx && SEC.filter(function (z) { return z.k === last.s; })[0];
     $('main').innerHTML = '<div class="wrap toc">' + s.ch.filter(function (c) { return c.sec; }).map(function (c) { return cover(S.find(s.id + '-' + c.no), 1); }).join('') +
-      (ls && ls.k !== 'case' ? '<p class="again"><a class="tbtn" href="#' + lx.id + '/' + ls.k + '">接著上次讀：' + ls.t + '</a></p>' : '') +
+      '<p class="again">' + (ls && ls.k !== 'case' ? '<a class="tbtn" href="#' + lx.id + '/' + ls.k + '">接著上次讀：' + ls.t + '</a>' : '') + drill() + '</p>' +
       '<div class="sub"><h2>接下來的案子</h2><p>還在寫，寫好一章就開一章。</p></div><ol class="tiles">' + s.ch.filter(function (c) { return !c.sec; }).map(function (c) {
         return '<li><i>第 ' + c.no + ' 章</i><b>' + B.esc(c.t) + '</b><span>' + B.esc(c.q) + '</span>' + window.FIGS.draw('t' + c.no).replace('<svg ', '<svg aria-hidden="true" ') + '</li>';
       }).join('') + '</ol></div>';
@@ -102,7 +107,7 @@
     document.title = x.c.t + '｜' + x.s.n + '｜法律學習';
     document.body.dataset.sj = x.s.c;
     $('home').href = '#'; $('home').textContent = x.s.n + '目錄';
-    $('h1').innerHTML = '<small>' + x.s.n + '　第 ' + x.c.no + ' 章</small>' + B.esc(x.c.t);
+    $('h1').innerHTML = '<small>' + x.s.n + '　第 ' + x.c.no + ' 章</small>' + B.soft(x.c.t);
     $('lead').textContent = '';
     $('main').innerHTML = '<div class="wrap"><div id="cover">' + cover(x) + '</div>' +
       '<div class="ctl">' + seg('level', '深度', [['base', '入門'], ['exam', '國考']], level) + seg('mode', '讀法', [['full', '完整'], ['quick', '快速']], mode) + '</div><p class="told" id="hint"></p></div>' +
@@ -110,10 +115,10 @@
     sections();
     window.LAWTINT();
   }
-  /* 最後面：下一章（寫好了才有）、回目錄 */
+  /* 最後面：下一章（寫好了才有）、練習、回目錄 */
   function after() {
     var n = S.find(nextOf(X));
-    return (n ? '<a class="go wide" href="#' + n.id + '">下一章：' + B.esc(n.c.q) + '</a>' : '') + '<p class="again"><a class="tbtn" href="#">回' + X.s.n + '目錄</a></p>';
+    return (n ? '<a class="go wide" href="#' + n.id + '">下一章：' + B.esc(n.c.q) + '</a>' : '') + '<p class="again">' + drill() + '<a class="tbtn" href="#">回' + X.s.n + '目錄</a></p>';
   }
   function sections() {
     TTS.stop();
@@ -202,7 +207,7 @@
   function today() { var d = new Date(); return (d.getFullYear() - 1911) + '.' + (d.getMonth() + 1) + '.' + d.getDate(); }
   function answer(i, v) {
     var a = ctx(X).st.quiz; if (a[i] != null) return;
-    a[i] = v; save(a);
+    a[i] = v; save(a); R.hit(X.id + ':' + i, v === quizOf(X.c).l[i].a);
     var s = B.score(quizOf(X.c), ctx(X));
     if (s.ok === s.all && !S.getIn('law_stamp', X.id, null)) S.setIn('law_stamp', X.id, today());
     drawQuiz(i);

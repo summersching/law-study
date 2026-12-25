@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
 <script src="lock_config.js"></script>
-<script src="lock.js?v=4"></script>
-<script src="prefs.js?v=4"></script>
+<script src="lock.js?v=5"></script>
+<script src="prefs.js?v=5"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=4">
-<link rel="stylesheet" href="law.css?v=4">
+<link rel="stylesheet" href="ui.css?v=5">
+<link rel="stylesheet" href="law.css?v=5">
 </head>
 <body data-sj="amber">
 <header><div class="wrap">
@@ -29,17 +29,18 @@
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
   <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
 </div></footer>
-<script src="law_text.js?v=4"></script>
-<script src="terms.js?v=4"></script>
-<script src="cast.js?v=4"></script>
-<script src="figs.js?v=4"></script>
-<script src="blocks.js?v=4"></script>
-<script src="sheet.js?v=4"></script>
-<script src="jy_intro.js?v=4"></script>
-<script src="store.js?v=4"></script>
-<script src="pwa.js?v=4" defer></script>
+<script src="law_text.js?v=5"></script>
+<script src="terms.js?v=5"></script>
+<script src="cast.js?v=5"></script>
+<script src="figs.js?v=5"></script>
+<script src="blocks.js?v=5"></script>
+<script src="sheet.js?v=5"></script>
+<script src="jy_intro.js?v=5"></script>
+<script src="store.js?v=5"></script>
+<script src="review.js?v=5"></script>
+<script src="pwa.js?v=5" defer></script>
 <script>
-/* index.html — 首頁：獬獬打招呼、開始／接著讀、書架（13 科）、每日一則
+/* index.html — 首頁：獬獬打招呼、開始／接著讀、練習、書架（13 科）、每日一則
    寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */
 (function () {
   'use strict';
@@ -73,6 +74,12 @@
     return '<div class="hello">' + K.xie({ f: f, p: p }) + '<p class="bal">' + B.rich(t) + '</p></div><a class="go wide" href="講義.html' + (go ? '#' + go : '') + '">' + B.esc(bt) + '</a>';
   }
 
+  /* ---- 練習：今天要複習幾題 ---- */
+  function drill() {
+    var n = window.REV.due().length, b = window.REV.book().length;
+    return '<a class="pr" href="練習.html"><b>練習</b><span>' + (n ? '今天要複習 ' + n + ' 題' : b ? '錯題本有 ' + b + ' 題，今天不用複習' : '錯題本、條文填空、猜條號') + '</span>' + (n ? '<i aria-hidden="true">' + n + '</i>' : '') + '</a>';
+  }
+
   /* ---- 書架 ---- */
   function shelf(from, to, extra) {
     return '<div class="shelf">' + BOOK.slice(from, to).map(function (b, i) {
@@ -91,7 +98,7 @@
   var laws = Object.keys(window.LAW_TEXT).map(function (id) { var a = window.LAW_TEXT[id]; return { k: '條文', c: window.LAWS[a.law].c, h: B.cite(id) + '：' + B.esc(a.t), x: '<p>' + B.rich(a.p[0].zh) + '</p>', law: id }; });
   var words = Object.keys(window.TERMS).map(function (w) { return { k: '用語', c: 'amber', h: B.esc(w), x: '<p>' + B.rich(window.TERMS[w]) + '</p>' }; });
   POOL = [laws, myths, words, tips, funs].filter(function (l) { return l.length; });
-  var now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), step = 0;
+  var now = new Date(), day = window.REV.day(), step = 0;
   function pick() { var n = day + step, g = POOL[n % POOL.length]; return g[Math.floor(n / POOL.length) % g.length]; }
   function daily() {
     var d = pick();
@@ -99,7 +106,7 @@
       '<div class="btnrow">' + (d.law ? '<button type="button" class="tbtn" data-law="' + d.law + '">看原文和白話</button>' : '') + '<button type="button" class="tbtn" data-next>換一則</button></div></div>';
   }
 
-  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() +
+  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() + drill() +
     '<div class="sub"><h2>每日一則</h2><p>' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日，每天換一則，一分鐘讀完。</p></div><div id="daily" aria-live="polite">' + daily() + '</div>' +
     '<div class="sub"><h2>書架</h2><p>一共 13 科，照這個順序一本一本開。點書背，看那一科在講什麼。</p></div>' + shelf(0, 7) + shelf(7, 13, K.nap()) + '</div>';
 

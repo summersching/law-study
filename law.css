@@ -12,7 +12,7 @@
 .m,.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .m-n{white-space:nowrap}.src .m-n,.legend .m-n{white-space:normal}
 a.term{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1.500px;text-underline-offset:.28em;cursor:help}
-.lkl.nb{white-space:nowrap}td .lkl.nb{white-space:normal}
+.lkl.nb{white-space:nowrap}td .lkl.nb,.lkl.nb wbr{white-space:normal}
 a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin:0 0 16px;padding:9px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:.88rem;line-height:1.6}
 
@@ -29,7 +29,7 @@ a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoratio
 .bal.w{max-width:none;align-self:stretch}.bal.r{align-self:flex-end}.bal.r::before{left:auto;right:var(--tx,42px)}
 .bal b{display:block;font-size:.8rem;font-weight:800;line-height:1.4}
 .pn.h .bal{max-width:none;padding:6px 10px 7px;font-size:.95rem;line-height:1.55}.pn.h .bals{padding:0 7px 8px}
-.w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}
+.w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}.w-shop{color:var(--amber)}
 @media (min-width:700px){.strip{grid-template-columns:repeat(4,1fr)}.strip .pn{grid-column:span 2}.strip .pn.w{grid-column:1/-1}.strip .pn.h{grid-column:span 2}}
 
 /* ── 封面 ── */
@@ -37,7 +37,7 @@ a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoratio
 .cvr>.stk{position:absolute;right:12px;top:-85px;z-index:1;width:108px}
 .pk h1,.pk p{padding-right:122px}
 .cvr .tag{position:absolute;left:0;top:0;padding:3px 13px 4px;border-radius:0 0 8px 0;background:var(--edge);color:#ffd43b;font-size:.9rem;font-weight:800;line-height:1.6}
-.cvr .q{position:relative;z-index:1;margin:-27px 0 0;color:#fff;font-size:1.75rem;font-weight:900;line-height:1.32;letter-spacing:.02em;text-align:center;text-wrap:balance;transform:rotate(-2deg);
+.cvr .q{position:relative;z-index:1;margin:-27px 0 0;color:#fff;font-size:1.75rem;font-weight:900;line-height:1.32;letter-spacing:.02em;text-align:center;text-wrap:balance;word-break:keep-all;transform:rotate(-2deg);
   text-shadow:3px 0 #1f1b2e,-3px 0 #1f1b2e,0 3px #1f1b2e,0 -3px #1f1b2e,2.100px 2.100px #1f1b2e,-2.100px 2.100px #1f1b2e,2.100px -2.100px #1f1b2e,-2.100px -2.100px #1f1b2e,2.800px 1.200px #1f1b2e,-2.800px 1.200px #1f1b2e,2.800px -1.200px #1f1b2e,-2.800px -1.200px #1f1b2e,1.200px 2.800px #1f1b2e,-1.200px 2.800px #1f1b2e,0 6px #1f1b2e,2px 5px #1f1b2e,-2px 5px #1f1b2e}
 .cvr .ft{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:.95rem;line-height:1.6}
 .cvr .ft .tx{flex:1;min-width:0}.cvr .ft .tx b{display:block;font-size:1.18rem;font-weight:900;line-height:1.45}
@@ -67,7 +67,8 @@ a.cvr:active{transform:scale(.99)}
 /* ── 首頁 ── */
 .hello{display:flex;align-items:center;gap:6px;margin:8px 0 18px}
 .hm{padding-bottom:36px}
-.go.wide{display:flex;min-height:54px;font-size:1.1rem}
+.go.wide{display:flex;width:100%;min-height:54px;font-size:1.1rem}
+.go:disabled{opacity:.45;cursor:default}
 .hello .stk{flex:none;width:122px}
 .hello .bal{max-width:none;flex:1;min-width:0;padding:10px 14px 11px}
 .hello .bal::before{top:auto;bottom:26px;left:-9px;transform:rotate(-45deg) skew(14deg,14deg)}
@@ -85,7 +86,12 @@ a.cvr:active{transform:scale(.99)}
 .daily .btnrow{margin:13px 0 0}
 .lockb{border:0;padding:6px 0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.28em}
 
-.again{margin:16px 0 0}
+.again{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 0}
+/* 首頁的練習入口：今天要複習的題數放在紅圓圈裡 */
+.pr{display:flex;align-items:center;gap:12px;margin:11px 0 0;padding:9px 17px;min-height:54px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;line-height:1.5}
+.pr b{flex:none;font-size:1.1rem;font-weight:900}.pr span{flex:1;min-width:0;font-size:.95rem}
+.pr::after{content:"";flex:none;width:9px;height:9px;margin:0 3px 0 -3px;border:solid var(--sub);border-width:2.500px 2.500px 0 0;transform:rotate(45deg)}
+.pr i{flex:none;min-width:1.900em;height:1.900em;padding:0 .5em;border-radius:1em;background:#d42a1c;color:#fff;font-style:normal;font-weight:900;line-height:1.900em;text-align:center}
 .toc{padding-bottom:34px}
 
 /* ── 關於 ── */
@@ -206,11 +212,12 @@ a.cvr:active{transform:scale(.99)}
 .tree .br a b{display:block;font-size:.88rem;color:inherit}
 .tree .k-teal a b{color:var(--teal)}.tree .k-coral a b{color:var(--coral)}.tree .k-purple a b{color:var(--purple)}
 
-/* ── 條文：書背顏色分法規（民法綠、刑法紅） ── */
+/* ── 條文：書背顏色分法規（民法綠、刑法紅、憲法紫、行政法藍、消費和勞動橘） ── */
 .law{--lw:var(--teal);--lwb:var(--teal-b);--lwf:var(--teal-f);margin:0 0 10px;padding:15px 16px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .law[data-w=coral]{--lw:var(--coral);--lwb:var(--coral-b);--lwf:var(--coral-f)}
 .law[data-w=purple]{--lw:var(--purple);--lwb:var(--purple-b);--lwf:var(--purple-f)}
 .law[data-w=blue]{--lw:var(--blue);--lwb:var(--blue-b);--lwf:var(--blue-f)}
+.law[data-w=amber]{--lw:var(--amber);--lwb:var(--amber-b);--lwf:var(--amber-f)}
 .law-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px}
 .law-h .no{padding:1px 10px;border-radius:8px;background:var(--lwf);color:#fff;font-weight:800;font-size:.95rem;line-height:1.7}
 .law-h .tt{font-weight:800;font-size:1.05rem;line-height:1.5}
@@ -312,6 +319,43 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .done .tx{flex:1;min-width:0;line-height:1.65}.done .tx b{display:block;font-size:1.15rem;font-weight:900}
 .done .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:9px}
 .gobtn{display:inline-flex;align-items:center;text-decoration:none;border:0;border-radius:13px;background:var(--cf);color:#fff;font-weight:800;padding:9px 17px;min-height:46px}
+
+/* ── 練習頁 ── */
+.pg{padding-bottom:36px}
+.fb .rv,.card .fb .rv{margin:7px 0 0;font-size:.92rem;font-weight:700;color:var(--sub)}
+.fb .nt{margin:7px 0 0}.fb .tbtn{background:var(--card)}
+.qq .q1{margin:11px 0 0}.qq .q1 p{margin:3px 0 0}
+.qq .src{margin:10px 0 0}
+.qq .ask{margin:14px 0 0;font-weight:700}
+.qq .gobtn{margin-top:13px}
+.blank{display:inline-block;min-width:4.600em;margin:0 .15em;border-bottom:2.500px solid var(--c);border-radius:6px 6px 0 0;background:var(--cb);color:var(--c);text-align:center;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:.84rem;font-weight:800;line-height:1.9}
+.prg{display:flex;align-items:center;gap:12px;margin:12px 0 14px}
+.prg b{flex:none;font-weight:900}
+.prg .tk{flex:1;height:10px;border-radius:5px;background:var(--tray);overflow:hidden}
+.prg .tk i{display:block;height:100%;border-radius:5px;background:var(--cf)}
+.nx{display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin:14px 0 0}
+.big1{display:block;font-size:1.25rem!important;font-weight:900!important;line-height:1.5!important}
+.flt .srow{margin:0 0 9px}.flt .srow .segc{background:var(--soft)}
+@media (min-width:601px){.flt .segc{flex-wrap:wrap}}   /* 電腦不能用手滑，改成換行 */
+.flt .told{margin:4px 0 11px}
+/* 錯題本：一題一列，右邊是答對幾次、哪一天再考 */
+.eb{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.eb button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 15px 12px;border:0;border-radius:14px;background:var(--card);box-shadow:var(--shadow);text-align:left;line-height:1.55}
+.eb .t{flex:1;min-width:0}
+.eb .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+.eb small{display:block;font-size:.84rem;color:var(--sub)}
+.eb .d{flex:none;text-align:center;font-size:.88rem;font-weight:800;color:var(--c);line-height:1.6}
+.dot{display:flex;gap:4px;justify-content:center;margin:0 0 3px}
+.dot i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--sub)}.dot i.on{background:var(--ok);box-shadow:none}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 0;padding:0;list-style:none}
+.how li{padding:9px 9px 10px;border-radius:12px;background:var(--cb);font-size:.88rem;line-height:1.5}
+.how li:nth-child(4){background:var(--m-xb)}
+.how b{display:block;font-weight:900}
+@media (max-width:460px){.how{grid-template-columns:1fr 1fr}}
+.sh-b .qt{margin:0 0 10px;line-height:1.7}.sh-b .qn{display:block;font-size:.9rem;font-weight:900;color:var(--coral)}
+.sh-b .btnrow{margin:13px 0 0}.sh-b .tbtn{background:var(--soft);box-shadow:none}
+.sh-b .q1{margin:10px 0 0;background:var(--soft)}
+.card .qt .qn{display:block;font-size:.9rem;font-weight:900;color:var(--c)}.card>.btnrow{margin:13px 0 0}
 
 /* ── 重點整理、數字、口訣 ── */
 .sum{margin:0;padding:0;list-style:none;counter-reset:n}

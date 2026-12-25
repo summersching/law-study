@@ -5,7 +5,9 @@
    BLK.cite(代號)          'civil-805-1' → '民法第 805 條之 1'
    BLK.law(代號, 選項)     一張條文卡；{mini:1} 只有標題和拆解（快速複習用）、{fold:1} 可以收合、{open:1} 收合但先打開
    BLK.legend()            顏色說明
-   BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的） }
+   BLK.soft(標題)          標題只在標點後面或「的」後面換行，詞不會被切開（配合 CSS 的 word-break:keep-all）
+   BLK.question(x, ctx)    一題；x = { q 題目, i 作答紀錄的位置, n 第幾題, tag 換掉「第 n 題」, sub 題目下面多放的, note 理由下面多放的 }
+   BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的）, note(x) 答完後理由下面多放的 }
    BLK.icon(名稱)          這裡自己畫的小圖示（喇叭、停止、放大、眼睛）
    朗讀：要唸的元素加 data-say；值是空的就唸元素裡的文字。 */
 (function () {
@@ -23,11 +25,12 @@
     for (var p = ''; p !== s;) { p = s; s = s.replace(/\{詞:([^{}=]*)(?:=[^{}]*)?\}/g, '$1').replace(/\{[要效但數]:([^{}]*)\}/g, '$1'); }
     return s.replace(/\*\*/g, '');
   }
+  function soft(s) { return esc(s).replace(/的(?=[^，。、：；？！「」]{2})/g, '的<wbr>'); }
   function lawId(n, a, b) { return LAWKEY[n] + '-' + a + (b ? '-' + b : ''); }
   function links(h) {
     return h.replace(CITE, function (m, n, a, b) {
       var id = lawId(n, a, b);
-      return TEXT[id] ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + m + '</a>' : m;
+      return TEXT[id] ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + (m.length > 9 ? m.replace(/^([^第]+)第/, '$1<wbr>第') : m) + '</a>' : m;   /* 名稱長的：窄手機可以在「第 n 條」前面換行 */
     });
   }
   function rich(s) {
@@ -101,7 +104,7 @@
     }
     a.p.forEach(function (p, i) { if (p.fold) fold.push(i + 1); else { flush(); body += para(p, many ? i + 1 : 0); } });
     flush();
-    body += split(a.sp) + eg(a.eg) + eg(a.no_eg, 1) + '<p class="law-f">' + esc(L.full) + (L.lab || '修正日期') + '：' + roc(L.rev) + (a.amd ? '。本條最近一次修正公布：' + roc(a.amd) : '') + '。查證日期：' + roc(a.chk) +
+    body += split(a.sp) + eg(a.eg) + eg(a.no_eg, 1) + '<p class="law-f">' + esc(L.full) + (L.lab || '修正日期') + '：' + roc(L.rev) + (a.amd ? '。本條最近一次修正' + (L.cmd ? '發布' : '公布') + '：' + roc(a.amd) : '') + '。查證日期：' + roc(a.chk) +
       '。<a href="' + url(id) + '" target="_blank" rel="noopener">看全國法規資料庫原文</a></p>';
     return o.fold ? '<details class="law"' + dw + (o.open ? ' open' : '') + '><summary><span class="law-h">' + name + '</span></summary>' + body + '</details>' : '<article class="law"' + dw + '>' + head + body + '</article>';
   }
@@ -220,10 +223,10 @@
   function quizList(b, c) { return b.l.map(function (q, i) { return { q: q, i: i }; }).filter(function (x) { return !x.q.lv || x.q.lv <= c.lv; }).map(function (x, n) { x.n = n + 1; return x; }); }
   function question(x, c, fresh) {
     var q = x.q, a = c.st.quiz[x.i], did = a != null, o = q.k === 'tf' ? ['對', '錯'] : q.o, good = a === q.a;
-    return '<div class="card qq' + (fresh ? ' fresh' : '') + '" data-q="' + x.i + '"><p class="qt"><span class="qn">第 ' + x.n + ' 題' + (q.lv === 2 ? '・國考' : '') + '</span>' + rich(q.q) + '</p><div class="opts' + (q.k === 'tf' ? ' two' : '') + '">' + o.map(function (t, i) {
+    return '<div class="card qq' + (fresh ? ' fresh' : '') + '" data-q="' + x.i + '"><p class="qt"><span class="qn">' + (x.tag || '第 ' + x.n + ' 題') + (q.lv === 2 ? '・國考' : '') + '</span>' + rich(q.q) + '</p>' + (x.sub || '') + '<div class="opts' + (q.k === 'tf' ? ' two' : '') + '">' + o.map(function (t, i) {
       var k = !did ? '' : i === q.a ? ' ok' : i === a ? ' bad' : '';
       return '<button type="button" class="opt' + k + '" data-a="' + i + '"' + (did ? ' disabled' : '') + '><b>' + (q.k === 'tf' ? (i ? '✕' : '○') : ABC[i]) + '</b><span>' + rich(t) + (did && i === q.a ? '<small>' + (i === a ? '你選的，正確' : '正確答案') + '</small>' : did && i === a ? '<small>你選的</small>' : '') + '</span>' + (k === ' bad' ? '<i class="butt" aria-hidden="true">' + CAST.butt() + '<em>咚！</em></i>' : '') + '</button>';
-    }).join('') + '</div>' + (did ? '<div class="fb ' + (good ? 'ok' : 'bad') + '" role="status"><b>' + (good ? WIN : LOSE)[x.i % 3] + '</b>' + rich(q.w) + '</div>' : '') + '</div>';
+    }).join('') + '</div>' + (did ? '<div class="fb ' + (good ? 'ok' : 'bad') + '" role="status"><b>' + (good ? WIN : LOSE)[x.i % 3] + '</b>' + rich(q.w) + (x.note || (c.note ? c.note(x) : '')) + '</div>' : '') + '</div>';
   }
   function score(b, c) {
     var l = quizList(b, c), did = 0, ok = 0;
@@ -238,5 +241,5 @@
   }
 
   function render(b, c) { return R[b.t] ? R[b.t](b, c) : ''; }
-  window.BLK = { esc: esc, rich: rich, plain: plain, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, score: score, done: done, types: Object.keys(R) };
+  window.BLK = { MK: MK, esc: esc, rich: rich, plain: plain, soft: soft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, score: score, done: done, types: Object.keys(R) };
 })();

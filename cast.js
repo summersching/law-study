@@ -8,11 +8,12 @@
      CAST.butt()                           低頭用角頂（答錯時出現）
      CAST.charge()                         低頭用角往右頂（內容，放進漫畫格）
      CAST.nap()                            趴著睡覺
-   人物（原創）：an 小安、zhe 阿哲、qing 小晴；配角：staff 站務人員、owner 失主
+   人物（原創）：an 小安、zhe 阿哲、qing 小晴；配角：staff 站務人員、owner 失主、shop 店家老闆
      CAST.kid('an', { f:表情, arm:動作 })   上半身（內容），頭的中心在 (0,0)，身體到 y=97
        f：smile wow grin greedy worry calm shock　arm：none point three up think　m:1 左右相反　hat:顏色 戴安全帽
      CAST.avatar('an')                     圓形頭像（<svg>）；'xie' 是獬獬
    道具：wallet 錢包、wallet2 打開的錢包、bill 鈔票、idcard 證件、bench 長椅、cam 相機、lawbook 六法、scooter 機車（車頭朝右）、
+         dino 恐龍抱枕（臉朝右）、carton 打開的紙箱、notice 貼著膠帶的公告、phone 手機（裡面可以放圖）、
          boom 漫畫大字、burst 爆炸框、rays 放射線、speed 速度線、tone 網點
    外框一律深墨色 INK；整隻獬獬有白色貼紙邊（law.css 的 .stk），深色主題也看得清楚。 */
 (function () {
@@ -136,11 +137,12 @@
     zhe: P('M-29 4C-34 -7 -32 -18 -28 -23L-37 -28-23 -32-24 -45-10 -37-2 -51 7 -38 21 -46 20 -33 36 -32 28 -22C33 -14 32 -5 29 4 25 -1 22 -8 20 -15 8 -11 -8 -11 -19 -16-21 -8 -25 0 -29 4Z', '#9a5522'),
     qing: P('M-29 8C-38 -20 -24 -43 1 -43 26 -43 38 -20 29 8 28 -4 22 -13 11 -21 3 -11 -13 -6 -22 -5 -26 -2 -28 3 -29 8Z', '#5a3fa0') + P('M-21 -24C-17 -31 -10 -35 -3 -36', '', 'stroke="#a78bfa" ' + sw(3.4)) + P('M17 -30l11 6-4 7-11-6Z', GOLD, sw(2.2)),
     staff: P('M-28 0C-30 -14 -22 -22 0 -22S30 -14 28 0L22 -8H-22Z', '#3a3347') + P('M-31 -14C-31 -38 -16 -45 0 -45S31 -38 31 -14C20 -20 -20 -20 -31 -14Z', '#23418f') + P('M-31 -14C-20 -21 20 -21 31 -14 24 -6 -24 -6 -31 -14Z', INK) + C(0, -31, 5.5, GOLD, sw(2.2)),
+    shop: P('M-28 6C-32 -16 -20 -30 0 -30S32 -16 28 6L22 -8H-22Z', '#4b3a34') + P('M-32 -12C-32 -38 -16 -46 0 -46S32 -38 32 -12C20 -19 -20 -19 -32 -12Z', '#ff6f5e') + P('M30 -18L46 -28 45 -16 50 -8 33 -10Z', '#ff6f5e', sw(2.6)) + [[-18, -26], [-4, -34], [12, -31], [22, -22]].map(function (q) { return C(q[0], q[1], 2.6, '#fff', NO); }).join(''),
     owner: CURL.map(function (q) { return C(q[0], q[1], q[2], '#8c8496'); }).join('') + P('M-24 -8C-24 -34 24 -34 24 -8 16 -16 -16 -16 -24 -8Z', '#8c8496', NO)
   };
-  var COAT = { an: '#3f86f4', zhe: '#ff8b2b', qing: '#9166f2', staff: '#2f55b8', owner: '#36a269' };
-  var TINT = { an: '#cfe3ff', zhe: '#ffe0bd', qing: '#e2d6ff', staff: '#d5e2ff', owner: '#cff3dc', xie: '#ffe27a' };
-  var NAME = { an: '小安', zhe: '阿哲', qing: '小晴', staff: '站務人員', owner: '失主', xie: '獬獬' };
+  var COAT = { an: '#3f86f4', zhe: '#ff8b2b', qing: '#9166f2', staff: '#2f55b8', owner: '#36a269', shop: '#2f9e8f' };
+  var TINT = { an: '#cfe3ff', zhe: '#ffe0bd', qing: '#e2d6ff', staff: '#d5e2ff', owner: '#cff3dc', shop: '#ffd9d0', xie: '#ffe27a' };
+  var NAME = { an: '小安', zhe: '阿哲', qing: '小晴', staff: '站務人員', owner: '失主', shop: '店家', xie: '獬獬' };
 
   function dots(k) { return E(-10, 4, 3.6 * k, 5 * k, INK, NO) + E(10, 4, 3.6 * k, 5 * k, INK, NO) + C(-8.8, 2, 1.3 * k, '#fff', NO) + C(11.2, 2, 1.3 * k, '#fff', NO); }
   /* 每種表情：眼睛、眉毛、嘴巴、其他 */
@@ -168,7 +170,8 @@
     zhe: P('M-12 39C-6 47 6 47 12 39', '', sw(2.6)) + P('M0 56l4 8 9 1-6.5 6 1.7 9-8.200-4.500-8.200 4.500 1.700-9-6.500-6 9-1Z', '#ffe27a', sw(2.2)),
     qing: P('M-12 37 0 58 12 37 7 34H-7Z', '#fff', sw(2.4)) + P('M-14 38-20 52-9 56 0 76 9 56 20 52 14 38', '', sw(2.6)),
     staff: P('M-12 37 0 52 12 37', '#fff', sw(2.4)) + P('M-3 50h6l2 18-5 6-5-6Z', RED, sw(2.2)) + P('M14 58h10v7H14Z', GOLD, sw(2)),
-    owner: P('M-13 38C-6 50 6 50 13 38', '#fff', sw(2.6))
+    owner: P('M-13 38C-6 50 6 50 13 38', '#fff', sw(2.6)),
+    shop: P('M-15 40L-19 60C-23 74 -23 86 -22 97H22C23 86 23 74 19 60L15 40', '#fff7e6', sw(2.6)) + P('M-12 72H12V88H-12Z', '#ffe0a8', sw(2.4))
   };
   function hand(x, y, r) { return C(x, y, r, SKIN); }
   function finger(d) { return P(d, '', sw(9.5)) + P(d, '', 'stroke="' + SKIN + '" ' + sw(4.5)); }
@@ -229,6 +232,36 @@
       P('M33 -36C31 -46 27 -50 14 -50', '', sw(7)) + P('M22 -49L27 -63', '', sw(3)) + E(28, -67, 8, 6, '#dff4ff', sw(2.6)) + E(45, -25, 5.5, 8.5, '#ffe45c', sw(2.6)) + P('M-71 -10h7v9h-7Z', '#ffd43b', sw(2.4)) +
       P('M-80 6L-64 3 -61 15 -77 18Z', '#fff', sw(2.4)) + P('M-76 11L-66 9', '', sw(2))), x, y, s, r);
   }
+  /* 恐龍抱枕：臉朝右，寬約 120、高約 110 */
+  function dino(x, y, s, r) {
+    return put(ink(P('M-10 -50L-24 -64 -28 -44ZM-27 -40L-45 -46 -33 -24ZM-32 -20L-52 -24 -44 -6ZM-52 -4L-70 -6 -62 9Z', '#ff9f2e') +
+      P('M-26 44C-42 44 -50 36 -50 25 -60 28 -74 22 -82 8 -70 12 -60 8 -54 0 -48 -9 -38 -15 -28 -17 -33 -38 -20 -55 3 -55 27 -55 42 -43 40 -28 38 -16 25 -10 13 -10 23 2 27 24 19 44Z', '#7bd45f') +
+      P('M8 -4C18 8 20 28 12 43H-9C-15 27 -9 6 8 -4Z', '#fff4d9', sw(2.4)) + E(-22, 45, 15, 8.5, '#7bd45f') + E(12, 45, 14, 8.5, '#7bd45f') + P('M-28 41v5M-21 40v6M7 41v5M14 40v6', '', sw(2)) +
+      P('M8 6C16 3 25 5 27 11 24 17 14 17 8 13', '#7bd45f') + C(14, -34, 6, INK, NO) + C(16.4, -36.6, 2.3, '#fff', NO) + E(1, -22, 5.5, 3.6, BLUSH, NO) + P('M37 -23C31 -17 21 -17 15 -20', '', sw(2.6)) + C(34, -36, 1.9, INK, NO) + P('M6 -43Q13 -47 20 -43', '', sw(3)) +
+      P('M-38 14C-40 22 -38 30 -34 35', '', sw(2) + ' stroke-dasharray="3 5"')), x, y, s, r);
+  }
+  /* 打開的大紙箱：t 是箱子上的字 */
+  function carton(x, y, s, t) {
+    return put(ink(P('M-62 -12L-46 -34H46L62 -12Z', '#7d5230') + P('M-46 -34L-66 -52 -88 -30 -62 -12Z', '#e2ad72') + P('M46 -34L66 -52 88 -30 62 -12Z', '#e2ad72') +
+      C(-34, -14, 9, '#fff', sw(2.4)) + C(-18, -18, 10, '#fff', sw(2.4)) + C(0, -14, 9, '#fff', sw(2.4)) + C(17, -18, 10, '#fff', sw(2.4)) + C(35, -14, 9, '#fff', sw(2.4)) +
+      P('M-62 -12H62V62H-62Z', '#d99e5f') + P('M-9 -12H9V8H-9Z', '#f6d9a8', sw(2.4)) + (t ? P('M36 50V34M30 39L36 32 42 39M50 50V34M44 39L50 32 56 39', '', sw(2.6)) : '')) +
+      (t ? '<text x="-6" y="44" text-anchor="middle" font-size="25" font-weight="900" fill="' + INK + '">' + t + '</text>' : ''), x, y, s);
+  }
+  /* 公告：l 是一行一行的字 [字, 大小]，寬 w、高 h，左上角的膠帶 */
+  function notice(x, y, s, r, l, w, h, head) {
+    var at = -h / 2 + 34, tx = '';
+    l.forEach(function (q) { at += q[1] * 1.22; tx += '<text x="0" y="' + (at - q[1] * .2).toFixed(1) + '" text-anchor="middle" font-size="' + q[1] + '" font-weight="900" fill="' + (q[2] || INK) + '">' + q[0] + '</text>'; });
+    return put(ink(P('M' + -w / 2 + ' ' + -h / 2 + 'H' + w / 2 + 'V' + (h / 2 - 12) + 'L' + (w / 2 - 14) + ' ' + h / 2 + 'H' + -w / 2 + 'Z', '#fffdf4') + P('M' + -w / 2 + ' ' + -h / 2 + 'H' + w / 2 + 'V' + (-h / 2 + 28) + 'H' + -w / 2 + 'Z', RED) + P('M' + (w / 2 - 14) + ' ' + h / 2 + 'V' + (h / 2 - 12) + 'H' + w / 2, '#e8dfc8', sw(2.4)) +
+      P('M' + (-w / 2 - 10) + ' ' + (-h / 2 + 10) + 'l18-18 8 8-18 18ZM' + (w / 2 + 10) + ' ' + (-h / 2 + 10) + 'l-18-18-8 8 18 18Z', '#ffe27a', sw(2.4))) +
+      '<text x="0" y="' + (-h / 2 + 21) + '" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">' + (head || '公告') + '</text>' + tx, x, y, s, r);
+  }
+  /* 手機：inner 畫在螢幕裡（中心 0,0），寬 w、高 h */
+  function phone(x, y, s, r, inner, w, h, bg) {
+    var id = 'ph' + (++uid), a = -w / 2, b = -h / 2;
+    return put('<defs><clipPath id="' + id + '"><rect x="' + (a + 7) + '" y="' + (b + 10) + '" width="' + (w - 14) + '" height="' + (h - 24) + '" rx="6"/></clipPath></defs>' +
+      ink('<rect x="' + a + '" y="' + b + '" width="' + w + '" height="' + h + '" rx="16" fill="#2f2a44"/>') + '<rect x="' + (a + 7) + '" y="' + (b + 10) + '" width="' + (w - 14) + '" height="' + (h - 24) + '" rx="6" fill="' + (bg || '#cdeffc') + '"/>' +
+      '<g clip-path="url(#' + id + ')">' + inner + '</g><path d="M-13 ' + (h / 2 - 7) + 'h26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>', x, y, s, r);
+  }
   function star(n, r1, r2, rot) {
     var d = '', i, a, r;
     for (i = 0; i < n * 2; i++) { a = (i * 180 / n + (rot || 0)) * Math.PI / 180; r = i % 2 ? r2 : r1; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); }
@@ -256,5 +289,5 @@
 
   window.CAST = { INK: INK, C: C, E: E, P: P, NO: NO, sw: sw, ink: ink, put: put, flip: flip, limb: limb, boom: boom, svg: svg,
     xie: xie, xieG: xieG, xHead: xHead, butt: butt, charge: charge, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
-    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
+    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
 })();
