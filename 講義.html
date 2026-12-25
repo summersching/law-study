@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
 <script src="lock_config.js"></script>
-<script src="lock.js?v=3"></script>
-<script src="prefs.js?v=3"></script>
+<script src="lock.js?v=4"></script>
+<script src="prefs.js?v=4"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=3">
-<link rel="stylesheet" href="law.css?v=3">
+<link rel="stylesheet" href="ui.css?v=4">
+<link rel="stylesheet" href="law.css?v=4">
 </head>
 <body data-sj="amber">
 <header class="pk"><div class="wrap">
@@ -27,15 +27,15 @@
   <p>條文都是台灣現行的法律，引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>，修正日期和查證日期寫在每張條文卡下面。案例、白話、圖和題目都是自己寫、自己畫的，人物和情節是虛構的。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=3"></script>
-<script src="terms.js?v=3"></script>
-<script src="cast.js?v=3"></script>
-<script src="figs.js?v=3"></script>
-<script src="blocks.js?v=3"></script>
-<script src="sheet.js?v=3"></script>
-<script src="jy_intro.js?v=3"></script>
-<script src="store.js?v=3"></script>
-<script src="pwa.js?v=3" defer></script>
+<script src="law_text.js?v=4"></script>
+<script src="terms.js?v=4"></script>
+<script src="cast.js?v=4"></script>
+<script src="figs.js?v=4"></script>
+<script src="blocks.js?v=4"></script>
+<script src="sheet.js?v=4"></script>
+<script src="jy_intro.js?v=4"></script>
+<script src="store.js?v=4"></script>
+<script src="pwa.js?v=4" defer></script>
 <script>
 /* 講義.html — 目錄（沒有 #）和章節（#intro-1，或 #intro-1/way 直接到某一段）
    紀錄的格式寫在 store.js；區塊的畫法在 blocks.js；小視窗在 sheet.js。 */
@@ -46,9 +46,10 @@
 
   function guessOf(c) { return (c.sec.case || []).filter(function (b) { return b.t === 'guess'; })[0]; }
   function quizOf(c) { return (c.sec.prac || []).filter(function (b) { return b.t === 'quiz'; })[0]; }
+  function nextOf(x) { var n = x.s.ch.filter(function (c) { return c.sec && c.no > x.c.no; })[0]; return n ? x.s.id + '-' + n.no : ''; }
   function ctx(x, lv, md) {
     var q = S.getIn('law_quiz', x.id, null), v = x.c.qv || 1;
-    return { id: x.id, lv: (lv || level) === 'exam' ? 2 : 1, quick: (md || mode) === 'quick', guess: guessOf(x.c),
+    return { id: x.id, next: nextOf(x), lv: (lv || level) === 'exam' ? 2 : 1, quick: (md || mode) === 'quick', guess: guessOf(x.c),
       st: { guess: S.getIn('law_case', x.id, null), quiz: q && q.v === v && q.a ? q.a : {}, stamp: S.getIn('law_stamp', x.id, null) } };
   }
   function blocks(x, k, c) { return (x.c.sec[k] || []).filter(function (b) { return (!b.lv || b.lv <= c.lv) && (!c.quick || b.q === 1); }); }
@@ -109,6 +110,11 @@
     sections();
     window.LAWTINT();
   }
+  /* 最後面：下一章（寫好了才有）、回目錄 */
+  function after() {
+    var n = S.find(nextOf(X));
+    return (n ? '<a class="go wide" href="#' + n.id + '">下一章：' + B.esc(n.c.q) + '</a>' : '') + '<p class="again"><a class="tbtn" href="#">回' + X.s.n + '目錄</a></p>';
+  }
   function sections() {
     TTS.stop();
     var c = ctx(X), l = secs(X, c);
@@ -117,7 +123,7 @@
     $('secs').innerHTML = l.map(function (s, i) {
       return '<section class="sec" id="s-' + s.k + '" data-c="' + s.c + '"><div class="wrap"><div class="hd"><div class="l"><h2><span class="n">' + (i + 1) + '</span>' + s.t + '</h2><p class="bal">' + (c.quick ? s.quick : s.say) + '</p>' +
         (TTS.ok ? '<div class="btnrow"><button type="button" class="say" data-saybtn>' + B.icon('say') + '<span>朗讀</span></button></div>' : '') + '</div>' + K.xie(s.xie) + '</div>' +
-        (s.k === 'idea' && !c.quick ? B.legend() : '') + body(X, s.k, c) + (i === l.length - 1 ? '<p class="again"><a class="tbtn" href="#">回' + X.s.n + '目錄</a></p>' : '') + '</div></section>';
+        (s.k === 'idea' && !c.quick ? B.legend() : '') + body(X, s.k, c) + (i === l.length - 1 ? after() : '') + '</div></section>';
     }).join('');
     spy = l.map(function (s) { return $('s-' + s.k); });
     onscroll();
@@ -151,7 +157,7 @@
       var v = syn.getVoices(), f = function (re) { return v.filter(function (x) { return re.test(x.lang.replace('_', '-')); })[0]; };
       return f(/^zh-(TW|Hant)/i) || f(/^zh/i) || null;
     }
-    function text(e) { return (e.dataset.say || e.textContent).replace(/→/g, '，').replace(/[①②③④]/g, function (c) { return '第' + '一二三四'['①②③④'.indexOf(c)] + '，'; }).replace(/[「」『』]/g, '').trim(); }
+    function text(e) { return (e.dataset.say || e.textContent).replace(/\u00a0/g, ' ').replace(/→/g, '，').replace(/[①②③④]/g, function (c) { return '第' + '一二三四'['①②③④'.indexOf(c)] + '，'; }).replace(/[「」『』]/g, '').trim(); }
     function face(on, t) { if (!btn) return; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.innerHTML = B.icon(on ? 'stop' : 'say') + '<span>' + (t || (on ? '停止' : '朗讀')) + '</span>'; }
     function stop(t) { run++; if (ok) syn.cancel(); if (cur) cur.classList.remove('saying'); cur = null; list = []; face(false, t); btn = null; }
     function next(id) {
@@ -209,9 +215,17 @@
     if (first != null) show(document.querySelector('[data-q="' + first + '"]'), 'center');
   }
 
+  /* ---- 複製範例文件；不給用剪貼簿的瀏覽器，改成幫忙選取文字 ---- */
+  function copy(btn) {
+    var box = btn.closest('.card').querySelector('.paper'), said = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = '複製這份範例'; }, 2500); };
+    var pick = function () { var r = document.createRange(), s = getSelection(); r.selectNodeContents(box); s.removeAllRanges(); s.addRange(r); said('已經選起來，請長按複製'); };
+    if (!navigator.clipboard) return pick();
+    navigator.clipboard.writeText([].map.call(box.children, function (e) { return e.textContent; }).join('\n')).then(function () { said('複製好了'); }, pick);
+  }
+
   /* ---- 點擊（條文、用語、放大圖由 sheet.js 處理） ---- */
   function hit(e) {
-    var t = e.target.closest('[data-law],[data-term],[data-big],[data-level],[data-mode],[data-go],[data-saybtn],[data-hidezh],[data-allopen],[data-guess],[data-a],[data-redo],.hidezh .zh');
+    var t = e.target.closest('[data-law],[data-term],[data-big],[data-level],[data-mode],[data-go],[data-saybtn],[data-hidezh],[data-allopen],[data-guess],[data-a],[data-redo],[data-copy],.hidezh .zh');
     if (!t) return;
     var d = t.dataset;
     if (d.law || d.term || d.big) return;
@@ -241,6 +255,7 @@
       var s = document.querySelector('.guess .sel'); if (s) s.focus({ preventScroll: true });
       return;
     }
+    if ('copy' in d) return copy(t);
     if (d.a) return answer(+t.closest('[data-q]').dataset.q, +d.a);
     if (d.redo) return redo(d.redo);
     if (t.classList.contains('zh')) t.classList.toggle('peek');

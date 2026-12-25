@@ -11,7 +11,7 @@
   --teal:#00705a;--teal-b:#d3f7e9;--teal-f:#007a62;--blue:#1a55d6;--blue-b:#dfeaff;--blue-f:#2b66ea;--purple:#6b35d4;--purple-b:#ece2ff;--purple-f:#7c48e8;
   --coral:#bd2b16;--coral-b:#ffe4dd;--coral-f:#d63a21;--amber:#875100;--amber-b:#fff0bf;--amber-f:#a35f00;
   --m-y:#1a55d6;--m-yb:#dfeaff;--m-x:#1b7a2f;--m-xb:#dcf5dc;--m-b:#7a2fc0;--m-bb:#f0e2ff;--m-n:#b34700;--m-nb:#ffe6cf;--hl:#ffe45c;
-  --ok:#1b7a2f;--no:#c62f1c;--no-b:#ffe4e0;--paper:#fffdf6;--cap:#fff6cf;--bal:#fff;--lens:#fff7c9;--foot:#1f1b2e;--foot-t:#d9d3ea}
+  --ok:#1b7a2f;--no:#c62f1c;--no-b:#ffe4e0;--paper:#fffdf6;--cap:#fff6cf;--bal:#fff;--lens:#fff7c9;--foot:#1f1b2e;--foot-t:#d9d3ea;--ice:#d9f1ff;--ice-t:#0b4f8a}
 :root[data-theme="warm"]{
   --g-amber:#f6f3ec;--g-teal:#f6f3ec;--g-blue:#f6f3ec;--g-purple:#f6f3ec;--g-coral:#f6f3ec;--sub:#645f70;--line:#e8e3d8;--shadow:0 1px 3px rgba(43,42,39,.13);--soft:#f7f4ec;--tray:#ebe6db;--foot:#f6f3ec;--foot-t:#645f70}
 :root[data-theme="white"]{
@@ -21,13 +21,13 @@
   --card:#211e2c;--ink:#f0ecf7;--sub:#b3adc4;--line:#3b3650;--edge:#0a0911;--wire:#8f88a8;--seg-on:#5a5374;--tray:rgba(255,255,255,.12);--focus:#5b8cff;--soft:#2a2638;
   --teal:#66d9b4;--teal-b:#123a2c;--blue:#93bdff;--blue-b:#1b2f52;--purple:#c5b0ff;--purple-b:#33265c;--coral:#ffa18f;--coral-b:#4a211a;--amber:#ffcf6b;--amber-b:#40300d;
   --m-y:#93bdff;--m-yb:#1b2f52;--m-x:#8be08f;--m-xb:#17371c;--m-b:#dcb2ff;--m-bb:#3c2155;--m-n:#ffb77a;--m-nb:#472a10;--hl:rgba(255,212,84,.32);
-  --ok:#8be08f;--no:#ff9686;--no-b:#451f1a;--paper:#272335;--cap:#3a3115;--bal:#2c283a;--lens:#4a4220;--foot:#0f0d17;--foot-t:#b3adc4}}
+  --ok:#8be08f;--no:#ff9686;--no-b:#451f1a;--paper:#272335;--cap:#3a3115;--bal:#2c283a;--lens:#4a4220;--foot:#0f0d17;--foot-t:#b3adc4;--ice:#143247;--ice-t:#9ad6ff}}
 :root[data-theme="dark"]{
   --g-amber:#2a2412;--g-teal:#11291f;--g-blue:#12263a;--g-purple:#251d40;--g-coral:#371d19;
   --card:#211e2c;--ink:#f0ecf7;--sub:#b3adc4;--line:#3b3650;--edge:#0a0911;--wire:#8f88a8;--seg-on:#5a5374;--tray:rgba(255,255,255,.12);--focus:#5b8cff;--soft:#2a2638;
   --teal:#66d9b4;--teal-b:#123a2c;--blue:#93bdff;--blue-b:#1b2f52;--purple:#c5b0ff;--purple-b:#33265c;--coral:#ffa18f;--coral-b:#4a211a;--amber:#ffcf6b;--amber-b:#40300d;
   --m-y:#93bdff;--m-yb:#1b2f52;--m-x:#8be08f;--m-xb:#17371c;--m-b:#dcb2ff;--m-bb:#3c2155;--m-n:#ffb77a;--m-nb:#472a10;--hl:rgba(255,212,84,.32);
-  --ok:#8be08f;--no:#ff9686;--no-b:#451f1a;--paper:#272335;--cap:#3a3115;--bal:#2c283a;--lens:#4a4220;--foot:#0f0d17;--foot-t:#b3adc4}
+  --ok:#8be08f;--no:#ff9686;--no-b:#451f1a;--paper:#272335;--cap:#3a3115;--bal:#2c283a;--lens:#4a4220;--foot:#0f0d17;--foot-t:#b3adc4;--ice:#143247;--ice-t:#9ad6ff}
 
 /* 科目主色：頁首和封面的底色 */
 body{--bg:var(--g-amber)}

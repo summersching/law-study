@@ -5,7 +5,7 @@
    BLK.cite(代號)          'civil-805-1' → '民法第 805 條之 1'
    BLK.law(代號, 選項)     一張條文卡；{mini:1} 只有標題和拆解（快速複習用）、{fold:1} 可以收合、{open:1} 收合但先打開
    BLK.legend()            顏色說明
-   BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態 }
+   BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的） }
    BLK.icon(名稱)          這裡自己畫的小圖示（喇叭、停止、放大、眼睛）
    朗讀：要唸的元素加 data-say；值是空的就唸元素裡的文字。 */
 (function () {
@@ -27,7 +27,7 @@
   function links(h) {
     return h.replace(CITE, function (m, n, a, b) {
       var id = lawId(n, a, b);
-      return TEXT[id] ? '<a class="lkl" role="button" tabindex="0" data-law="' + id + '">' + m + '</a>' : m;
+      return TEXT[id] ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + m + '</a>' : m;
     });
   }
   function rich(s) {
@@ -39,7 +39,8 @@
         return TERMS[k] ? '<a class="term" role="button" tabindex="0" data-term="' + k + '">' + a + '</a>' : a;
       }).replace(/\{([要效但數]):([^{}]*)\}/g, function (m, k, t) { return '<span class="m m-' + MK[k] + '">' + t + '</span>'; });
     }
-    return s.replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/（[ㄅ-ㄩ˙ˊˇˋ ]+）/g, '<span class="nw">$&</span>');
+    return s.replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/（[ㄅ-ㄩ˙ˊˇˋ ]+）/g, '<span class="nw">$&</span>')
+      .replace(/(第|之) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0');   /* 「第 2 條」「6 個月」不要在數字旁邊換行 */
   }
   function cite(id) {
     var a = TEXT[id]; if (!a) return id;
@@ -70,10 +71,16 @@
     });
     return out + esc(p.src.slice(at));
   }
+  /* 一項底下的各款；標 fold:1 的收在「看其他各款」裡 */
+  function items(k) {
+    var open = k.filter(function (q) { return !q.fold; }), rest = k.filter(function (q) { return q.fold; });
+    return '<div class="kk">' + open.map(function (q) { return para(q); }).join('') +
+      (rest.length ? '<details><summary>看其他 ' + rest.length + ' 款</summary>' + rest.map(function (q) { return para(q); }).join('') + '</details>' : '') + '</div>';
+  }
   function para(p, no) {
     return '<div class="pp">' + (no ? '<span class="pn1">第 ' + no + ' 項</span>' : '') +
       '<p class="src">' + mark(p) + '</p><p class="zh"><i>白話</i><span data-say>' + rich(p.zh) + '</span></p>' +
-      (p.k ? '<div class="kk">' + p.k.map(function (q) { return para(q); }).join('') + '</div>' : '') + '</div>';
+      (p.k ? items(p.k) : '') + '</div>';
   }
   function split(sp, say) {
     return '<dl class="sp">' + sp.map(function (r) { return '<div class="sp-' + MK[r[0]] + '"><dt>' + MKN[r[0]] + '</dt><dd' + (say ? ' data-say="' + MKN[r[0]] + '：' + esc(plain(r[1])) + '"' : '') + '>' + rich(r[1]) + '</dd></div>'; }).join('') + '</dl>';
@@ -83,7 +90,7 @@
     var a = TEXT[id]; if (!a) return '';
     var many = a.p.length > 1;
     var name = '<span class="no" data-say="' + cite(id) + '，' + esc(a.t) + '">' + cite(id) + '</span><span class="tt">' + esc(a.t) + '</span>', head = '<div class="law-h">' + name + '</div>';
-    var dw = ' data-w="' + a.law + '"';
+    var L = LAWS[a.law], dw = ' data-w="' + L.c + '"';
     if (o.mini) return '<div class="law mini"' + dw + '>' + head + split(a.sp, 1) + '<button type="button" class="tbtn" data-law="' + id + '">看原文和白話</button></div>';
     var body = '', fold = [];
     function flush() {
@@ -94,8 +101,7 @@
     }
     a.p.forEach(function (p, i) { if (p.fold) fold.push(i + 1); else { flush(); body += para(p, many ? i + 1 : 0); } });
     flush();
-    var L = LAWS[a.law];
-    body += split(a.sp) + eg(a.eg) + eg(a.no_eg, 1) + '<p class="law-f">' + esc(L.full) + '修正日期：' + roc(L.rev) + (a.amd ? '。本條最近一次修正公布：' + roc(a.amd) : '') + '。查證日期：' + roc(a.chk) +
+    body += split(a.sp) + eg(a.eg) + eg(a.no_eg, 1) + '<p class="law-f">' + esc(L.full) + (L.lab || '修正日期') + '：' + roc(L.rev) + (a.amd ? '。本條最近一次修正公布：' + roc(a.amd) : '') + '。查證日期：' + roc(a.chk) +
       '。<a href="' + url(id) + '" target="_blank" rel="noopener">看全國法規資料庫原文</a></p>';
     return o.fold ? '<details class="law"' + dw + (o.open ? ' open' : '') + '><summary><span class="law-h">' + name + '</span></summary>' + body + '</details>' : '<article class="law"' + dw + '>' + head + body + '</article>';
   }
@@ -112,7 +118,7 @@
     return '<ol class="stp">' + s.map(function (r) { return '<li><span class="sl s-' + (STEP[r[0]] || 'purple') + '">' + esc(r[0]) + '</span><span class="st1" data-say="' + esc(r[0]) + '：' + esc(plain(r[1])) + '">' + rich(r[1]) + '</span></li>'; }).join('') + '</ol>';
   }
   /* 對話框：[誰, 說什麼, 1 = 靠右] */
-  function bal(r) { var n = CAST.name(r[0]); return '<p class="bal' + (r[2] ? ' r' : '') + '" data-say="' + n + '說：' + esc(plain(r[1])) + '"><b class="w-' + r[0] + '">' + n + '</b>' + rich(r[1]) + '</p>'; }
+  function bal(r) { var n = CAST.name(r[0]); return '<p class="bal' + (r[2] === 2 ? ' w' : r[2] ? ' r' : '') + '" data-say="' + n + '說：' + esc(plain(r[1])) + '"><b class="w-' + r[0] + '">' + n + '</b>' + rich(r[1]) + '</p>'; }
   /* 一句錯的（阿哲）配一句對的（獬獬） */
   function duel(l1, t1, l2, t2) {
     return '<div><p class="who f">' + CAST.avatar('zhe', 'grin') + '<span data-say="' + l1 + '：' + esc(plain(t1)) + '"><b>' + l1 + '</b>' + rich(t1) + '</span></p><p class="who x">' + CAST.avatar('xie', 'stern') + '<span data-say="' + l2 + '：' + esc(plain(t2)) + '"><b>' + l2 + '</b>' + rich(t2) + '</span></p></div>';
@@ -126,7 +132,7 @@
 
   /* ---- 各種區塊 ---- */
   var R = {
-    /* 漫畫：一格一筆 { a 圖, alt 圖的說明, cap 旁白, l 對話, bg 對話後面的底色, h:1 半格, w:1 寬螢幕時橫跨整排 } */
+    /* 漫畫：一格一筆 { a 圖, alt 圖的說明, cap 旁白, l 對話 [誰, 說什麼, 1 = 靠右、2 = 整排寬], bg 對話後面的底色, h:1 半格, w:1 寬螢幕時橫跨整排 } */
     comic: function (b) {
       return '<div class="blk strip">' + b.p.map(function (r) {
         return '<div class="pn' + (r.h ? ' h' : r.w ? ' w' : '') + '"' + (r.bg ? ' style="--pb:' + r.bg + '"' : '') + '>' + (r.cap ? '<p class="cap" data-say>' + rich(r.cap) + '</p>' : '') + FIGS.draw(r.a).replace('<svg ', '<svg aria-label="' + esc(r.alt) + '" ') +
@@ -180,6 +186,11 @@
       return '<div class="blk card">' + H(b) + m + steps(b.s) + '<div class="vd">' + b.v.map(function (r) { return duel('阿哲說', r[0], '獬獬判定', r[1]); }).join('') + '</div>' +
         '<ul class="nt">' + b.real.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul></div>';
     },
+    /* 範例文件：n 文件名稱、l 每一行、w 提醒；可以一次複製全部文字 */
+    paper: function (b) {
+      return '<div class="blk card">' + H(b) + P(b.x) + '<div class="paper"><b>' + esc(b.n) + '</b>' + b.l.map(function (s) { return '<p' + (/^[一二三四五六七八九十]、/.test(s) ? ' class="it"' : '') + '>' + esc(s).replace(/＿+/g, function (m) { return '<u style="width:' + m.length + 'em">' + m + '</u>'; }) + '</p>'; }).join('') + '</div>' +
+        '<div class="btnrow"><button type="button" class="tbtn" data-copy>複製這份範例</button></div><ul class="nt">' + b.w.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul></div>';
+    },
     ruling: function (b) {
       function row(t, h) { return '<dt>' + t + '</dt><dd>' + h + '</dd>'; }
       function S(s) { return '<span data-say>' + rich(s) + '</span>'; }
@@ -222,7 +233,7 @@
   function done(b, c) {
     var s = score(b, c);
     if (s.did < s.all) return '';
-    if (s.ok === s.all) return '<div class="done card">' + CAST.xie({ f: 'happy', p: 'stamp' }) + '<div class="tx" role="status"><b>全部答對，本案結案！</b>章已經蓋在封面上。<div class="act">' + seal(c.st.stamp, ' pop') + '<button type="button" class="tbtn" data-redo="all">再練一次</button></div></div></div>';
+    if (s.ok === s.all) return '<div class="done card">' + CAST.xie({ f: 'happy', p: 'stamp' }) + '<div class="tx" role="status"><b>全部答對，本案結案！</b>章已經蓋在封面上。<div class="act">' + seal(c.st.stamp, ' pop') + (c.next ? '<a class="gobtn" href="#' + c.next + '">辦下一個案子</a>' : '') + '<button type="button" class="tbtn" data-redo="all">再練一次</button></div></div></div>';
     return '<div class="done card">' + CAST.xie({ f: 'stern', p: 'stop' }) + '<div class="tx" role="status"><b>答對 ' + s.ok + ' 題，共 ' + s.all + ' 題</b>把答錯的再做一次，全對就結案。<div class="act"><button type="button" class="gobtn" data-redo="bad">只重做答錯的</button></div></div></div>';
   }
 

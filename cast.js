@@ -6,12 +6,13 @@
        p：sit 坐著 stop 舉手喊停 corn 抱爆米花 book 翻書 lens 拿放大鏡 exam 綁頭帶 stamp 拿印章 cold 圍圍巾 peek 只露出頭和手
      CAST.xieG({…})                        同上，但只有內容（放進別的圖裡用）
      CAST.butt()                           低頭用角頂（答錯時出現）
+     CAST.charge()                         低頭用角往右頂（內容，放進漫畫格）
      CAST.nap()                            趴著睡覺
    人物（原創）：an 小安、zhe 阿哲、qing 小晴；配角：staff 站務人員、owner 失主
      CAST.kid('an', { f:表情, arm:動作 })   上半身（內容），頭的中心在 (0,0)，身體到 y=97
-       f：smile wow grin greedy worry calm shock　arm：none point three up think　m:1 左右相反
+       f：smile wow grin greedy worry calm shock　arm：none point three up think　m:1 左右相反　hat:顏色 戴安全帽
      CAST.avatar('an')                     圓形頭像（<svg>）；'xie' 是獬獬
-   道具：wallet 錢包、wallet2 打開的錢包、bill 鈔票、idcard 證件、bench 長椅、cam 相機、lawbook 六法、
+   道具：wallet 錢包、wallet2 打開的錢包、bill 鈔票、idcard 證件、bench 長椅、cam 相機、lawbook 六法、scooter 機車（車頭朝右）、
          boom 漫畫大字、burst 爆炸框、rays 放射線、speed 速度線、tone 網點
    外框一律深墨色 INK；整隻獬獬有白色貼紙邊（law.css 的 .stk），深色主題也看得清楚。 */
 (function () {
@@ -116,6 +117,11 @@
   function xie(o, cls) { return svg(o && o.p === 'peek' ? '-70 -76 140 126' : '-72 -76 150 176', xieG(o), 'stk ' + (cls || '')); }
   /* 低頭用角頂：角朝左 */
   function butt(cls) { return svg('-72 -62 122 124', put(xHead('stern'), 0, 0, .9, -76), 'stk ' + (cls || '')); }
+  /* 低頭往右衝：身體在左邊，角朝右 */
+  function charge() {
+    return limb('M-104 20C-124 16 -126 -6 -114 -16', 8, FUR) + ink(P('M-112 -10C-124 -16 -124 -32 -114 -40 -112 -34 -106 -34 -104 -39 -98 -30 -100 -16 -112 -10Z', '#ff9f2e')) +
+      limb('M-88 36L-98 60', 14, FUR) + limb('M-34 40L-30 62', 14, FUR) + ink(P('M-112 28C-116 -8 -78 -30 -36 -24 -8 -18 0 10 -10 34 -30 50 -96 52 -112 28Z', FUR)) + limb('M-76 40L-78 62', 14, FUR) + limb('M-16 34L-4 56', 14, FUR) + put(xHead('stern'), 10, 2, .92, 74);
+  }
   /* 趴著睡覺 */
   function nap(cls) {
     return svg('-72 -78 196 130', limb('M96 36C116 38 116 14 104 6', 8, FUR) + ink(P('M104 12C92 6 92 -6 102 -14 104 -8 110 -8 112 -13 118 -2 116 10 104 12Z', '#ff9f2e') + P('M-6 46C-10 -8 40 -26 74 -6 100 10 104 30 100 46Z', FUR)) +
@@ -172,10 +178,13 @@
     up: function (c) { return limb('M24 58C38 60 44 48 45 36', 13, c) + ink(finger('M45 26V4') + hand(45, 29, 9)); },
     think: function (c) { return limb('M24 66C36 62 26 44 14 36', 13, c) + ink(hand(11, 32, 8.5)); }
   };
+  function helmet(c) {
+    return ink(P('M-37 7C-42 -34 -24 -55 1 -55S43 -34 37 7L28 5C28 -9 24 -17 17 -21 6 -15 -7 -15 -17 -21 -25 -15 -28 -8 -28 5Z', c) + P('M-32 -25C-14 -34 16 -34 33 -25', '', 'stroke="#fff" ' + sw(4.4)) + P('M-29 10C-26 26 -14 34 0 34S26 26 29 10', '', sw(2.8)));
+  }
   function kid(w, o) {
     o = o || {};
     var c = COAT[w];
-    var h = ink(P('M-9 22h18v18H-9Z', SKIN2) + P('M-34 97C-37 58 -24 38 -9 36 -6 42 6 42 9 36 24 38 37 58 34 97Z', c) + DECO[w]) + kHead(w, o.f, o.m) + (ARM[o.arm] ? ARM[o.arm](c) : '');
+    var h = ink(P('M-9 22h18v18H-9Z', SKIN2) + P('M-34 97C-37 58 -24 38 -9 36 -6 42 6 42 9 36 24 38 37 58 34 97Z', c) + DECO[w]) + kHead(w, o.f, o.m) + (o.hat ? helmet(o.hat) : '') + (ARM[o.arm] ? ARM[o.arm](c) : '');
     return o.m ? flip(h) : h;
   }
   function avatar(w, f, cls) {
@@ -209,6 +218,17 @@
     return put(ink(P('M-20 -28H16C20 -28 22 -26 22 -22V28H-16C-20 28 -22 26 -22 22V-26Z', RED) + P('M-22 22C-22 18 -20 16 -16 16H22V28H-16C-20 28 -22 26 -22 22Z', '#fffdf4')) +
       '<text x="1" y="-7" text-anchor="middle" font-size="16" font-weight="900" fill="#ffe59a">六</text><text x="1" y="10" text-anchor="middle" font-size="16" font-weight="900" fill="#ffe59a">法</text>', x, y, s, r);
   }
+  /* 機車：車頭朝右，寬約 140、高約 110；(0,0) 在踏板上方 */
+  function scooter(x, y, s, c, r) {
+    c = c || '#ff5a4d';
+    return put(ink(P('M30 -26L48 30', '', sw(10)) + P('M30 -26L48 30', '', 'stroke="#cfcadd" ' + sw(4)) +
+      C(-44, 32, 16, '#4a4560') + C(-44, 32, 6.5, '#fff', sw(2.4)) + C(49, 32, 16, '#4a4560') + C(49, 32, 6.5, '#fff', sw(2.4)) +
+      P('M-68 -2C-68 -14 -58 -20 -46 -20H-2C6 -20 7 -12 4 -4L-3 16C-4 20 -2 22 2 22H28L26 34H-20C-22 20 -32 13 -44 13 -54 13 -61 18 -65 26Z', c) + P('M-57 -4H-8', '', 'stroke="#fff" ' + sw(3.4) + ' opacity=".85"') +
+      P('M-62 -22C-62 -31 -56 -33 -49 -33 -38 -33 -32 -28 -22 -28H-4C5 -28 7 -20 1 -18H-58Z', '#3a3347') +
+      P('M18 32C20 10 20 -12 24 -30 26 -40 41 -40 43 -30L47 -2C49 10 42 16 34 20L30 34Z', c) + P('M31 24C36 9 62 9 67 27L58 28C54 20 43 20 40 29Z', c) +
+      P('M33 -36C31 -46 27 -50 14 -50', '', sw(7)) + P('M22 -49L27 -63', '', sw(3)) + E(28, -67, 8, 6, '#dff4ff', sw(2.6)) + E(45, -25, 5.5, 8.5, '#ffe45c', sw(2.6)) + P('M-71 -10h7v9h-7Z', '#ffd43b', sw(2.4)) +
+      P('M-80 6L-64 3 -61 15 -77 18Z', '#fff', sw(2.4)) + P('M-76 11L-66 9', '', sw(2))), x, y, s, r);
+  }
   function star(n, r1, r2, rot) {
     var d = '', i, a, r;
     for (i = 0; i < n * 2; i++) { a = (i * 180 / n + (rot || 0)) * Math.PI / 180; r = i % 2 ? r2 : r1; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); }
@@ -235,6 +255,6 @@
   }
 
   window.CAST = { INK: INK, C: C, E: E, P: P, NO: NO, sw: sw, ink: ink, put: put, flip: flip, limb: limb, boom: boom, svg: svg,
-    xie: xie, xieG: xieG, xHead: xHead, butt: butt, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
-    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
+    xie: xie, xieG: xieG, xHead: xHead, butt: butt, charge: charge, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
+    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
 })();

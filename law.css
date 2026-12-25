@@ -12,6 +12,7 @@
 .m,.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .m-n{white-space:nowrap}.src .m-n,.legend .m-n{white-space:normal}
 a.term{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1.500px;text-underline-offset:.28em;cursor:help}
+.lkl.nb{white-space:nowrap}td .lkl.nb{white-space:normal}
 a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin:0 0 16px;padding:9px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:.88rem;line-height:1.6}
 
@@ -25,11 +26,11 @@ a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoratio
 .bals{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:-16px;padding:0 11px 12px;position:relative}
 .bal{position:relative;max-width:86%;margin:0;padding:8px 14px 9px;border:2.500px solid var(--edge);border-radius:18px;background:var(--bal);line-height:1.62}
 .bal::before{content:"";position:absolute;top:-9px;left:var(--tx,30px);width:14px;height:14px;border:2.500px solid var(--edge);border-right:0;border-bottom:0;background:inherit;transform:rotate(45deg) skew(14deg,14deg)}
-.bal.r{align-self:flex-end}.bal.r::before{left:auto;right:var(--tx,42px)}
+.bal.w{max-width:none;align-self:stretch}.bal.r{align-self:flex-end}.bal.r::before{left:auto;right:var(--tx,42px)}
 .bal b{display:block;font-size:.8rem;font-weight:800;line-height:1.4}
 .pn.h .bal{max-width:none;padding:6px 10px 7px;font-size:.95rem;line-height:1.55}.pn.h .bals{padding:0 7px 8px}
 .w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}
-@media (min-width:700px){.strip{grid-template-columns:repeat(4,1fr)}.strip .pn{grid-column:span 2}.strip .pn.w{grid-column:1/-1}.strip .pn.h{grid-column:span 2}.strip .pn.w .art{max-height:300px;object-fit:cover}}
+@media (min-width:700px){.strip{grid-template-columns:repeat(4,1fr)}.strip .pn{grid-column:span 2}.strip .pn.w{grid-column:1/-1}.strip .pn.h{grid-column:span 2}}
 
 /* ── 封面 ── */
 .cvr{position:relative;display:block;margin:22px 0 0;color:var(--ink);text-decoration:none}
@@ -41,6 +42,8 @@ a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoratio
 .cvr .ft{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:.95rem;line-height:1.6}
 .cvr .ft .tx{flex:1;min-width:0}.cvr .ft .tx b{display:block;font-size:1.18rem;font-weight:900;line-height:1.45}
 .cvr .seal{position:absolute;right:12px;top:14px;z-index:1}
+/* 目錄：只有第一個封面有獬獬探頭，不然會蓋到上一章的按鈕 */
+a.cvr~a.cvr{margin-top:34px}a.cvr~a.cvr>.stk{display:none}
 a.cvr:active{transform:scale(.99)}
 .go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:14px;background:#1f1b2e;color:#fff;font-size:1rem;font-weight:800;line-height:1.4;text-decoration:none}
 :root[data-theme="dark"] .go{background:#ffd43b;color:#1f1b2e}
@@ -121,7 +124,7 @@ a.cvr:active{transform:scale(.99)}
 
 /* ── 區塊共用 ── */
 .blk{margin:0 0 20px}
-.blk>h3,.card>h3,.h3r h3{margin:0 0 8px;font-size:1.2rem;font-weight:900;line-height:1.45;text-wrap:balance}
+.blk>h3,.card>h3,.h3r h3{margin:0 0 8px;font-size:1.2rem;font-weight:900;line-height:1.45;text-wrap:balance;word-break:keep-all}
 .card{padding:16px 17px 17px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .card p{margin:0 0 8px}.card>:last-child{margin-bottom:0}
 .card ul{margin:6px 0 0;padding-left:1.250em}.card li{margin:3px 0}.card li::marker{color:var(--c)}
@@ -201,11 +204,13 @@ a.cvr:active{transform:scale(.99)}
 .tree .br h4{margin:0 4px 7px;font-size:1.1rem;font-weight:900;line-height:1.4}.tree .br h4 small{display:block;font-size:.88rem;font-weight:700}
 .tree .br a{display:block;margin:6px 0 0;padding:8px 11px;border-radius:11px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.5}
 .tree .br a b{display:block;font-size:.88rem;color:inherit}
-.tree .k-teal a b{color:var(--teal)}.tree .k-coral a b{color:var(--coral)}
+.tree .k-teal a b{color:var(--teal)}.tree .k-coral a b{color:var(--coral)}.tree .k-purple a b{color:var(--purple)}
 
 /* ── 條文：書背顏色分法規（民法綠、刑法紅） ── */
 .law{--lw:var(--teal);--lwb:var(--teal-b);--lwf:var(--teal-f);margin:0 0 10px;padding:15px 16px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
-.law[data-w=crim]{--lw:var(--coral);--lwb:var(--coral-b);--lwf:var(--coral-f)}
+.law[data-w=coral]{--lw:var(--coral);--lwb:var(--coral-b);--lwf:var(--coral-f)}
+.law[data-w=purple]{--lw:var(--purple);--lwb:var(--purple-b);--lwf:var(--purple-f)}
+.law[data-w=blue]{--lw:var(--blue);--lwb:var(--blue-b);--lwf:var(--blue-f)}
 .law-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px}
 .law-h .no{padding:1px 10px;border-radius:8px;background:var(--lwf);color:#fff;font-weight:800;font-size:.95rem;line-height:1.7}
 .law-h .tt{font-weight:800;font-size:1.05rem;line-height:1.5}
@@ -279,15 +284,20 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
   font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif;font-size:1rem;line-height:2.100rem}
 .ans p{margin:0;text-indent:-2em;padding-left:2em}
 .ans .lkl{border:0;color:inherit;font-weight:inherit}
+/* 範例文件：一張紙 */
+.paper{margin:12px 0 14px;padding:16px 17px 15px;border-radius:6px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),3px 4px 0 var(--line);line-height:1.8}
+.paper b{display:block;margin:0 0 8px;font-size:1.1rem;font-weight:900;text-align:center;letter-spacing:.06em}
+.paper p{margin:5px 0 0}.paper .it{padding-left:2em;text-indent:-2em}
+.paper u{display:inline-block;overflow:hidden;height:1.2em;max-width:100%;border-bottom:1.500px solid var(--sub);color:transparent;text-decoration:none;text-indent:0;white-space:nowrap;vertical-align:-.15em}
 .warn{margin:9px 0 0;font-size:.9rem;color:var(--sub)}
 
 /* ── 迷思、冷知識 ── */
 .myth{margin-top:0}.myth .who.f>span{font-weight:700}
 .nw{white-space:nowrap}
-.fun{position:relative;margin-top:46px;background:#d9f1ff;color:#1f1b2e;box-shadow:none;padding-top:19px}
+.fun{position:relative;margin-top:46px;background:var(--ice);box-shadow:none;padding-top:19px}
 .fun .stk{position:absolute;right:8px;top:-34px;width:84px}
-.fun h3{color:#0b4f8a;padding-right:88px}.fun .lkl{color:#1a55d6}
-.fun li::marker{color:#0b4f8a}.fun li+li{margin-top:9px}.fun ul{padding-right:0}
+.fun h3{color:var(--ice-t);padding-right:88px}
+.fun li::marker{color:var(--ice-t)}.fun li+li{margin-top:9px}.fun ul{padding-right:0}
 .fun li:first-child{padding-right:74px}
 
 /* ── 練習 ── */
@@ -301,7 +311,7 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .done .stk{flex:none;width:92px;margin:-26px 0 -6px -4px}
 .done .tx{flex:1;min-width:0;line-height:1.65}.done .tx b{display:block;font-size:1.15rem;font-weight:900}
 .done .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:9px}
-.gobtn{border:0;border-radius:13px;background:var(--cf);color:#fff;font-weight:800;padding:9px 17px;min-height:46px}
+.gobtn{display:inline-flex;align-items:center;text-decoration:none;border:0;border-radius:13px;background:var(--cf);color:#fff;font-weight:800;padding:9px 17px;min-height:46px}
 
 /* ── 重點整理、數字、口訣 ── */
 .sum{margin:0;padding:0;list-style:none;counter-reset:n}

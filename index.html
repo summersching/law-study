@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
 <script src="lock_config.js"></script>
-<script src="lock.js?v=3"></script>
-<script src="prefs.js?v=3"></script>
+<script src="lock.js?v=4"></script>
+<script src="prefs.js?v=4"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=3">
-<link rel="stylesheet" href="law.css?v=3">
+<link rel="stylesheet" href="ui.css?v=4">
+<link rel="stylesheet" href="law.css?v=4">
 </head>
 <body data-sj="amber">
 <header><div class="wrap">
@@ -29,21 +29,21 @@
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
   <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
 </div></footer>
-<script src="law_text.js?v=3"></script>
-<script src="terms.js?v=3"></script>
-<script src="cast.js?v=3"></script>
-<script src="figs.js?v=3"></script>
-<script src="blocks.js?v=3"></script>
-<script src="sheet.js?v=3"></script>
-<script src="jy_intro.js?v=3"></script>
-<script src="store.js?v=3"></script>
-<script src="pwa.js?v=3" defer></script>
+<script src="law_text.js?v=4"></script>
+<script src="terms.js?v=4"></script>
+<script src="cast.js?v=4"></script>
+<script src="figs.js?v=4"></script>
+<script src="blocks.js?v=4"></script>
+<script src="sheet.js?v=4"></script>
+<script src="jy_intro.js?v=4"></script>
+<script src="store.js?v=4"></script>
+<script src="pwa.js?v=4" defer></script>
 <script>
 /* index.html — 首頁：獬獬打招呼、開始／接著讀、書架（13 科）、每日一則
    寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */
 (function () {
   'use strict';
-  var B = window.BLK, K = window.CAST, S = window.STORE, JY = window.JY;
+  var B = window.BLK, K = window.CAST, S = window.STORE, all = window.JY.intro.ch.filter(function (c) { return c.sec; });   /* all：寫好的章 */
   /* 書名、書背顏色、高度、這一科講什麼、生活例子 */
   var BOOK = [
     { n: '法學入門', k: '#fff', h: 178, go: '講義.html' },
@@ -64,12 +64,13 @@
   /* ---- 打招呼、開始／接著讀 ---- */
   function hello() {
     var last = S.get('law_last', null), x = last && S.find(last.ch), z = x && S.SEC.filter(function (s) { return s.k === last.s; })[0];
-    var first = JY.intro.ch.filter(function (c) { return c.sec; })[0], stamp = S.getIn('law_stamp', 'intro-' + first.no, null);
+    var done = all.filter(function (c) { return S.getIn('law_stamp', 'intro-' + c.no, null); }), next = all.filter(function (c) { return done.indexOf(c) < 0; })[0];
     var t, go, bt, f = 'smile', p = 'sit';
-    if (z && !(stamp && z.k === 'prac')) { t = '你回來啦！上次讀到「' + z.t + '」，我幫你夾了書籤。'; go = x.id + '/' + z.k; bt = '接著讀：' + x.c.t; f = 'happy'; p = 'book'; }
-    else if (stamp) { t = '第 1 個案子結案了，辛苦你！新的案子還在調查，先翻翻每日一則吧。'; go = 'intro-1'; bt = '再讀一次第 1 章'; f = 'happy'; p = 'stamp'; }
+    if (z && !(z.k === 'prac' && done.indexOf(x.c) >= 0)) { t = '你回來啦！上次讀到「' + z.t + '」，我幫你夾了書籤。'; go = x.id + '/' + z.k; bt = '接著讀：' + x.c.t; f = 'happy'; p = 'book'; }
+    else if (!next) { t = done.length + ' 個案子都結案了，辛苦你！新的案子還在調查，先翻翻每日一則吧。'; go = ''; bt = '回目錄，挑一章複習'; f = 'happy'; p = 'stamp'; }
+    else if (done.length) { t = '已經結案 ' + done.length + ' 個，辛苦你！下一個案子是「' + next.cs + '」：' + next.q; go = 'intro-' + next.no; bt = '開始辦第 ' + next.no + ' 個案子'; f = 'happy'; p = 'stamp'; }
     else { t = '我是獬獬，唸起來跟「謝謝」一樣。傳說裡，我的祖先獬豸會用角頂理虧的人。今天要辦哪個案子？'; go = 'intro-1'; bt = '開始辦第 1 個案子'; }
-    return '<div class="hello">' + K.xie({ f: f, p: p }) + '<p class="bal">' + B.rich(t) + '</p></div><a class="go wide" href="講義.html#' + go + '">' + B.esc(bt) + '</a>';
+    return '<div class="hello">' + K.xie({ f: f, p: p }) + '<p class="bal">' + B.rich(t) + '</p></div><a class="go wide" href="講義.html' + (go ? '#' + go : '') + '">' + B.esc(bt) + '</a>';
   }
 
   /* ---- 書架 ---- */
@@ -81,13 +82,13 @@
   }
 
   /* ---- 每日一則：五種輪流，照日期換 ---- */
-  var POOL = [], all = JY.intro.ch.filter(function (c) { return c.sec; });
+  var POOL = [];
   function each(t, f) { all.forEach(function (c) { Object.keys(c.sec).forEach(function (k) { c.sec[k].forEach(function (b) { if (b.t === t) f(b); }); }); }); }
   var tips = [], funs = [], myths = [];
   each('tip', function (b) { tips.push({ k: '技巧', c: 'purple', h: B.rich(b.h), x: '<p>' + B.rich(b.x) + '</p>' + b.eg.slice(0, 1).map(function (s) { return '<div class="eg"><i>例</i><span>' + B.rich(s) + '</span></div>'; }).join('') }); });
   each('fun', function (b) { b.l.forEach(function (s) { funs.push({ k: '冷知識', c: 'blue', x: '<p>' + B.rich(s) + '</p>' }); }); });
   each('myth', function (b) { b.l.forEach(function (r) { myths.push({ k: '迷思', c: 'coral', h: '「' + B.rich(r[0]) + '」？', x: '<p>' + B.rich(r[1]) + '</p>' }); }); });
-  var laws = Object.keys(window.LAW_TEXT).map(function (id) { var a = window.LAW_TEXT[id]; return { k: '條文', c: a.law === 'crim' ? 'coral' : 'teal', h: B.cite(id) + '：' + B.esc(a.t), x: '<p>' + B.rich(a.p[0].zh) + '</p>', law: id }; });
+  var laws = Object.keys(window.LAW_TEXT).map(function (id) { var a = window.LAW_TEXT[id]; return { k: '條文', c: window.LAWS[a.law].c, h: B.cite(id) + '：' + B.esc(a.t), x: '<p>' + B.rich(a.p[0].zh) + '</p>', law: id }; });
   var words = Object.keys(window.TERMS).map(function (w) { return { k: '用語', c: 'amber', h: B.esc(w), x: '<p>' + B.rich(window.TERMS[w]) + '</p>' }; });
   POOL = [laws, myths, words, tips, funs].filter(function (l) { return l.length; });
   var now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 6e4) / 864e5), step = 0;
