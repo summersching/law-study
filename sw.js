@@ -5,7 +5,7 @@
    這個網站和「我的基地」「語言學習」在同一個網域，快取空間是共用的：
      · 清舊檔只清自己的（名字開頭是 lawstudy-）；
      · 萬一這裡的快取被別的網站清掉，頁面每次打開會送 heal（pwa.js），缺的檔會補回來。 */
-const V = 9;
+const V = 10;
 const PREFIX = 'lawstudy-', CACHE = PREFIX + 'v' + V;
 const PAGES = ['./', 'index.html', '講義.html', '練習.html', '考古題.html', '關於.html'];
 const PLAIN = ['lock_config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];

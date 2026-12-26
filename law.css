@@ -133,7 +133,8 @@ a.cvr:active{transform:scale(.99)}
 
 /* ── 區塊共用 ── */
 .blk{margin:0 0 20px}
-.blk>h3,.card>h3,.h3r h3{margin:0 0 8px;font-size:1.2rem;font-weight:900;line-height:1.45;text-wrap:balance;word-break:keep-all}
+main h3,main h4{text-wrap:balance;word-break:keep-all}   /* 小標題：在標點旁邊換行，不把詞切開 */
+.blk>h3,.card>h3,.h3r h3{margin:0 0 8px;font-size:1.2rem;font-weight:900;line-height:1.45}
 .card{padding:16px 17px 17px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
 .card p{margin:0 0 8px}.card>:last-child{margin-bottom:0}
 .card ul{margin:6px 0 0;padding-left:1.250em}.card li{margin:3px 0}.card li::marker{color:var(--c)}
