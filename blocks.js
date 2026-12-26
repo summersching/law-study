@@ -128,7 +128,7 @@
     return (list || []).map(function (s) { return '<div class="eg' + (no ? ' no' : '') + '"><i>' + (no ? '反例' : '例') + '</i><span data-say="' + (no ? '反例：' : '例如：') + esc(plain(s)) + '">' + rich(s) + '</span></div>'; }).join('');
   }
   /* 口訣：一個字一個字的直排籤 */
-  function charm(r) { return '<div><p class="cp" data-say="' + esc(r[0]) + '">' + r[0].split('、').map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + P(r[1]) + '</div>'; }
+  function charm(r) { return '<div><p class="cp" data-say="' + esc(r[0]) + '">' + r[0].split(/[、，]/).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + P(r[1]) + '</div>'; }
   function more(q, h) { return '<details class="more"><summary>' + q + '</summary>' + h + '</details>'; }
   function P(s, c) { return '<p data-say' + (c ? ' class="' + c + '"' : '') + '>' + rich(s) + '</p>'; }
   function H(b) { return b.h ? '<h3 data-say>' + rich(b.h).replace(DE, '的<wbr>') + '</h3>' : ''; }
