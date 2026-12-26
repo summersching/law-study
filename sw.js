@@ -5,11 +5,11 @@
    這個網站和「我的基地」「語言學習」在同一個網域，快取空間是共用的：
      · 清舊檔只清自己的（名字開頭是 lawstudy-）；
      · 萬一這裡的快取被別的網站清掉，頁面每次打開會送 heal（pwa.js），缺的檔會補回來。 */
-const V = 6;
+const V = 7;
 const PREFIX = 'lawstudy-', CACHE = PREFIX + 'v' + V;
 const PAGES = ['./', 'index.html', '講義.html', '練習.html', '關於.html'];
 const PLAIN = ['lock_config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
-const FILES = ['ui.css', 'law.css', 'lock.js', 'prefs.js', 'pwa.js', 'store.js', 'review.js', 'sheet.js', 'blocks.js', 'cast.js', 'figs.js', 'terms.js', 'law_text.js', 'jy_intro.js'];
+const FILES = ['ui.css', 'law.css', 'lock.js', 'prefs.js', 'pwa.js', 'store.js', 'review.js', 'backup.js', 'sheet.js', 'blocks.js', 'cast.js', 'figs.js', 'terms.js', 'law_text.js', 'jy_intro.js'];
 const ASSETS = PAGES.concat(PLAIN, FILES.map(f => f + '?v=' + V));
 
 function fill(c, onlyMissing) {

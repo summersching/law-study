@@ -15,6 +15,7 @@
    道具：wallet 錢包、wallet2 打開的錢包、bill 鈔票、idcard 證件、bench 長椅、cam 相機、lawbook 六法、scooter 機車（車頭朝右）、
          dino 恐龍抱枕（臉朝右）、carton 打開的紙箱、notice 貼著膠帶的公告、phone 手機（裡面可以放圖）、
          guitar 電吉他（琴頸朝上）、clock 時鐘、sheet 一張文件、fw 煙火、hat 派對帽（和人物放在同一組）、
+         cart 豆花三輪車（車頭朝左）、bowl 豆花碗、env 信封、lamp 紅綠燈、sling 手臂吊帶（和人物放在同一組）、
          boom 漫畫大字、burst 爆炸框、rays 放射線、speed 速度線、tone 網點
    外框一律深墨色 INK；整隻獬獬有白色貼紙邊（law.css 的 .stk），深色主題也看得清楚。 */
 (function () {
@@ -103,6 +104,10 @@
     },
     stamp: function () {
       return REST + limb('M27 42C44 44 58 34 58 12', 12, FUR) + put(ink(C(0, -23, 7, '#b26a35') + P('M-5 -18h10l3 14h-16Z', '#b26a35') + P('M-16 -4h32v12h-32Z', '#8a4b20') + P('M-16 8h32v6h-32Z', RED)), 56, 3, 1.3, 14) + ink(paw(53, -8, 10));
+    },
+    box: function () {   /* 扛紙箱搬家：箱子裡是筆記本、印章和一張考卷 */
+      return ink(P('M-31 44H31L38 56H-38Z', '#7d5230') + put(P('M-9 -20H9V14H-9Z', '#3f86f4') + P('M-4 -20V14', '', sw(2.4)), -17, 42, 1, -9) + put(P('M-10 -18H10V14H-10Z', '#fff') + P('M-5 -10h10M-5 -3h10', '', sw(2)), 4, 40, 1, 5) + C(23, 33, 6.500, '#b26a35') + P('M20 38h6l2 12h-10Z', '#b26a35') +
+        P('M-40 52H40V88H-40Z', '#d99e5f') + P('M-7 52H7V63H-7Z', '#f6d9a8', sw(2.2)) + paw(-41, 70, 10) + paw(41, 70, 10)) + '<text x="0" y="81" text-anchor="middle" font-size="17" font-weight="900" fill="' + INK + '">紀錄</text>';
     },
     cold: function () {
       return ink(P('M-31 25C-18 36 18 36 31 25L34 38C20 50 -20 50 -34 38Z', '#ff6f5e') + P('M12 42L30 40 33 74 17 76Z', '#ff6f5e') + P('M14 54l17-2M15.5 64l17-2', '', 'stroke="#fff" ' + sw(3)) + paw(-15, 62, 10) + paw(4, 66, 10));
@@ -294,6 +299,33 @@
   }
   /* 派對帽：畫在人物頭上（座標和 kid 一樣） */
   function hat(c) { return ink(P('M-15 -41L4 -84 19 -43C8 -37 -6 -36 -15 -41Z', c) + P('M-9 -53L13 -59M-3 -67L9 -70', '', 'stroke="#fff" ' + sw(4)) + C(4, -85, 6, '#fff', sw(2.4))); }
+  /* 豆花三輪車：車頭朝左，寬約 170、高約 140；人坐在右邊的椅墊上（椅墊在 (50,-14)） */
+  function cart(x, y, s, r) {
+    return put(ink(P('M2 20H62M62 28L48 -12M28 20L48 -12', '', sw(9)) + P('M2 20H62M62 28L48 -12M28 20L48 -12', '', 'stroke="#ff9f2e" ' + sw(3.6)) +
+      C(62, 32, 16, '#4a4560') + C(62, 32, 6.5, '#fff', sw(2.4)) + P('M34 -19H64C69 -19 69 -10 62 -10H39C32 -10 29 -19 34 -19Z', '#3a3347') + P('M2 -14L12 -32H25', '', sw(6)) +
+      P('M-70 -16V-66M-2 -16V-66', '', sw(5)) + P('M-56 -42H-16L-20 -14H-52Z', '#d99e5f') + P('M-54.500 -32H-17.500M-53 -22H-19', '', sw(2)) + E(-36, -42, 20, 5.5, '#fffaf0', sw(2.6)) +
+      P('M-78 -14H6V22H-78Z', '#fffdf4') + P('M-78 -14H6V-6H-78Z', '#ff6f5e', sw(2.4)) + C(-54, 34, 16, '#4a4560') + C(-54, 34, 6.5, '#fff', sw(2.4)) + C(-14, 34, 16, '#4a4560') + C(-14, 34, 6.5, '#fff', sw(2.4)) +
+      P('M-80 -86H8L16 -66C16 -58 2 -58 0 -66 -2 -58 -15 -58 -17 -66 -19 -58 -33 -58 -36 -66 -39 -58 -53 -58 -55 -66 -57 -58 -70 -58 -72 -66 -74 -58 -88 -58 -88 -66Z', '#ff6f5e') + P('M-62 -86L-66 -65M-45 -86L-46 -65M-27 -86L-26 -65M-10 -86L-6 -65', '', 'stroke="#fff" ' + sw(3.4))) +
+      '<text x="-36" y="15.500" text-anchor="middle" font-size="19" font-weight="900" fill="#c62f1c">豆花</text>', x, y, s, r);
+  }
+  /* 一碗豆花：碗口朝上 */
+  function bowl(x, y, s, r) {
+    return put(ink(P('M-23 -5H23C23 12 14 20 0 20S-23 12 -23 -5Z', '#3f86f4') + P('M-16 5C-13 11 -8 14 -2 15', '', 'stroke="#fff" ' + sw(3)) + E(0, -5, 23, 7.5, '#fffaf0') + E(-3, -5, 14, 3.6, '#e9b872', NO)) + C(-8, -6, 2.4, '#8a4b20') + C(0, -4, 2.4, '#8a4b20') + C(7, -6.5, 2.4, '#8a4b20'), x, y, s, r);
+  }
+  /* 信封：who 誰寄的（色帶上的白字）、t 裡面是什麼、c 顏色；寬 104、高 68 */
+  function env(x, y, s, r, c, who, t) {
+    return put(ink(P('M-52 -34H52V34H-52Z', '#fffdf4') + P('M-52 -34H52V-12H-52Z', c, sw(2.6)) + P('M34 13h11v14H34Z', '#ffe27a', sw(2)) + P('M-44 21h20M-44 27h13', '', 'stroke="#8d86a6" ' + sw(2.2))) +
+      '<text x="0" y="-17.500" text-anchor="middle" font-size="14.500" font-weight="900" fill="#fff">' + who + '</text><text x="0" y="11" text-anchor="middle" font-size="20" font-weight="900" fill="' + INK + '">' + t + '</text>', x, y, s, r);
+  }
+  /* 紅綠燈（台灣的車輛號誌是橫的，紅燈在左）：on = r 紅、y 黃、g 綠 */
+  function lamp(x, y, s, on) {
+    function q(k, cx, a, b) { return (on === k ? C(cx, 0, 17, a, NO + ' opacity=".35"') : '') + C(cx, 0, 11.5, on === k ? a : b, sw(2.4)); }
+    return put(ink(P('M-46 -19H46C51 -19 54 -16 54 -11V11C54 16 51 19 46 19H-46C-51 19 -54 16 -54 11V-11C-54 -16 -51 -19 -46 -19Z', '#3a3347') + q('r', -31, '#ff4d40', '#6e3a3a') + q('y', 0, '#ffd43b', '#6e6238') + q('g', 31, '#4be083', '#35604a')), x, y, s);
+  }
+  /* 手臂吊帶：畫在人物身上（座標和 kid 一樣），臉上再貼一塊 OK 繃 */
+  function sling() {
+    return ink(C(-20, 65, 8, SKIN)) + limb('M29 60L11 40', 4.5, '#fffdf4') + limb('M-13 60L-9 41', 4.5, '#fffdf4') + ink(P('M33 58C37 76 31 91 18 91 2 91 -13 82 -19 72L-13 58C2 62 20 62 33 58Z', '#fffdf4') + P('M24 66C24 76 20 82 12 84', '', sw(2)) + P('M-25 15l10-5 3 6-10 5Z', '#ffd9a0', sw(2)));
+  }
   function star(n, r1, r2, rot) {
     var d = '', i, a, r;
     for (i = 0; i < n * 2; i++) { a = (i * 180 / n + (rot || 0)) * Math.PI / 180; r = i % 2 ? r2 : r1; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); }
@@ -321,5 +353,5 @@
 
   window.CAST = { INK: INK, C: C, E: E, P: P, NO: NO, sw: sw, ink: ink, put: put, flip: flip, limb: limb, boom: boom, svg: svg,
     xie: xie, xieG: xieG, xHead: xHead, butt: butt, charge: charge, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
-    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
+    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
 })();

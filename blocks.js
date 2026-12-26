@@ -43,7 +43,7 @@
         return TERMS[k] ? '<a class="term" role="button" tabindex="0" data-term="' + k + '">' + a + '</a>' : a;
       }).replace(/\{([要效但數]):([^{}]*)\}/g, function (m, k, t) { return '<span class="m m-' + MK[k] + '">' + t + '</span>'; });
     }
-    return s.replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/（[ㄅ-ㄩ˙ˊˇˋ ]+）/g, '<span class="nw">$&</span>')
+    return s.replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/（[ㄅ-ㄩ˙ˊˇˋ ]+）|\d{3}-\d{4}/g, '<span class="nw">$&</span>')
       .replace(/(第|之) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0');   /* 「第 2 條」「6 個月」不要在數字旁邊換行 */
   }
   function cite(id) {
@@ -173,7 +173,7 @@
         '<div class="fork">' + b.b.map(function (r) { return '<div class="k-' + r.k + '"><h4 data-say>' + esc(r.h) + '</h4><ul>' + r.x.map(function (t) { return '<li data-say>' + rich(t) + '</li>'; }).join('') + '</ul>' + src1(r.l) + '</div>'; }).join('') + '</div></div>';
     },
     tree: function (b) {
-      return '<div class="blk card">' + H(b) + '<div class="tree"><span class="root">' + esc(b.root) + '</span><div class="bs">' + b.b.map(function (r) {
+      return '<div class="blk card">' + H(b) + '<div class="tree"><span class="root">' + esc(b.root) + '</span><div class="bs' + (b.b.length === 3 ? ' n3' : '') + '">' + b.b.map(function (r) {
         return '<div class="br k-' + r.k + '"><h4>' + esc(r.h) + '<small>' + esc(r.d) + '</small></h4>' + r.i.map(function (x) { return '<a role="button" tabindex="0" data-law="' + x[0] + '"><b>' + leaf(x[0], r.h) + '</b><span data-say="' + cite(x[0]) + '：' + esc(x[1]) + '">' + esc(x[1]) + '</span></a>'; }).join('') + '</div>';
       }).join('') + '</div></div></div>';
     },
