@@ -6,7 +6,7 @@
    BLK.cite(代號)          'civil-805-1' → '民法第 805 條之 1'
    BLK.law(代號, 選項)     一張條文卡；{mini:1} 只有標題和拆解（快速複習用）、{fold:1} 可以收合、{open:1} 收合但先打開
    BLK.legend()            顏色說明
-   BLK.soft(標題)          標題只在標點後面或「的」後面換行，詞不會被切開（配合 CSS 的 word-break:keep-all）
+   BLK.soft(標題)          標題只在標點後面、「的」後面、「怎麼辦、從哪、與」前面換行，詞不會被切開（配合 CSS 的 word-break:keep-all）
    BLK.question(x, ctx)    一題；x = { q 題目, i 作答紀錄的位置, n 第幾題, tag 換掉「第 n 題」, sub 題目下面多放的, note 理由下面多放的 }
    BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的）, note(x) 答完後理由下面多放的 }
    BLK.icon(名稱)          這裡自己畫的小圖示（喇叭、停止、放大、眼睛）
@@ -29,7 +29,7 @@
     return s.replace(/\*\*/g, '');
   }
   var DE = /的(?=[^，。、：；？！「」<&]{2})/g;
-  function soft(s) { return esc(s).replace(DE, '的<wbr>'); }
+  function soft(s) { return esc(s).replace(DE, '的<wbr>').replace(/(?!^)(怎麼辦|從哪|與|法律用語)/g, '<wbr>$1'); }
   function links(h) {
     return h.replace(CITE, function (m, n, a, b, at) {
       if (!n && (!DEF || at && OTHER.indexOf(h.charAt(at - 1)) >= 0)) return m;   /* 前面是「某某法」：那是沒收錄的法律，不要連錯 */

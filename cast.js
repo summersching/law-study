@@ -8,7 +8,7 @@
      CAST.butt()                           低頭用角頂（答錯時出現）
      CAST.charge()                         低頭用角往右頂（內容，放進漫畫格）
      CAST.nap()                            趴著睡覺
-   人物（原創）：an 小安、zhe 阿哲、qing 小晴；配角：staff 站務人員、owner 失主、shop 店家老闆、mom 媽媽
+   人物（原創）：an 小安、zhe 阿哲、qing 小晴；配角：staff 站務人員、owner 失主、shop 店家老闆、mom 媽媽、boss 飲料店店長
      CAST.kid('an', { f:表情, arm:動作 })   上半身（內容），頭的中心在 (0,0)，身體到 y=97
        f：smile wow grin greedy worry calm shock angry　arm：none point three up think　m:1 左右相反　hat:顏色 戴安全帽
      CAST.avatar('an')                     圓形頭像（<svg>）；'xie' 是獬獬
@@ -16,6 +16,7 @@
          dino 恐龍抱枕（臉朝右）、carton 打開的紙箱、notice 貼著膠帶的公告、phone 手機（裡面可以放圖）、
          guitar 電吉他（琴頸朝上）、clock 時鐘、sheet 一張文件、fw 煙火、hat 派對帽（和人物放在同一組）、
          cart 豆花三輪車（車頭朝左）、bowl 豆花碗、env 信封、lamp 紅綠燈、sling 手臂吊帶（和人物放在同一組）、
+         tea 珍珠奶茶、tome 法律書、mitt 拳套、boxer 戴拳套的法律書、
          boom 漫畫大字、burst 爆炸框、rays 放射線、speed 速度線、tone 網點
    外框一律深墨色 INK；整隻獬獬有白色貼紙邊（law.css 的 .stk），深色主題也看得清楚。 */
 (function () {
@@ -145,11 +146,13 @@
     staff: P('M-28 0C-30 -14 -22 -22 0 -22S30 -14 28 0L22 -8H-22Z', '#3a3347') + P('M-31 -14C-31 -38 -16 -45 0 -45S31 -38 31 -14C20 -20 -20 -20 -31 -14Z', '#23418f') + P('M-31 -14C-20 -21 20 -21 31 -14 24 -6 -24 -6 -31 -14Z', INK) + C(0, -31, 5.5, GOLD, sw(2.2)),
     shop: P('M-28 6C-32 -16 -20 -30 0 -30S32 -16 28 6L22 -8H-22Z', '#4b3a34') + P('M-32 -12C-32 -38 -16 -46 0 -46S32 -38 32 -12C20 -19 -20 -19 -32 -12Z', '#ff6f5e') + P('M30 -18L46 -28 45 -16 50 -8 33 -10Z', '#ff6f5e', sw(2.6)) + [[-18, -26], [-4, -34], [12, -31], [22, -22]].map(function (q) { return C(q[0], q[1], 2.6, '#fff', NO); }).join(''),
     mom: C(3, -49, 11.5, '#7a3f28') + P('M-9 -46C-3 -40 9 -40 15 -46', '', 'stroke="#ffd43b" ' + sw(4.2)) + P('M-31 10C-41 -16 -28 -43 1 -43S42 -16 31 10C35 -1 27 -12 17 -22 6 -11 -12 -7 -22 -7 -27 -4 -30 2 -31 10Z', '#7a3f28') + P('M-20 -26C-15 -32 -8 -35 -1 -36', '', 'stroke="#c98a5e" ' + sw(3.4)) + C(-29, 17, 3.6, GOLD, sw(2)) + C(29, 17, 3.6, GOLD, sw(2)),
+    boss: P('M-28 4C-33 -16 -24 -30 0 -30S33 -16 28 4L23 -9H-23Z', '#4a3b33') + P('M-31 -13C-31 -36 -18 -45 0 -45S31 -36 31 -13C20 -19 -20 -19 -31 -13Z', '#8a5432') + P('M-31 -13C-20 -20 20 -20 31 -13L40 -4C24 -13 -24 -13 -40 -4Z', '#5c3520') +
+      P('M4 -50L1 -38', '', sw(2.6)) + P('M-8 -40H9L6 -23H-5Z', '#f7e3c8', sw(2.2)) + C(-1.500, -27, 1.8, INK, NO) + C(3, -27, 1.8, INK, NO),
     owner: CURL.map(function (q) { return C(q[0], q[1], q[2], '#8c8496'); }).join('') + P('M-24 -8C-24 -34 24 -34 24 -8 16 -16 -16 -16 -24 -8Z', '#8c8496', NO)
   };
-  var COAT = { an: '#3f86f4', zhe: '#ff8b2b', qing: '#9166f2', staff: '#2f55b8', owner: '#36a269', shop: '#2f9e8f', mom: '#e8507a' };
-  var TINT = { an: '#cfe3ff', zhe: '#ffe0bd', qing: '#e2d6ff', staff: '#d5e2ff', owner: '#cff3dc', shop: '#ffd9d0', mom: '#ffd6e2', xie: '#ffe27a' };
-  var NAME = { an: '小安', zhe: '阿哲', qing: '小晴', staff: '站務人員', owner: '失主', shop: '店家', mom: '媽媽', xie: '獬獬' };
+  var COAT = { an: '#3f86f4', zhe: '#ff8b2b', qing: '#9166f2', staff: '#2f55b8', owner: '#36a269', shop: '#2f9e8f', mom: '#e8507a', boss: '#a4663c' };
+  var TINT = { an: '#cfe3ff', zhe: '#ffe0bd', qing: '#e2d6ff', staff: '#d5e2ff', owner: '#cff3dc', shop: '#ffd9d0', mom: '#ffd6e2', boss: '#f3dcc2', xie: '#ffe27a' };
+  var NAME = { an: '小安', zhe: '阿哲', qing: '小晴', staff: '站務人員', owner: '失主', shop: '店家', mom: '媽媽', boss: '店長', xie: '獬獬' };
 
   function dots(k) { return E(-10, 4, 3.6 * k, 5 * k, INK, NO) + E(10, 4, 3.6 * k, 5 * k, INK, NO) + C(-8.8, 2, 1.3 * k, '#fff', NO) + C(11.2, 2, 1.3 * k, '#fff', NO); }
   /* 每種表情：眼睛、眉毛、嘴巴、其他 */
@@ -171,7 +174,8 @@
     return ink((w === 'qing' ? P('M-30 -14C-37 4 -33 24 -47 33 -38 41 -24 40 -15 31L15 31C24 40 38 41 47 33 33 24 37 4 30 -14Z', '#5a3fa0') : '') +
       E(-26, 4, 5.5, 7, SKIN2) + E(26, 4, 5.5, 7, SKIN2) + P('M-25 -4C-25 -30 25 -30 25 -4 25 17 14 29 0 29S-25 17 -25 -4Z', SKIN) +
       E(-18, 12, 4.5, 2.8, BLUSH, NO + ' opacity=".75"') + E(18, 12, 4.5, 2.8, BLUSH, NO + ' opacity=".75"') + q[0] + P(q[1], '', sw(w === 'zhe' ? 4 : 3)) + q[2] + (q[3] || '') +
-      (w === 'qing' ? C(-10, 4, 9.5, '#fff', 'fill-opacity=".25" ' + sw(2.6)) + C(10, 4, 9.5, '#fff', 'fill-opacity=".25" ' + sw(2.6)) + P('M-1 3h2', '', sw(2.6)) : '') + HAIR[w]);
+      (w === 'qing' ? C(-10, 4, 9.5, '#fff', 'fill-opacity=".25" ' + sw(2.6)) + C(10, 4, 9.5, '#fff', 'fill-opacity=".25" ' + sw(2.6)) + P('M-1 3h2', '', sw(2.6)) : '') +
+      (w === 'boss' ? P('M0 11C-4 6 -11 7 -14 12 -9 15 -3 14 0 12 3 14 9 15 14 12 11 7 4 6 0 11Z', '#4a3b33', NO) : '') + HAIR[w]);
   }
   var DECO = {
     an: P('M-12 40C-6 50 6 50 12 40', '', sw(2.6)) + P('M-6 47v13M6 47v13', '', 'stroke="#fff" ' + sw(2.6)),
@@ -180,7 +184,8 @@
     staff: P('M-12 37 0 52 12 37', '#fff', sw(2.4)) + P('M-3 50h6l2 18-5 6-5-6Z', RED, sw(2.2)) + P('M14 58h10v7H14Z', GOLD, sw(2)),
     owner: P('M-13 38C-6 50 6 50 13 38', '#fff', sw(2.6)),
     mom: P('M-13 38C-6 49 6 49 13 38', '#fff', sw(2.6)) + P('M0 47V96', '', sw(2.6)) + C(5.5, 60, 2.2, '#fff', sw(1.8)) + C(5.5, 74, 2.2, '#fff', sw(1.8)) + P('M-25 74h13v11h-13Z', '#ffb3c8', sw(2.2)),
-    shop: P('M-15 40L-19 60C-23 74 -23 86 -22 97H22C23 86 23 74 19 60L15 40', '#fff7e6', sw(2.6)) + P('M-12 72H12V88H-12Z', '#ffe0a8', sw(2.4))
+    shop: P('M-15 40L-19 60C-23 74 -23 86 -22 97H22C23 86 23 74 19 60L15 40', '#fff7e6', sw(2.6)) + P('M-12 72H12V88H-12Z', '#ffe0a8', sw(2.4)),
+    boss: P('M-17 50C-22 68 -23 84 -22 97H22C23 84 22 68 17 50Z', '#ffe0a8', sw(2.6)) + P('M-17 50L-13 38M17 50L13 38', '', sw(2.6)) + P('M0 41L-11 34V48ZM0 41L11 34V48Z', RED, sw(2.4)) + P('M-14 60h17v8h-17Z', '#fff', sw(2)) + P('M-10 64h9', '', sw(1.8))
   };
   function hand(x, y, r) { return C(x, y, r, SKIN); }
   function finger(d) { return P(d, '', sw(9.5)) + P(d, '', 'stroke="' + SKIN + '" ' + sw(4.5)); }
@@ -351,6 +356,36 @@
     return '<defs><pattern id="' + id + '" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.5" fill="' + (c || INK) + '"/></pattern></defs><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#' + id + ')" opacity="' + (op || .18) + '"/>';
   }
 
+  /* 手搖飲：珍珠奶茶，高約 105；(0,0) 在杯子中間 */
+  function tea(x, y, s, r) {
+    return put(ink(P('M8 -68L1 -30', '', sw(10)) + P('M8 -68L1 -30', '', 'stroke="#ff6f5e" ' + sw(4.6)) + P('M-21 -33H21L15 36H-15Z', '#fff7ea') + P('M-19 -19H19L14.500 34.500H-14.500Z', '#dba06a', NO) + P('M-21 -33H21L15 36H-15Z', '') + P('M-25 -41H25V-31H-25Z', '#ff8b2b')) +
+      [[-9, 29], [0, 30], [9, 28.500], [-12, 20.500], [-3.500, 22], [5.500, 21], [13, 20]].map(function (q) { return C(q[0], q[1], 3.8, '#3b2418'); }).join('') + ink(P('M-13 -14H13V3H-13Z', '#fff', sw(2.2))) + '<text x="0" y="-1.500" text-anchor="middle" font-size="11" font-weight="900" fill="' + INK + '">珍奶</text>', x, y, s, r);
+  }
+  /* 法律書：t 書名、c 書皮顏色、fat:1 很厚；寬 54（很厚的 70）、高 92 */
+  function tome(x, y, s, r, o) {
+    return put(ink(P(o.fat ? 'M26 -45L43 -37V54L26 47Z' : 'M26 -45L32 -42V49L26 47Z', '#fffdf4') + (o.fat ? P('M31 -40V46M35.500 -38V48M39.500 -37V50', '', 'stroke="#b9b2cf" ' + sw(1.6)) : '') + P('M-27 -46H23C26 -46 27 -45 27 -42V47H-23C-26 47 -27 45 -27 42Z', o.c) + P('M-20 -45V46', '', sw(2.2))) +
+      (o.face ? '' : bookname(o.t, 3, -4, 22, 1)), x, y, s, r);
+  }
+  function bookname(t, x, y, z, v) {   /* v:1 直排 */
+    var a = String(t).split('');
+    if (v) return a.map(function (q, i) { return '<text x="' + x + '" y="' + (y + (i - (a.length - 1) / 2) * z * 1.12 + z * .36).toFixed(1) + '" text-anchor="middle" font-size="' + z + '" font-weight="900" fill="#fffdf4" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke">' + q + '</text>'; }).join('');
+    return '<text x="' + x + '" y="' + (y + z * .36) + '" text-anchor="middle" font-size="' + z + '" font-weight="900" fill="' + INK + '">' + t + '</text>';
+  }
+  function mitt(x, y, s, c, r) {
+    return put(ink(P('M-14 8H10V20H-14Z', '#fff', sw(2.6)) + P('M-19 1C-23 -13 -11 -22 3 -21 18 -20 23 -8 18 4 16 10 11 12 4 12H-14C-17 10 -18 6 -19 1Z', c) + P('M-10 -4C-5 -11 5 -9 5 -1 5 5 -4 6 -10 3', c, sw(2.4)) + P('M-9 -14C-5 -17 0 -18 5 -17', '', 'stroke="#fff" ' + sw(2.6))), x, y, s, r);
+  }
+  /* 戴拳套的法律書：g 拳套顏色、f 表情（mad 生氣、smug 得意、out 被打昏）、m:1 臉朝左；高約 130 */
+  var BF = {
+    mad: P('M-9 -30a7 8 0 1 0 .1 0ZM12 -30a7 8 0 1 0 .1 0Z', '#fff', sw(2.2)) + C(-6, -21, 3, INK, NO) + C(15, -21, 3, INK, NO) + P('M-18 -37L-4 -31M21 -37L8 -31', '', sw(3.6)) + P('M-4 -5Q3 -11 10 -5', '', sw(2.8)),
+    smug: P('M-9 -30a7 8 0 1 0 .1 0ZM12 -30a7 8 0 1 0 .1 0Z', '#fff', sw(2.2)) + C(-5, -21, 3, INK, NO) + C(16, -21, 3, INK, NO) + P('M-16 -25H-2M5 -25H19', '', sw(3)) + P('M-5 -9Q5 -1 13 -11', '', sw(2.8)),
+    out: P('M-14 -27l10 10M-4 -27l-10 10M7 -27l10 10M17 -27l-10 10', '', sw(3)) + P('M-5 -8q4-4 8 0t8 0', '', sw(2.6)) + P('M2 -7c0 8 8 8 8 1', '#ff8f7a', sw(2.2))
+  };
+  function boxer(x, y, s, o) {
+    var g = limb('M-13 44V60', 8, o.c) + limb('M11 44V60', 8, o.c) + ink(P('M-22 58H-8L0 64C3 67 1 71 -3 71H-22Z', '#fff') + P('M3 58H17L25 64C28 67 26 71 22 71H3Z', '#fff')) + limb('M-24 4C-38 10 -44 2 -43 -8', 9, o.c) + tome(0, 0, 1, 0, { c: o.c, fat: o.fat, face: 1 }) +
+      ink(BF[o.f] || BF.mad) + ink(P('M-15 6H21V32H-15Z', '#fffdf4', sw(2.4))) + limb('M26 6C44 12 54 2 54 -6', 9, o.c) + mitt(-42, -20, .8, o.g, -8) + mitt(56, -18, .8, o.g, 10);
+    return put((o.m ? flip(g) : g) + bookname(o.t, o.m ? -3 : 3, 18, o.t.length > 2 ? 11.5 : 16.5), x, y, s, o.r);
+  }
+
   /* 小狗：坐著，寬約 66、高約 84；(0,0) 在胸口 */
   function pup(x, y, s, r) {
     return put(ink(P('M-22 22C-34 18 -38 8 -32 -2', '', sw(9)) + P('M-22 22C-34 18 -38 8 -32 -2', '', 'stroke="#f0bd7c" ' + sw(4)) +
@@ -366,5 +401,5 @@
   }
   window.CAST = { INK: INK, C: C, E: E, P: P, NO: NO, sw: sw, ink: ink, put: put, flip: flip, limb: limb, boom: boom, svg: svg,
     xie: xie, xieG: xieG, xHead: xHead, butt: butt, charge: charge, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
-    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone, pup: pup, brick: brick, flame: flame };
+    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone, tea: tea, tome: tome, mitt: mitt, boxer: boxer, pup: pup, brick: brick, flame: flame };
 })();

@@ -6,6 +6,7 @@
      法學入門第 3 章：cover3 封面、c3a～c3f 六格漫畫、relation3 規定是誰訂的、pyramid 金字塔、names 名字、seven 七種例外、levels 法律保留、essay3 申論題的圖
      法學入門第 4 章：cover4 封面、c4a～c4f 六格漫畫、relation4 半夜 12 點前後、life 法律的一生、third 第三天生效、seats 條號、reading 三讀、essay4 申論題的圖
      法學入門第 5 章：cover5 封面、c5a～c5f 六格漫畫、relation5 三條線、three 三扇門、family 公法社會法私法、oneact 幾個動作、essay5 申論題的圖
+     法學入門第 6 章：cover6 封面、c6a～c6f 六格漫畫、relation6 各拿一本法律、rounds 三回合、nest 一圈一圈、onecrime 三種競合、essay6 申論題的圖
      申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；tdog 列表上的小圖
      目錄小圖：t2～t11（還沒寫的章）
    漫畫格寬 360（半格 180）、圖解寬 340，手機上約等於實際大小。
@@ -95,6 +96,15 @@
   function coast(h, y) {
     return R(0, 0, 360, h, '#a9e4ff') + C(312, 40, 20, '#ffe45c', 'stroke="' + INK + '" stroke-width="2.600"') + ink(P('M-10 ' + (y - 26) + 'C20 ' + (y - 74) + ' 60 ' + (y - 84) + ' 92 ' + (y - 48) + ' 112 ' + (y - 70) + ' 150 ' + (y - 62) + ' 176 ' + (y - 26) + 'Z', '#6fcf97') + R(-10, y - 28, 380, 30, '#4fb3e8', sw(2.6))) +
       P('M206 ' + (y - 16) + 'q9-7 18 0t18 0M282 ' + (y - 10) + 'q9-7 18 0t18 0M110 ' + (y - 10) + 'q9-7 18 0t18 0', '', 'stroke="#fff" ' + sw(3) + ' stroke-linecap="round"') + ink(R(-10, y, 380, h, '#6b6580')) + P('M0 ' + (y + 30) + 'H360', '', 'stroke="#fff" stroke-width="5" stroke-dasharray="26 18"');
+  }
+
+  /* 擂台：y 是地板的高度 */
+  function arena(h, y) {
+    var c = '', i;
+    for (i = 0; i < 13; i++) c += C(i * 30, y - 66 - (i % 2) * 9, 17, '#4a3da6', NO);
+    return R(0, 0, 360, h, '#6a5ad0') + K.rays(180, y - 70, 340, 14, '#7b6ce0', .75) + c + R(0, y - 62, 360, 70, '#4a3da6') + P('M64 -10L-30 ' + y + 'H156ZM296 -10L204 ' + y + 'H390Z', '#fff', 'opacity=".12"') +
+      ink(R(-10, y, 380, h, '#fff4d9') + R(-10, y + 24, 380, h, '#e5392d')) + P('M0 ' + (y + 38) + 'H360', '', 'stroke="#ffe45c" stroke-width="5" stroke-dasharray="14 12"') +
+      K.limb('M6 ' + (y - 56) + 'H354', 3.4, '#ff6f5e') + K.limb('M6 ' + (y - 36) + 'H354', 3.4, '#fff') + K.limb('M6 ' + (y - 16) + 'H354', 3.4, '#4f9dff') + ink(R(-4, y - 74, 13, 82, '#ff5a4d', 'rx="3"') + R(351, y - 74, 13, 82, '#4f9dff', 'rx="3"'));
   }
 
   var F = {
@@ -541,6 +551,82 @@
       function box(x, c, a, b, d) { return '<rect x="' + (x - 53) + '" y="150" width="106" height="98" rx="11" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>' + T(x, 172, a, { b: 900, z: 13.5, c: c }) + T(x, 212, b, { b: 800, z: 12.5 }) + T(x, 232, d, { z: 11.5 }); }
       return fig(254, pawn(170, 34, 'purple', '甲') + T(170, 74, '酒後騎機車，撞傷乙', { b: 800, z: 13.5 }) + T(170, 92, '吐氣每公升 0.30 毫克', { z: 12 }) + arrow(66, 148, 128, 98, 'coral') + arrow(170, 148, 170, 100, 'blue') + arrow(274, 148, 212, 98, 'teal') +
         box(57, 'coral', '① 檢察官', '緩起訴確定', '付公庫 3 萬元') + box(170, 'blue', '② 主管機關', '可以再罰鍰？', '可以吊扣駕照？') + box(283, 'teal', '③ 乙', '受傷、車壞了', '怎麼要求賠償？') + T(57, 192, '刑事', { b: 800, z: 12, c: 'coral' }) + T(170, 192, '行政', { b: 800, z: 12, c: 'blue' }) + T(283, 192, '民事', { b: 800, z: 12, c: 'teal' }));
+    },
+
+    /* ──────── 第 6 章：封面和六格漫畫 ──────── */
+    cover6: function () {
+      return scene(214, arena(214, 168) + K.boxer(82, 112, .96, { t: '民法', c: '#2f9e8f', g: '#4f9dff', fat: 1, f: 'smug' }) + K.boxer(280, 114, .96, { t: '勞基法', c: '#f08c1a', g: '#ff5a4d', f: 'mad', m: 1 }) +
+        put(K.xieG({ f: 'stern', p: 'stop' }), 181, 128, .66) + K.burst(181, 40, 36, 26, 14, '#ffe45c', 6) + K.tea(181, 47, .56));
+    },
+    /* 打烊前的飲料店 */
+    c6a: function () {
+      return scene(212, R(0, 0, 360, 212, '#ffe3b8') + K.tone(0, 0, 360, 60, '#ff9f2e', .22) + ink(R(118, 8, 130, 50, '#3a3347', 'rx="7"')) + '<g fill="#fff" font-weight="800" font-size="13.500"><text x="129" y="28">珍珠奶茶</text><text x="129" y="48">古早紅茶</text><text x="238" y="28" text-anchor="end" fill="#ffe45c">60</text><text x="238" y="48" text-anchor="end" fill="#ffe45c">35</text></g>' +
+        K.clock(36, 34, .5, 10, 0, '#fff') + ink(R(272, 50, 100, 7, '#b26a35', 'rx="2"')) + K.tea(288, 34, .4) + K.tea(312, 34, .4) + K.tea(336, 34, .4) +
+        put(K.kid('an', { f: 'smile' }), 88, 112, .98) + put(K.kid('boss', { f: 'calm', arm: 'up', m: 1 }), 276, 114, .98) + ink(R(-10, 184, 380, 60, '#c98a4b') + R(-10, 176, 380, 12, '#ecbd80')) + K.tea(160, 150, .74) + K.limb('M116 170C126 178 138 172 144 164', 12, '#3f86f4') + ink(C(147, 158, 8, '#ffdcb8')));
+    },
+    c6b: function () {
+      return scene(212, R(0, 0, 360, 212, '#ffb3c7') + K.speed(180, 106, 380, 46, '#ffdbe5', 158, 96) + fade(360, 212, '#ffb3c7') + put(K.kid('an', { f: 'shock' }), 112, 116, 1.2) +
+        ink(P('M214 128C226 108 206 98 224 88 240 80 244 96 262 88 284 78 292 98 312 92 334 88 336 110 318 116 300 122 308 138 288 140 270 142 266 128 250 136 236 144 206 146 214 128Z', '#dba06a')) + K.tea(262, 122, 1.02, 64) +
+        [[208, 92], [226, 70], [318, 74], [334, 128], [300, 152], [220, 156], [196, 126], [344, 98]].map(function (q) { return ink(C(q[0], q[1], 5, '#3b2418', sw(2))); }).join('') + boom('蛤？！', 256, 56, 48, '#ffe45c', 6, 9));
+    },
+    c6c: function () {
+      return scene(208, R(0, 0, 360, 208, '#8fd0ff') + K.rays(218, 96, 360, 18, '#b5e1ff', .9) + fade(360, 208, '#8fd0ff') + put(K.kid('boss', { f: 'angry' }), 96, 112, 1.1) + K.limb('M126 172C152 176 172 164 182 148', 14, '#a4663c') + K.tome(222, 98, 1.36, 6, { t: '民法', c: '#2f9e8f', fat: 1 }) + ink(C(186, 140, 10, '#ffdcb8') + C(188, 154, 8, '#ffdcb8')) +
+        K.burst(310, 50, 48, 37, 13, '#ffe45c', 4) + '<g text-anchor="middle" font-weight="900" fill="' + INK + '"><text x="310" y="47" font-size="13">第 488 條</text><text x="314" y="66" font-size="17" fill="#e5392d">隨時！</text></g>');
+    },
+    c6d: function () {
+      return half(152, R(0, 0, 180, 152, '#ffd27a') + K.rays(66, 96, 200, 12, '#ffbe45', .6) + fade(180, 152, '#ffd27a') + put(K.kid('an', { f: 'angry' }), 50, 90, .94) + K.limb('M74 140C90 146 102 136 108 126', 12, '#3f86f4') + K.tome(132, 104, .8, 8, { t: '勞基法', c: '#f08c1a' }) + ink(C(110, 122, 8, '#ffdcb8')) + boom('20 天！', 118, 40, 32, '#fff', 4, 7));
+    },
+    c6e: function () {
+      return half(152, R(0, 0, 180, 152, '#b8ecc4') + K.rays(110, 96, 200, 12, '#93dba6', .6) + fade(180, 152, '#b8ecc4') + put(K.kid('boss', { f: 'grin', arm: 'up', m: 1 }), 126, 92, .94) + K.tome(38, 106, .74, -7, { t: '民法', c: '#2f9e8f', fat: 1 }) + boom('比較新！', 74, 40, 30, '#ffe45c', -5, 7));
+    },
+    /* 法律擂台 */
+    c6f: function () {
+      return scene(226, arena(226, 176) + K.boxer(104, 122, .84, { t: '民法', c: '#2f9e8f', g: '#4f9dff', fat: 1, f: 'smug' }) + K.boxer(266, 124, .84, { t: '勞基法', c: '#f08c1a', g: '#ff5a4d', f: 'mad', m: 1 }) + put(K.xieG({ f: 'stern', p: 'stop' }), 184, 134, .6) +
+        put(K.kid('qing', { f: 'calm', arm: 'point' }), 34, 178, .74) + boom('法律擂台', 184, 42, 34, '#ffe45c', -2, 8));
+    },
+
+    /* ──────── 第 6 章：圖解 ──────── */
+    /* 店長和小安，各拿一本法律 */
+    relation6: function () {
+      function lawbox(cx, c, a, b, d) { return '<rect x="' + (cx - 80) + '" y="138" width="160" height="86" rx="12" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>' + T(cx, 161, a, { b: 900, z: 13.5, c: c }) + T(cx, 183, b, { b: 800, z: 13 }) + T(cx, 206, d, { z: 11.5 }); }
+      return fig(300, face('boss', 48, 42, 66) + T(48, 92, '店長', { b: 800, z: 13.5 }) + T(48, 108, '老闆', { z: 11.5 }) + face('an', 292, 42, 66) + T(292, 92, '小安', { b: 800, z: 13.5 }) + T(292, 108, '做了 1 年 6 個月', { z: 11.5 }) +
+        T(170, 22, '① 明天不用來了', { b: 800, z: 13, c: 'coral' }) + arrow(88, 34, 252, 34, 'coral') + arrow(252, 62, 88, 62, 'teal') + T(170, 82, '② 20 天的薪水、資遣費', { b: 800, z: 13, c: 'teal' }) +
+        '<path d="M48 114V136M292 114V136" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--sub)"/>' + lawbox(84, 'teal', '民法第 488 條', '隨時可以結束', '管所有的僱傭') + lawbox(256, 'amber', '勞動基準法第 16 條', '要提早 20 天講', '只管勞工的工作') +
+        '<path d="M84 226V244H256V226M170 244V252" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--purple)"/><rect x="70" y="254" width="200" height="42" rx="12" stroke-width="2.400" style="fill:var(--purple-b);stroke:var(--purple)"/>' + T(170, 280, '同一件事，聽哪一本？', { b: 900, z: 14.5, c: 'purple' }));
+    },
+    /* 三回合：比高低 → 比專不專 → 比新舊 */
+    rounds: function () {
+      function row(y, c, no, h, q, e, w1, w2) {
+        return '<rect x="2" y="' + y + '" width="336" height="88" rx="14" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/><circle cx="32" cy="' + (y + 44) + '" r="20" style="fill:var(--' + c + '-f)"/><text x="32" y="' + (y + 52) + '" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">' + no + '</text>' +
+          T(62, y + 27, h, { a: 'start', b: 900, z: 16.5, c: c }) + T(62, y + 49, q, { a: 'start', b: 800, z: 12.5 }) + T(62, y + 70, e, { a: 'start', z: 11.5 }) +
+          '<rect x="252" y="' + (y + 16) + '" width="78" height="56" rx="10" stroke-width="2" style="fill:var(--card);stroke:var(--' + c + ')"/>' + T(291, y + 40, w1, { b: 900, z: 14.5, c: c }) + T(291, y + 60, w2, { z: 11.5 });
+      }
+      function next(y, t) { return arrow(32, y, 32, y + 28, 'sub') + T(50, y + 19, t, { a: 'start', b: 800, z: 12.5 }); }
+      return fig(332, row(2, 'coral', 1, '比高低', '誰的地位比較高？', '憲法、法律、命令', '高的贏', '不用再比') + next(92, '一樣高，再比') + row(122, 'amber', 2, '比專不專', '誰管的範圍比較小？', '民法和勞動基準法', '專的贏', '不用再比') + next(212, '一樣專，再比') +
+        row(242, 'blue', 3, '比新舊', '誰是後來才訂的？', '同一件事的新規定', '新的贏', '比賽結束'));
+    },
+    /* 一圈一圈：從最裡面開始找 */
+    nest: function () {
+      function ring(x, y, w, h, c, a, b) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="18" stroke-width="2.600" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>' + T(x + 16, y + 27, a, { a: 'start', b: 900, z: 15.5, c: c }) + T(x + 16, y + 46, b, { a: 'start', z: 12 }); }
+      function ask(x, y, w, t, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="28" rx="14" stroke-width="2" style="fill:var(--card);stroke:var(--' + c + ')"/>' + T(x + w / 2, y + 19, t, { b: 800, z: 12.5 }); }
+      return fig(330, ring(2, 2, 336, 326, 'teal', '民法', '管所有的僱傭') + ask(208, 18, 116, '可以找人代班？', 'teal') + ring(20, 82, 300, 230, 'amber', '勞動基準法', '只管勞工的工作') + ask(194, 98, 112, '提早幾天講？', 'amber') +
+        ring(38, 162, 264, 134, 'purple', '勞工退休金條例', '只管退休金、新制的資遣費') + ask(54, 222, 112, '資遣費多少？', 'purple') + T(236, 232, '從最裡面', { b: 900, z: 13, c: 'purple' }) + T(236, 250, '開始找', { b: 900, z: 13, c: 'purple' }) + T(170, 280, '這一圈沒寫到，就往外找一圈', { b: 800, z: 12.5 }));
+    },
+    /* 國考：法條競合、想像競合、數罪併罰 */
+    onecrime: function () {
+      function chip(x, y, w, t, c, off) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="27" rx="8" stroke-width="2"' + (off ? ' stroke-dasharray="5 4"' : '') + ' style="fill:var(--' + (off ? 'card' : c + '-b') + ');stroke:var(--' + (off ? 'wire' : c) + ')"/>' + T(x + w / 2 - (off ? 8 : 0), y + 18, t, { b: 800, z: 12, c: off ? 'sub' : 'ink' }) + (off ? '<path d="M' + (x + w - 21) + ' ' + (y + 8.500) + 'l10 10m0-10l-10 10" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--coral)"/>' : ''); }
+      function row(y, c, h, d1, d2, a, b, off, r1, r2) {
+        return '<rect x="2" y="' + y + '" width="336" height="112" rx="14" style="fill:var(--' + c + '-b)"/>' + T(14, y + 24, h, { a: 'start', b: 900, z: 15.5, c: c }) + pawn(30, y + 62, c, '甲') + T(30, y + 100, d1, { b: 800, z: 11.5 }) + arrow(52, y + 58, 78, y + 46, 'sub') + arrow(52, y + 62, 78, y + 78, 'sub') + chip(82, y + 34, 138, a, c, off) + chip(82, y + 68, 138, b, c) +
+          arrow(224, y + 64, 242, y + 64, 'sub') + '<rect x="246" y="' + (y + 36) + '" width="86" height="58" rx="10" stroke-width="2.200" style="fill:var(--card);stroke:var(--' + c + ')"/>' + T(289, y + 61, r1, { b: 900, z: 13, c: c }) + T(289, y + 80, r2, { b: 800, z: 11.5 }) + (d2 ? T(151, y + 108, d2, { z: 11 }) : '');
+      }
+      return fig(358, row(2, 'blue', '法條競合', '一個動作', '', '刑法第 122 條', '貪污治罪條例第 4 條', 1, '只用一條', '比較專的') + row(122, 'coral', '想像競合', '一個動作', '', '毀損罪', '傷害罪', 0, '都成立', '照最重的判') + row(242, 'purple', '數罪併罰', '兩個動作', '', '星期一：偷車', '星期三：打人', 0, '分開判', '再合起來'));
+    },
+    /* 申論題：稽查員收錢 */
+    essay6: function () {
+      function box(x, y, w, h, c, l, dash) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" stroke-width="2.200"' + (dash ? ' stroke-dasharray="5 5"' : '') + ' style="fill:var(--' + (dash ? 'card' : c + '-b') + ');stroke:var(--' + c + ')"/>' + l.map(function (t, i) { return T(x + w / 2, y + 21 + i * 18, t, i ? { z: 11.5 } : { b: 800, z: 12.5 }); }).join(''); }
+      return fig(284, pawn(48, 40, 'coral', '甲') + T(48, 80, '稽查員', { b: 800, z: 13 }) + pawn(292, 40, 'blue', '乙') + T(292, 80, '工廠老闆', { b: 800, z: 13 }) + T(170, 18, '現金 20 萬元', { b: 800, z: 12.5, c: 'blue' }) + arrow(266, 28, 76, 28, 'blue') + arrow(76, 50, 266, 50, 'coral') + T(170, 70, '不舉發偷排廢水', { b: 800, z: 12.5, c: 'coral' }) +
+        T(84, 110, '收錢的人', { b: 900, z: 13, c: 'coral' }) + T(256, 110, '送錢的人', { b: 900, z: 13, c: 'blue' }) + box(4, 120, 160, 48, 'coral', ['刑法第 122 條', '第 1 項、第 2 項'], 1) + box(176, 120, 160, 48, 'blue', ['刑法第 122 條', '第 3 項'], 1) +
+        box(4, 178, 160, 48, 'coral', ['貪污治罪條例第 4 條', '第 1 項第 5 款']) + box(176, 178, 160, 48, 'blue', ['貪污治罪條例第 11 條', '第 1 項']) + '<path d="M84 228V240H256V228" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--purple)"/><rect x="52" y="246" width="236" height="36" rx="11" stroke-width="2.200" style="fill:var(--purple-b);stroke:var(--purple)"/>' + T(170, 269, '兩部法律都有寫，用哪一部？', { b: 900, z: 13.5, c: 'purple' }));
     },
 
     /* ──────── 申論題 ──────── */

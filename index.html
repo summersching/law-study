@@ -7,14 +7,26 @@
 <meta name="description" content="用漫畫案例學台灣的法律：條文原文配白話、圖解、比較表、技巧、練習題。">
 <meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
+<script>
+/* 訊號不好、少載到檔案時：先自動重新載入一次，還是不行就說明。每一頁都要一樣（release.js 會核對） */
+addEventListener('error', function (e) {
+  var t = e.target, again = 1;
+  if (window.MISS || !t || t.defer || /\/kg-\d/.test(t.src) || !(t.tagName === 'SCRIPT' || t.rel === 'stylesheet')) return;
+  window.MISS = 1;
+  try { again = sessionStorage.getItem('law_retry'); sessionStorage.setItem('law_retry', 1); } catch (x) {}
+  if (!again) return location.reload();
+  addEventListener('load', function () { document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="wrap"><div class="blk card" role="alert"><h3>有檔案沒有載到</h3><p>可能是訊號不好。等一下，或換個地方再試一次。</p><p><button type="button" class="go" onclick="location.reload()">重新載入</button></p></div></div>'); });
+}, true);
+addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
+</script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=8"></script>
-<script src="prefs.js?v=8"></script>
+<script src="lock.js?v=9"></script>
+<script src="prefs.js?v=9"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=8">
-<link rel="stylesheet" href="law.css?v=8">
+<link rel="stylesheet" href="ui.css?v=9">
+<link rel="stylesheet" href="law.css?v=9">
 </head>
 <body data-sj="amber">
 <header><div class="wrap">
@@ -29,17 +41,17 @@
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
   <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
 </div></footer>
-<script src="law_text.js?v=8"></script>
-<script src="terms.js?v=8"></script>
-<script src="cast.js?v=8"></script>
-<script src="figs.js?v=8"></script>
-<script src="blocks.js?v=8"></script>
-<script src="sheet.js?v=8"></script>
-<script src="jy_intro.js?v=8"></script>
-<script src="kg_data.js?v=8"></script>
-<script src="store.js?v=8"></script>
-<script src="review.js?v=8"></script>
-<script src="pwa.js?v=8" defer></script>
+<script src="law_text.js?v=9"></script>
+<script src="terms.js?v=9"></script>
+<script src="cast.js?v=9"></script>
+<script src="figs.js?v=9"></script>
+<script src="blocks.js?v=9"></script>
+<script src="sheet.js?v=9"></script>
+<script src="jy_intro.js?v=9"></script>
+<script src="kg_data.js?v=9"></script>
+<script src="store.js?v=9"></script>
+<script src="review.js?v=9"></script>
+<script src="pwa.js?v=9" defer></script>
 <script>
 /* index.html — 首頁：獬獬打招呼、開始／接著讀、練習、書架（13 科）、每日一則
    寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */

@@ -30,7 +30,7 @@ a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoratio
 .bal.w{max-width:none;align-self:stretch}.bal.r{align-self:flex-end}.bal.r::before{left:auto;right:var(--tx,42px)}
 .bal>b:first-child{display:block;font-size:.8rem;font-weight:800;line-height:1.4}
 .pn.h .bal{max-width:none;padding:6px 10px 7px;font-size:.95rem;line-height:1.55}.pn.h .bals{padding:0 7px 8px}
-.w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}.w-shop{color:var(--amber)}.w-mom{color:var(--no)}
+.w-an{color:var(--blue)}.w-zhe{color:var(--coral)}.w-qing{color:var(--purple)}.w-xie{color:var(--teal)}.w-shop{color:var(--amber)}.w-mom{color:var(--no)}.w-boss{color:var(--amber)}
 @media (min-width:700px){.strip{grid-template-columns:repeat(4,1fr)}.strip .pn{grid-column:span 2}.strip .pn.w{grid-column:1/-1}.strip .pn.h{grid-column:span 2}}
 
 /* ── 封面 ── */

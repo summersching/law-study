@@ -6,14 +6,26 @@
 <title>關於這個網站｜法律學習</title>
 <meta name="theme-color" content="#a8d8ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12263a" media="(prefers-color-scheme: dark)">
+<script>
+/* 訊號不好、少載到檔案時：先自動重新載入一次，還是不行就說明。每一頁都要一樣（release.js 會核對） */
+addEventListener('error', function (e) {
+  var t = e.target, again = 1;
+  if (window.MISS || !t || t.defer || /\/kg-\d/.test(t.src) || !(t.tagName === 'SCRIPT' || t.rel === 'stylesheet')) return;
+  window.MISS = 1;
+  try { again = sessionStorage.getItem('law_retry'); sessionStorage.setItem('law_retry', 1); } catch (x) {}
+  if (!again) return location.reload();
+  addEventListener('load', function () { document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="wrap"><div class="blk card" role="alert"><h3>有檔案沒有載到</h3><p>可能是訊號不好。等一下，或換個地方再試一次。</p><p><button type="button" class="go" onclick="location.reload()">重新載入</button></p></div></div>'); });
+}, true);
+addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
+</script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=8"></script>
-<script src="prefs.js?v=8"></script>
+<script src="lock.js?v=9"></script>
+<script src="prefs.js?v=9"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=8">
-<link rel="stylesheet" href="law.css?v=8">
+<link rel="stylesheet" href="ui.css?v=9">
+<link rel="stylesheet" href="law.css?v=9">
 </head>
 <body data-sj="blue">
 <header><div class="wrap">
@@ -30,6 +42,7 @@
       <div><dt>條文原文</dt><dd>法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>。法律、命令和公文不受著作權保護，可以引用（<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&amp;flno=9" target="_blank" rel="noopener">著作權法第 9 條</a>）。</dd></div>
       <div><dt>法院見解、立法理由</dt><dd>出自<a href="https://www.judicial.gov.tw/" target="_blank" rel="noopener">司法院</a>、全國法規資料庫的判例要旨，和<a href="https://mojlaw.moj.gov.tw/" target="_blank" rel="noopener">法務部主管法規查詢系統</a>。重點是自己整理的，不是照抄原文，也不寫當事人的名字。</dd></div>
       <div><dt>修法經過、新舊規定</dt><dd>日期出自全國法規資料庫的「沿革」和法務部的<a href="https://topics.moj.gov.tw/33020/" target="_blank" rel="noopener">民法成年專區</a>。</dd></div>
+      <div><dt>預告工資、平均工資怎麼算</dt><dd><a href="https://www.mol.gov.tw/" target="_blank" rel="noopener">勞動部</a>公開的說明，用自己的話寫。</dd></div>
       <div><dt>白話、案例、技巧、題目、詳解、擬答、範例文件</dt><dd>自己寫的，沒有抄講義、教科書、補習班資料或別的網站。人物和情節都是虛構的。冷知識是查證過的事實，用自己的話寫。</dd></div>
       <div><dt>漫畫、圖解、角色</dt><dd>用程式碼一筆一筆畫的，沒有用網路圖片，也沒有用圖片產生器。獬豸是古代傳說裡的動物，獬獬的長相是這裡自己設計的。</dd></div>
       <div><dt>「灋」和獬豸的典故</dt><dd>東漢的《說文解字》，早就屬於公眾領域。</dd></div>
@@ -73,10 +86,10 @@
   </section>
 </div></main>
 <footer><div class="wrap"><p><a href="index.html">回法律學習</a></p></div></footer>
-<script src="cast.js?v=8"></script>
-<script src="store.js?v=8"></script>
+<script src="cast.js?v=9"></script>
+<script src="store.js?v=9"></script>
 <script>document.getElementById('xie').outerHTML = CAST.xie({ f: 'smug', p: 'lens' }); document.getElementById('xie2').outerHTML = CAST.xie({ f: 'happy', p: 'box' });</script>
-<script src="backup.js?v=8"></script>
-<script src="pwa.js?v=8" defer></script>
+<script src="backup.js?v=9"></script>
+<script src="pwa.js?v=9" defer></script>
 </body>
 </html>
