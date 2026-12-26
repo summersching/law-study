@@ -12,7 +12,8 @@
 (function () {
   'use strict';
   var S = window.STORE, APP = 'law-study', MAX = 2e6, $ = function (id) { return document.getElementById(id); };
-  var CH = /^[a-z]{2,12}-\d{1,3}$/, QID = /^(?:(?:no|fill):)?[a-z]{2,12}(?:-\d{1,4}){1,3}(?::\d{1,3})?$/;
+  var CH = /^[a-z]{2,12}-\d{1,3}$/, KG = /^\d{3}-\d{4}-\d{1,2}$/, ESSAY = /^\d{3}-\d{5}-\d$/,
+    QID = /^(?:kg:\d{3}-\d{4}-\d{1,2}|(?:(?:no|fill):)?[a-z]{2,12}(?:-\d{1,4}){1,3}(?::\d{1,3})?)$/;
 
   /* ---- 每一種紀錄長什麼樣子；回傳 null = 沒有 ---- */
   function int(v, a, b) { return typeof v === 'number' && v % 1 === 0 && v >= a && v <= b; }
@@ -35,9 +36,11 @@
       });
     },
     law_seen: function (o) { return map(o, QID, num(1, 99999)); },
+    law_kg: function (o) { return map(o, KG, num(0, 3)); },
+    law_kge: function (o) { return map(o, ESSAY, function (l) { return Array.isArray(l) && l.length && l.length < 100 && l.every(function (n, i) { return int(n, 0, 99) && l.indexOf(n) === i; }) ? l : undefined; }); },
     law_last: function (o) { return o && typeof o.ch === 'string' && CH.test(o.ch) && /^(case|idea|way|exam|prac)$/.test(o.s) ? { ch: o.ch, s: o.s } : null; },
     law_set: function (o) {
-      return o && /^(quiz|fill|no)$/.test(o.kind) && typeof o.ch === 'string' && (o.ch === 'all' || CH.test(o.ch)) && [0, 5, 10].indexOf(o.n) >= 0 ? { kind: o.kind, ch: o.ch, n: o.n, fold: o.fold ? 1 : 0 } : null;
+      return o && /^(quiz|fill|no|kg)$/.test(o.kind) && typeof o.ch === 'string' && (o.ch === 'all' || CH.test(o.ch)) && [0, 5, 10].indexOf(o.n) >= 0 ? { kind: o.kind, ch: o.ch, n: o.n, fold: o.fold ? 1 : 0 } : null;
     },
     law_level: one(['base', 'exam']),
     law_mode: one(['full', 'quick'])
@@ -48,8 +51,8 @@
   function raw() { var o = {}; NAMES.forEach(function (k) { var v = S.get(k, null); if (v != null) o[k] = v; }); return o; }
   function put(d) { NAMES.forEach(function (k) { if (d[k] == null) { S.set(k, null); try { localStorage.removeItem(k); } catch (e) {} } else S.set(k, d[k]); }); }
   function size(o) { return o ? Object.keys(o).length : 0; }
-  function count(d) { return { stamp: size(d.law_stamp), quiz: size(d.law_quiz), rev: size(d.law_rev) }; }
-  function none(d) { return !(size(d.law_stamp) + size(d.law_quiz) + size(d.law_rev) + size(d.law_case) + size(d.law_seen)) && !d.law_last; }
+  function count(d) { return { stamp: size(d.law_stamp), quiz: size(d.law_quiz), rev: size(d.law_rev), kg: size(d.law_kg), kge: size(d.law_kge) }; }
+  function none(d) { return !(size(d.law_stamp) + size(d.law_quiz) + size(d.law_rev) + size(d.law_case) + size(d.law_seen) + size(d.law_kg) + size(d.law_kge)) && !d.law_last; }
 
   /* ---- 帶走 ---- */
   function two(n) { return (n < 10 ? '0' : '') + n; }
@@ -82,6 +85,8 @@
   function when(s) { var p = s.split('.'); return p[0] * 1e4 + p[1] * 100 + +p[2]; }
   var BOTH = {   /* a = 這台的，b = 檔案裡的 */
     law_case: function (a) { return a; },
+    law_kg: function (a) { return a; },
+    law_kge: function (a) { return a; },
     law_seen: function (a, b) { return Math.max(a, b); },
     law_stamp: function (a, b) { return when(a) <= when(b) ? a : b; },
     law_quiz: function (a, b) {
@@ -112,7 +117,7 @@
   var box = $('rec'); if (!box) return;
   var got = null, how = 'add';
   function works() { try { localStorage.setItem('law_try', '1'); localStorage.removeItem('law_try'); return true; } catch (e) { return false; } }
-  function told(d) { var c = count(d); return '結案 ' + c.stamp + '\u00a0章、練習過 ' + c.quiz + '\u00a0章、錯題本 ' + c.rev + '\u00a0題'; }
+  function told(d) { var c = count(d); return '結案 ' + c.stamp + '\u00a0章、練習過 ' + c.quiz + '\u00a0章、' + (c.kg ? '考古題 ' + c.kg + '\u00a0題、' : '') + (c.kge ? '申論題 ' + c.kge + '\u00a0題、' : '') + '錯題本 ' + c.rev + '\u00a0題'; }
   function said(t) { $('recSaid').textContent = t; }
   function shareable() { try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File(['a'], 'a.txt', { type: 'text/plain' })] })); } catch (e) { return false; } }
   function btn(k, t, main) { return '<button type="button" class="' + (main ? 'gobtn' : 'tbtn') + '" data-rec="' + k + '">' + t + '</button>'; }
@@ -132,7 +137,7 @@
     var a = clean(raw()), x = count(a), y = count(got.data), no = none(a);
     function tr(t, k, u) { return '<tr><th scope="row">' + t + '</th><td>' + x[k] + ' ' + u + '</td><td>' + y[k] + ' ' + u + '</td></tr>'; }
     $('recIn').innerHTML = '<div class="mvin"><h3 tabindex="-1">看懂了' + (got.at ? '，這是 ' + roc(got.at) + '存的' : '') + '</h3>' +
-      '<table><thead><tr><td></td><th scope="col">這台現在</th><th scope="col">帶來的</th></tr></thead><tbody>' + tr('結案', 'stamp', '章') + tr('練習過', 'quiz', '章') + tr('錯題本', 'rev', '題') + '</tbody></table>' +
+      '<table><thead><tr><td></td><th scope="col">這台現在</th><th scope="col">帶來的</th></tr></thead><tbody>' + tr('結案', 'stamp', '章') + tr('練習過', 'quiz', '章') + (x.kg + y.kg ? tr('考古題', 'kg', '題') : '') + (x.kge + y.kge ? tr('申論題', 'kge', '題') : '') + tr('錯題本', 'rev', '題') + '</tbody></table>' +
       (no ? '' : '<div class="segc" role="group" aria-label="怎麼放進來">' + [['add', '兩邊合併'], ['swap', '整個換掉']].map(function (r) { return '<button type="button" data-rec="' + r[0] + '" class="' + (how === r[0] ? 'on' : '') + '" aria-pressed="' + (how === r[0]) + '">' + r[1] + '</button>'; }).join('') + '</div><p class="told">' + HOW[how] + '</p>') +
       '<div class="btnrow">' + btn('go', '放進來', 1) + btn('no', '先不要') + '</div></div>';
   }

@@ -1,6 +1,7 @@
 /* blocks.js — 把講義資料畫成畫面（講義、條文、練習、總覽共用）
    ------------------------------------------------------------------
    BLK.rich(文字)          文字標記 → HTML（**重點**、{要:}{效:}{但:}{數:}{詞:}、條文自動連結）
+   BLK.within(法規代號, 做什麼)  這段時間裡，沒寫法律名稱的「第 N 條」都連到這部法律
    BLK.plain(文字)         去掉標記，只留文字（朗讀、算閱讀時間用）
    BLK.cite(代號)          'civil-805-1' → '民法第 805 條之 1'
    BLK.law(代號, 選項)     一張條文卡；{mini:1} 只有標題和拆解（快速複習用）、{fold:1} 可以收合、{open:1} 收合但先打開
@@ -17,7 +18,9 @@
   Object.keys(LAWS).forEach(function (k) { LAWKEY[LAWS[k].n] = k; });
   var MK = { '要': 'y', '效': 'x', '但': 'b', '數': 'n' };
   var MKN = { '要': '什麼情況', '效': '會怎樣', '但': '例外', '數': '數字' };
-  var CITE = new RegExp('(' + Object.keys(LAWKEY).join('|') + ')第 ?(\\d+) ?條(?:之 ?(\\d+))?', 'g');
+  /* 法律名稱可以省略：省略時，用 DEF 那一部法律（條文卡裡 = 自己那一部；考古題詳解 = 那一題的 w） */
+  var CITE = new RegExp('(' + Object.keys(LAWKEY).join('|') + ')?第 ?(\\d+) ?條(?:之 ?(\\d+))?', 'g'), DEF = '', SELF = '', OTHER = '法例則文程約範準》';
+  function within(w, f, self) { var a = DEF, b = SELF; DEF = w || ''; SELF = self || ''; try { return f(); } finally { DEF = a; SELF = b; } }
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function plain(s) {
@@ -27,11 +30,11 @@
   }
   var DE = /的(?=[^，。、：；？！「」<&]{2})/g;
   function soft(s) { return esc(s).replace(DE, '的<wbr>'); }
-  function lawId(n, a, b) { return LAWKEY[n] + '-' + a + (b ? '-' + b : ''); }
   function links(h) {
-    return h.replace(CITE, function (m, n, a, b) {
-      var id = lawId(n, a, b);
-      return TEXT[id] ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + (m.length > 9 ? m.replace(/^([^第]+)第/, '$1<wbr>第') : m) + '</a>' : m;   /* 名稱長的：窄手機可以在「第 n 條」前面換行 */
+    return h.replace(CITE, function (m, n, a, b, at) {
+      if (!n && (!DEF || at && OTHER.indexOf(h.charAt(at - 1)) >= 0)) return m;   /* 前面是「某某法」：那是沒收錄的法律，不要連錯 */
+      var id = (n ? LAWKEY[n] : DEF) + '-' + a + (b ? '-' + b : '');
+      return TEXT[id] && (n || id !== SELF) ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + (m.length > 9 ? m.replace(/^([^第]+)第/, '$1<wbr>第') : m) + '</a>' : m;   /* 名稱長的：窄手機可以在「第 n 條」前面換行 */
     });
   }
   function rich(s) {
@@ -91,9 +94,13 @@
   function split(sp, say) {
     return '<dl class="sp">' + sp.map(function (r) { return '<div class="sp-' + MK[r[0]] + '"><dt>' + MKN[r[0]] + '</dt><dd' + (say ? ' data-say="' + MKN[r[0]] + '：' + esc(plain(r[1])) + '"' : '') + '>' + rich(r[1]) + '</dd></div>'; }).join('') + '</dl>';
   }
-  function law(id, o) {
-    o = o || {};
-    var a = TEXT[id]; if (!a) return '';
+  /* 這一條在哪幾題考古題用到（目錄 kg_data.js 有載入才有） */
+  function past(id) {
+    var K = window.KGD, l = K && K.l[id]; if (!l) return '';
+    return '<p class="law-f pq">考古題：' + l.slice(0, 4).map(function (q) { return K.i[q] ? '<a href="考古題.html#' + q + '">' + esc(K.i[q][0]) + '</a>' : '<a href="考古題.html#essay-' + q + '">申論題「' + esc(K.es[q].n) + '」</a>'; }).join('、') + (l.length > 4 ? '等 ' + l.length + ' 題' : '') + '</p>';
+  }
+  function law(id, o) { var a = TEXT[id]; return a ? within(a.law, function () { return lawCard(id, o || {}, a); }, id) : ''; }
+  function lawCard(id, o, a) {
     var many = a.p.length > 1;
     var name = '<span class="no" data-say="' + cite(id) + '，' + esc(a.t) + '">' + cite(id) + '</span><span class="tt">' + esc(a.t) + '</span>', head = '<div class="law-h">' + name + '</div>';
     var L = LAWS[a.law], dw = ' data-w="' + L.c + '"';
@@ -108,7 +115,7 @@
     a.p.forEach(function (p, i) { if (p.fold) fold.push(i + 1); else { flush(); body += para(p, many ? i + 1 : 0); } });
     flush();
     body += split(a.sp) + eg(a.eg) + eg(a.no_eg, 1) + '<p class="law-f">' + esc(L.full) + (L.lab || '修正日期') + '：' + roc(L.rev) + (a.amd ? '。本條最近一次修正' + (L.cmd ? '發布' : '公布') + '：' + roc(a.amd) : '') + '。查證日期：' + roc(a.chk) +
-      '。<a href="' + url(id) + '" target="_blank" rel="noopener">看全國法規資料庫原文</a></p>';
+      '。<a href="' + url(id) + '" target="_blank" rel="noopener">看全國法規資料庫原文</a></p>' + past(id);
     return o.fold ? '<details class="law"' + dw + (o.open ? ' open' : '') + '><summary><span class="law-h">' + name + '</span></summary>' + body + '</details>' : '<article class="law"' + dw + '>' + head + body + '</article>';
   }
 
@@ -245,5 +252,5 @@
   }
 
   function render(b, c) { return R[b.t] ? R[b.t](b, c) : ''; }
-  window.BLK = { MK: MK, esc: esc, rich: rich, plain: plain, soft: soft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, score: score, done: done, types: Object.keys(R) };
+  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, score: score, done: done, types: Object.keys(R) };
 })();

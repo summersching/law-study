@@ -3,6 +3,7 @@
    題目代號   intro-1:0            法學入門第 1 章的第 1 題（用原本的順序，新題一律加在最後面，舊的代號才不會跑掉）
               no:civil-803         猜條號
               fill:civil-803:1     條文填空：這一條的第 2 個上色片段
+              kg:115-1301-5        考古題（目錄在 kg_data.js；沒載入目錄的頁面，會先當作沒有這一題，不會刪掉紀錄）
    錯題本     law_rev { 代號: { v 題目版本, n 答對幾次, d 下次複習的日子, w 一共答錯幾次 } }
               答錯 → 明天再考；到期那天答對 → 3 天後 → 7 天後 → 連續答對三次就「平反」，從錯題本拿掉。
               還沒到期就答對，不算進去（剛看過答案，當然會）；中間答錯一次，就從頭來。
@@ -31,8 +32,11 @@
     Object.keys(c.sec).forEach(function (k) { c.sec[k].forEach(function (b) { if (b.t === 'laws' && (b.lv || 1) <= lv) b.ids.forEach(function (i) { if (o.indexOf(i) < 0) o.push(i); }); }); });
     return o;
   }
+  /* 內容沉重的條文（性侵害、性影像、加工自殺、屍體這類）：考古題用得到，但不放進每日一則，也不拿來當猜條號的選項 */
+  var GRAVE = /^crim-(221|222|225|226-1|227|231|240|241|247|271|273|275|319-1|319-4)$/;
+  function grave(id) { return GRAVE.test(id); }
   /* 同一部法律裡收錄的其他條文（猜條號的選項）；不到 4 條的法律不出猜條號 */
-  function mates(id) { return Object.keys(TEXT).filter(function (k) { return k !== id && TEXT[k].law === TEXT[id].law; }); }
+  function mates(id) { return Object.keys(TEXT).filter(function (k) { return k !== id && TEXT[k].law === TEXT[id].law && !grave(k); }); }
   /* 可以挖空的片段：2 到 22 個字，而且在那一段裡只出現一次 */
   function blanks(id) {
     var a = TEXT[id], o = [], n = 0;
@@ -45,6 +49,7 @@
   }
 
   function item(id) {
+    if (/^kg:/.test(id || '')) return window.KGD && window.KGD.i[id.slice(3)] ? { id: id, kind: 'kg', kg: id.slice(3), v: 1 } : null;
     var m = /^(?:(no|fill):)?([a-z]+(?:-\d+)+)(?::(\d+))?$/.exec(id || ''), x, q, b;
     if (!m) return null;
     if (m[1] === 'no') return TEXT[m[2]] && m[3] == null && mates(m[2]).length > 2 ? { id: id, kind: 'no', law: m[2], v: 1 } : null;
@@ -91,6 +96,7 @@
 
   /* ---- 出題 ---- */
   function pool(kind, ch, lv) {
+    if (kind === 'kg') { var D = window.KGD; return !D ? [] : (ch === 'all' ? Object.keys(D.i) : (D.sets.filter(function (s) { return s.id === ch; })[0] || { q: [] }).q).map(function (i) { return 'kg:' + i; }); }
     var o = [], cs = chapters().filter(function (x) { return ch === 'all' || x.id === ch; });
     cs.forEach(function (x) {
       if (kind === 'quiz') quiz(x.c).l.forEach(function (q, i) { if ((q.lv || 1) <= lv) o.push(x.id + ':' + i); });
@@ -116,5 +122,5 @@
     return o;
   }
 
-  window.REV = { GAP: GAP, day: day, chapters: chapters, item: item, get: get, hit: hit, add: add, drop: drop, book: book, due: due, when: when, draw: draw, ready: ready, blanks: blanks, size: function (k, c, l) { return pool(k, c, l).length; } };
+  window.REV = { GAP: GAP, day: day, chapters: chapters, item: item, get: get, hit: hit, add: add, drop: drop, book: book, due: due, when: when, draw: draw, ready: ready, blanks: blanks, grave: grave, size: function (k, c, l) { return pool(k, c, l).length; } };
 })();

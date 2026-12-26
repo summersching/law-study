@@ -4,6 +4,7 @@
      law_level base 入門 | exam 國考　law_mode full 完整 | quick 快速
      law_case {章:先猜的選項}　law_quiz {章:{v 題目版本, a:{題號:選的}}}　law_stamp {章:結案日期}　law_last {ch,s} 上次讀到
      law_rev 錯題本　law_seen 每一題哪天看過（這兩個的格式寫在 review.js）　law_set 自選練習的設定（練習.html）
+     law_kg {考古題的題號:選的}　law_kgset 上次在做哪一組（考古題.html）
    STORE.get(名稱, 預設) / set(名稱, 值)
    STORE.getIn(名稱, 章, 預設) / setIn(名稱, 章, 值)    一章一格的紀錄；值給 undefined 就是刪掉
    STORE.find('intro-1')    { id, s 科目, c 章 }；還沒寫好的章回傳 null

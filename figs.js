@@ -6,6 +6,7 @@
      法學入門第 3 章：cover3 封面、c3a～c3f 六格漫畫、relation3 規定是誰訂的、pyramid 金字塔、names 名字、seven 七種例外、levels 法律保留、essay3 申論題的圖
      法學入門第 4 章：cover4 封面、c4a～c4f 六格漫畫、relation4 半夜 12 點前後、life 法律的一生、third 第三天生效、seats 條號、reading 三讀、essay4 申論題的圖
      法學入門第 5 章：cover5 封面、c5a～c5f 六格漫畫、relation5 三條線、three 三扇門、family 公法社會法私法、oneact 幾個動作、essay5 申論題的圖
+     申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；tdog 列表上的小圖
      目錄小圖：t2～t11（還沒寫的章）
    漫畫格寬 360（半格 180）、圖解寬 340，手機上約等於實際大小。
    漫畫格的顏色固定（像印好的漫畫）；圖解的底色和文字用 CSS 變數，跟著主題變。 */
@@ -541,6 +542,22 @@
       return fig(254, pawn(170, 34, 'purple', '甲') + T(170, 74, '酒後騎機車，撞傷乙', { b: 800, z: 13.5 }) + T(170, 92, '吐氣每公升 0.30 毫克', { z: 12 }) + arrow(66, 148, 128, 98, 'coral') + arrow(170, 148, 170, 100, 'blue') + arrow(274, 148, 212, 98, 'teal') +
         box(57, 'coral', '① 檢察官', '緩起訴確定', '付公庫 3 萬元') + box(170, 'blue', '② 主管機關', '可以再罰鍰？', '可以吊扣駕照？') + box(283, 'teal', '③ 乙', '受傷、車壞了', '怎麼要求賠償？') + T(57, 192, '刑事', { b: 800, z: 12, c: 'coral' }) + T(170, 192, '行政', { b: 800, z: 12, c: 'blue' }) + T(283, 192, '民事', { b: 800, z: 12, c: 'teal' }));
     },
+
+    /* ──────── 申論題 ──────── */
+    /* 左邊四個人各做了什麼、心裡怎麼想；右邊是同一時間 A 真正的狀況 */
+    dog115: function () {
+      var L = [['甲', 'purple', '抱走小狗，載去乙家', '知道是鄰居 A 的狗', car(0, 4, .42, '#ffd43b')], ['乙', 'blue', '替甲照顧小狗', '先不知道，後來才知道', K.pup(-2, 4, .46)],
+        ['丙', 'coral', '拿磚塊打 A 的頭', '以為 A 死了', K.brick(0, 2, .72, -12)], ['丁', 'amber', '放火燒 A 和倉庫', '以為燒的是屍體', K.flame(0, 1, .68)]],
+        A = [['小狗被偷走', '持有被破壞', 'purple'], ['到處找狗', '一直找不到', 'blue'], ['昏迷', '其實還活著', 'coral'], ['被濃煙嗆死', '這時候才死亡', 'amber']];
+      return fig(372, T(110, 18, '做的事，和心裡想的', { b: 800, z: 13 }) + T(287, 18, '狗主人 A 的狀況', { b: 800, z: 13 }) +
+        '<path d="M287 34V346" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" style="stroke:var(--sub)"/>' +
+        L.map(function (r, i) {
+          var y = 66 + i * 86, a = A[i];
+          return '<rect x="3" y="' + (y - 37) + '" width="219" height="74" rx="13" style="fill:var(--' + r[1] + '-b)"/>' + pawn(25, y + 3, r[1], r[0]) + T(47, y - 5, r[2], { a: 'start', b: 800, z: 13 }) + T(47, y + 15, r[3], { a: 'start', z: 12 }) + put(r[4], 198, y) +
+            arrow(224, y, 240, y, r[1]) + '<rect x="241" y="' + (y - 28) + '" width="94" height="56" rx="11" stroke-width="2.2" style="fill:var(--card);stroke:var(--' + a[2] + ')"/>' + T(288, y - 4, a[0], { b: 800, z: 13 }) + T(288, y + 14, a[1], { z: 11.5, b: i === 2 ? 800 : 0, c: i === 2 ? 'coral' : 'ink' });
+        }).join(''));
+    },
+    tdog: function () { return tile(K.flame(94, 46, .95) + K.pup(42, 48, .92)); },
 
     /* ──────── 目錄小圖（2～11 章） ──────── */
     t2: function () { return tile(ink(P('M-6 24H52C62 24 68 30 68 40V50H50V42H-6Z', '#c9d6f2') + P('M30 24V12M18 12H42', '', sw(7)) + P('M46 50h26v7H46Z', '#8fa6d8')) + boom('§', 59, 80, 26, '#ff6f5e', 0, 6)); },

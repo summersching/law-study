@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2412" media="(prefers-color-scheme: dark)">
 <script src="lock_config.js"></script>
-<script src="lock.js?v=7"></script>
-<script src="prefs.js?v=7"></script>
+<script src="lock.js?v=8"></script>
+<script src="prefs.js?v=8"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=7">
-<link rel="stylesheet" href="law.css?v=7">
+<link rel="stylesheet" href="ui.css?v=8">
+<link rel="stylesheet" href="law.css?v=8">
 </head>
 <body data-sj="amber">
 <header class="pk"><div class="wrap">
@@ -27,16 +27,18 @@
   <p>條文都是台灣現行的法律，引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>，修正日期和查證日期寫在每張條文卡下面。案例、白話、圖和題目都是自己寫、自己畫的，人物和情節是虛構的。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=7"></script>
-<script src="terms.js?v=7"></script>
-<script src="cast.js?v=7"></script>
-<script src="figs.js?v=7"></script>
-<script src="blocks.js?v=7"></script>
-<script src="sheet.js?v=7"></script>
-<script src="jy_intro.js?v=7"></script>
-<script src="store.js?v=7"></script>
-<script src="review.js?v=7"></script>
-<script src="pwa.js?v=7" defer></script>
+<script src="law_text.js?v=8"></script>
+<script src="terms.js?v=8"></script>
+<script src="cast.js?v=8"></script>
+<script src="figs.js?v=8"></script>
+<script src="blocks.js?v=8"></script>
+<script src="sheet.js?v=8"></script>
+<script src="jy_intro.js?v=8"></script>
+<script src="kg_data.js?v=8"></script>
+<script src="store.js?v=8"></script>
+<script src="review.js?v=8"></script>
+<script src="tts.js?v=8"></script>
+<script src="pwa.js?v=8" defer></script>
 <script>
 /* 講義.html — 目錄（沒有 #）和章節（#intro-1，或 #intro-1/way 直接到某一段）
    紀錄的格式寫在 store.js；區塊的畫法在 blocks.js；小視窗在 sheet.js；答錯的題目放進錯題本（review.js）。 */
@@ -115,6 +117,11 @@
     sections();
     window.LAWTINT();
   }
+  /* 國考加強的最後：這一章在考場怎麼考（題目在 考古題.html） */
+  function past() {
+    var s = window.KGD.sets.filter(function (z) { return z.id === X.id; })[0];
+    return s ? '<div class="blk card"><h3>考場真的這樣考</h3><p>律師、司法官考過 ' + s.q.length + ' 題和這一章有關的，每一題都有詳解。</p><ul>' + s.q.map(function (id) { return '<li>' + B.esc(window.KGD.i[id][0]) + '</li>'; }).join('') + '</ul><div class="btnrow kgo"><a class="gobtn" href="考古題.html#set-' + s.id + '">做這 ' + s.q.length + ' 題</a></div></div>' : '';
+  }
   /* 最後面：下一章（寫好了才有）、練習、回目錄 */
   function after() {
     var n = S.find(nextOf(X));
@@ -128,7 +135,7 @@
     $('secs').innerHTML = l.map(function (s, i) {
       return '<section class="sec" id="s-' + s.k + '" data-c="' + s.c + '"><div class="wrap"><div class="hd"><div class="l"><h2><span class="n">' + (i + 1) + '</span>' + s.t + '</h2><p class="bal">' + (c.quick ? s.quick : s.say) + '</p>' +
         (TTS.ok ? '<div class="btnrow"><button type="button" class="say" data-saybtn>' + B.icon('say') + '<span>朗讀</span></button></div>' : '') + '</div>' + K.xie(s.xie) + '</div>' +
-        (s.k === 'idea' && !c.quick ? B.legend() : '') + body(X, s.k, c) + (i === l.length - 1 ? after() : '') + '</div></section>';
+        (s.k === 'idea' && !c.quick ? B.legend() : '') + body(X, s.k, c) + (s.k === 'exam' && !c.quick ? past() : '') + (i === l.length - 1 ? after() : '') + '</div></section>';
     }).join('');
     spy = l.map(function (s) { return $('s-' + s.k); });
     onscroll();
@@ -155,46 +162,9 @@
   function show(e, block) { var far = Math.abs(e.getBoundingClientRect().top) > innerHeight * 1.5; e.scrollIntoView({ behavior: far || calm.matches ? 'auto' : 'smooth', block: block || 'start' }); }
   function go(k) { var e = $('s-' + k); if (e) show(e); }
 
-  /* ---- 朗讀：一段一段唸，正在唸的那段加外框 ---- */
-  var TTS = (function () {
-    var syn = window.speechSynthesis, ok = !!(syn && window.SpeechSynthesisUtterance), list = [], cur = null, btn = null, run = 0, keep = null;
-    function voice() {
-      var v = syn.getVoices(), f = function (re) { return v.filter(function (x) { return re.test(x.lang.replace('_', '-')); })[0]; };
-      return f(/^zh-(TW|Hant)/i) || f(/^zh/i) || null;
-    }
-    function text(e) { return (e.dataset.say || e.textContent).replace(/\u00a0/g, ' ').replace(/→/g, '，').replace(/[①②③④]/g, function (c) { return '第' + '一二三四'['①②③④'.indexOf(c)] + '，'; }).replace(/[「」『』]/g, '').trim(); }
-    function face(on, t) { if (!btn) return; btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on); btn.innerHTML = B.icon(on ? 'stop' : 'say') + '<span>' + (t || (on ? '停止' : '朗讀')) + '</span>'; }
-    function stop(t) { run++; if (ok) syn.cancel(); if (cur) cur.classList.remove('saying'); cur = null; list = []; face(false, t); btn = null; }
-    function next(id) {
-      if (id !== run) return;
-      if (cur) cur.classList.remove('saying');
-      cur = list.shift();
-      if (!cur) return stop();
-      var box = cur.closest('details.law'); if (box && !cur.closest('summary')) box.open = true;
-      var r = cur.getBoundingClientRect();
-      if (r.top < 60 || r.bottom > innerHeight - 20) show(cur, 'center');
-      cur.classList.add('saying');
-      var u = keep = new SpeechSynthesisUtterance(text(cur)), v = voice();
-      u.lang = 'zh-TW'; if (v) u.voice = v;
-      u.onend = function () { next(id); };
-      u.onerror = function (e) { if (id === run) stop(e.error === 'canceled' || e.error === 'interrupted' ? '' : '沒有中文語音'); };
-      syn.speak(u);
-    }
-    function play(b) {
-      var same = b === btn; stop(); if (same) return;
-      btn = b;
-      list = [].filter.call(b.closest('.sec').querySelectorAll('[data-say]'), function (e) {
-        if (e.closest('.hidezh') && e.closest('.zh')) return false;
-        /* 收起來的條文也唸（唸到時自動打開）；其他收起來的東西，例如擬答，不唸 */
-        var d = e.closest('details:not([open])');
-        return d ? d.matches('.law') && !d.parentElement.closest('details:not([open])') : e.getClientRects().length > 0;
-      });
-      face(true); next(run);
-    }
-    if (ok) syn.getVoices();
-    return { ok: ok, play: play, stop: stop };
-  })();
-  addEventListener('pagehide', function () { TTS.stop(); });
+  /* ---- 朗讀（tts.js） ---- */
+  var TTS = window.TTS;
+  TTS.show = show;
 
   /* ---- 練習 ---- */
   function drawQuiz(i) {

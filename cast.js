@@ -351,7 +351,20 @@
     return '<defs><pattern id="' + id + '" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.5" fill="' + (c || INK) + '"/></pattern></defs><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#' + id + ')" opacity="' + (op || .18) + '"/>';
   }
 
+  /* 小狗：坐著，寬約 66、高約 84；(0,0) 在胸口 */
+  function pup(x, y, s, r) {
+    return put(ink(P('M-22 22C-34 18 -38 8 -32 -2', '', sw(9)) + P('M-22 22C-34 18 -38 8 -32 -2', '', 'stroke="#f0bd7c" ' + sw(4)) +
+      P('M-24 32C-29 12 -16 -4 2 -4 17 -4 24 12 21 32Z', '#f7d6a0') + E(-13, 32, 9.5, 5.2, '#fff') + E(12, 32, 9.5, 5.2, '#fff') +
+      P('M-20 -34C-21 -52 26 -53 27 -34 28 -18 17 -7 4 -7 -10 -7 -20 -18 -20 -34Z', '#fbe5bf') +
+      P('M-13 -45C-27 -47 -35 -31 -29 -17 -21 -16 -15 -25 -13 -34Z', '#c47d3e') + P('M20 -45C34 -47 42 -31 36 -17 28 -16 22 -25 20 -34Z', '#c47d3e') +
+      C(-4, -30, 2.9, INK, NO) + C(12, -30, 2.9, INK, NO) + E(4, -22, 4.2, 3.1, INK, NO) + P('M4 -19V-16C1 -12 -4 -13 -5 -16M4 -16C7 -12 12 -13 13 -16', '', sw(2))), x, y, s, r);
+  }
+  function brick(x, y, s, r) { return put(ink(P('M-22 -8L-12 -18H24L14 -8Z', '#ffb8a3', sw(2.6)) + P('M14 -8L24 -18V2L14 12Z', '#c4472d', sw(2.6)) + P('M-22 -8H14V12H-22Z', '#ee6f51')), x, y, s, r); }
+  function flame(x, y, s) {
+    return put(ink(P('M0 -32C4 -18 19 -12 19 7 19 21 9 28 0 28S-19 21 -19 7C-19 -4 -12 -9 -11 -18 -7 -14 -5 -11 -4 -6 1 -13 2 -22 0 -32Z', '#ff6f3c') +
+      P('M1 -5C4 3 10 6 10 14 10 21 5 25 0 25S-10 21 -10 14C-10 8 -6 6 -5 1 -3 3 -2 5 -1 7 1 3 2 -1 1 -5Z', '#ffd43b', sw(2))), x, y, s);
+  }
   window.CAST = { INK: INK, C: C, E: E, P: P, NO: NO, sw: sw, ink: ink, put: put, flip: flip, limb: limb, boom: boom, svg: svg,
     xie: xie, xieG: xieG, xHead: xHead, butt: butt, charge: charge, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
-    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone };
+    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone, pup: pup, brick: brick, flame: flame };
 })();

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>練習｜法律學習</title>
-<meta name="description" content="錯題本隔幾天自動再考一次；選擇和是非、條文填空、猜條號。">
+<meta name="description" content="錯題本隔幾天自動再考一次；選擇和是非、條文填空、猜條號、考古題。">
 <meta name="theme-color" content="#ffb8ac" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#371d19" media="(prefers-color-scheme: dark)">
 <script src="lock_config.js"></script>
-<script src="lock.js?v=7"></script>
-<script src="prefs.js?v=7"></script>
+<script src="lock.js?v=8"></script>
+<script src="prefs.js?v=8"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=7">
-<link rel="stylesheet" href="law.css?v=7">
+<link rel="stylesheet" href="ui.css?v=8">
+<link rel="stylesheet" href="law.css?v=8">
 </head>
 <body data-sj="coral">
 <header><div class="wrap">
@@ -25,19 +25,21 @@
 <main id="main" data-c="coral"></main>
 <footer><div class="wrap">
   <p>這裡的內容是學習用，不是法律意見。遇到自己的案子，請找律師或法律扶助。</p>
-  <p>題目都是自己寫的；條文引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>，點「看原文」可以看到修正日期。錯題本只存在這台裝置裡，換手機可以<a href="關於.html#rec">帶著走</a>。</p>
+  <p>考古題來自<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考選部</a>，其他題目和所有的詳解都是自己寫的；條文引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>，點「看原文」可以看到修正日期。錯題本只存在這台裝置裡，換手機可以<a href="關於.html#rec">帶著走</a>。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=7"></script>
-<script src="terms.js?v=7"></script>
-<script src="cast.js?v=7"></script>
-<script src="figs.js?v=7"></script>
-<script src="blocks.js?v=7"></script>
-<script src="sheet.js?v=7"></script>
-<script src="jy_intro.js?v=7"></script>
-<script src="store.js?v=7"></script>
-<script src="review.js?v=7"></script>
-<script src="pwa.js?v=7" defer></script>
+<script src="law_text.js?v=8"></script>
+<script src="terms.js?v=8"></script>
+<script src="cast.js?v=8"></script>
+<script src="figs.js?v=8"></script>
+<script src="blocks.js?v=8"></script>
+<script src="sheet.js?v=8"></script>
+<script src="jy_intro.js?v=8"></script>
+<script src="kg_data.js?v=8"></script>
+<script src="store.js?v=8"></script>
+<script src="review.js?v=8"></script>
+<script src="kg.js?v=8"></script>
+<script src="pwa.js?v=8" defer></script>
 <script>
 /* 練習.html — 練習首頁（沒有 #）：今日複習、錯題本、自選練習；作答和結果（#go）
    題庫和複習排程在 review.js；一題的畫法在 blocks.js。
@@ -46,8 +48,8 @@
            { t: due 今日複習 | free 自選 | again 再做一次, l: 題目, at 第幾題, a 選了什麼, s 填空看過答案了, r 錯題本的結果 } */
 (function () {
   'use strict';
-  var B = window.BLK, K = window.CAST, S = window.STORE, R = window.REV, E = B.esc, TEXT = window.LAW_TEXT, $ = function (id) { return document.getElementById(id); };
-  var KIND = [['quiz', '選擇和是非'], ['fill', '條文填空'], ['no', '猜條號']], NUM = [[5, '5 題'], [10, '10 題'], [0, '全部']], LV = [['base', '入門'], ['exam', '國考']];
+  var B = window.BLK, K = window.CAST, S = window.STORE, R = window.REV, KG = window.KG, E = B.esc, TEXT = window.LAW_TEXT, $ = function (id) { return document.getElementById(id); };
+  var KIND = [['quiz', '選擇和是非'], ['fill', '條文填空'], ['no', '猜條號'], ['kg', '考古題']], NUM = [[5, '5 題'], [10, '10 題'], [0, '全部']], LV = [['base', '入門'], ['exam', '國考']];
   var CH = [['all', '全部']].concat(R.chapters().map(function (x) { return [x.id, '第 ' + x.c.no + ' 章']; })), MOST = 10;
   function pick(l, v, d) { return l.some(function (x) { return x[0] === v; }) ? v : d; }
   var o0 = S.get('law_set', null) || {}, set = { kind: pick(KIND, o0.kind, 'quiz'), ch: pick(CH, o0.ch, 'all'), n: pick(NUM, o0.n, 5), fold: o0.fold ? 1 : 0, level: pick(LV, S.get('law_level', 'base'), 'base') };
@@ -66,6 +68,8 @@
     run = { t: t, l: ids.map(R.ready), at: 0, a: {}, s: {}, r: {} }; keep();
     if (location.hash === '#go') route(); else { came = true; location.hash = 'go'; }
   }
+  /* 考古題的題目和詳解要先載入（kg.js） */
+  function kgs(l) { return l.map(R.item).filter(function (t) { return t && t.kind === 'kg'; }).map(function (t) { return t.kg; }); }
   function free() { start(R.draw(set.kind, set.ch, lv(), set.n), 'free'); }
   function review() { start(R.due().slice(0, MOST), 'due'); }
 
@@ -88,8 +92,8 @@
     return { q: q, i: n, tag: '第 ' + (n + 1) + ' 題・' + (t.kind === 'no' ? '猜條號' : where(t)), sub: sub,
       note: (t.kind === 'no' ? '<ul class="nt">' + z.p.filter(function (i) { return i !== t.law; }).map(function (i) { return '<li>' + B.rich(B.cite(i) + '：' + TEXT[i].t) + '</li>'; }).join('') + '</ul>' : '') + told(n) };
   }
-  function where(t) { return t.kind === 'quiz' ? t.x.s.n + '第 ' + t.x.c.no + ' 章' : B.cite(t.law); }
-  function good(n) { var t = R.item(run.l[n].id); return t.kind === 'fill' ? run.a[n] === 1 : run.a[n] === make(n).q.a; }
+  function where(t) { return t.kind === 'kg' ? KG.name(t.kg).t : t.kind === 'quiz' ? t.x.s.n + '第 ' + t.x.c.no + ' 章' : B.cite(t.law); }
+  function good(n) { var t = R.item(run.l[n].id); return t.kind === 'kg' ? KG.good(t.kg, run.a[n]) : t.kind === 'fill' ? run.a[n] === 1 : run.a[n] === make(n).q.a; }
   /* 答完以後，錯題本怎麼處理 */
   function told(n) {
     var o = run.r[n]; if (!o) return '';
@@ -103,7 +107,8 @@
       (show && g == null ? '<p class="ask">和你想的一樣嗎？意思對就算對。</p><div class="opts two"><button type="button" class="opt" data-g="1"><b>○</b><span>記得</span></button><button type="button" class="opt" data-g="0"><b>✕</b><span>忘了</span></button></div>' : '') +
       (g == null ? '' : '<div class="fb ' + (g ? 'ok' : 'bad') + '" role="status"><b>' + (g ? '記得，很好！' : '沒關係，再看一次就會了。') + '</b>' + told(n) + '</div>') + '</div>';
   }
-  function card(n, fresh) { return R.item(run.l[n].id).kind === 'fill' ? fill(n, fresh) : B.question(make(n), { st: { quiz: run.a } }, fresh); }
+  function past(n, fresh, id) { return KG.card(id, run.a[n], { tag: '第 ' + (n + 1) + ' 題・' + KG.name(id).t, fresh: fresh, note: told(n) }) + (run.a[n] == null ? '' : KG.more(id)); }
+  function card(n, fresh) { var t = R.item(run.l[n].id); return t.kind === 'kg' ? past(n, fresh, t.kg) : t.kind === 'fill' ? fill(n, fresh) : B.question(make(n), { st: { quiz: run.a } }, fresh); }
 
   /* ---- 作答畫面 ---- */
   var NAME = { due: '今日複習', free: '自選練習', again: '再做一次' };
@@ -112,12 +117,13 @@
     var n = run.at, all = run.l.length, did = run.a[n] != null, k = n + (did ? 1 : 0), t = R.item(run.l[n].id);
     top(NAME[run.t]);
     $('main').innerHTML = '<div class="wrap pg"><div class="prg"><b>' + (n + 1) + '／' + all + '</b><span class="tk" role="progressbar" aria-label="做到第幾題" aria-valuemin="0" aria-valuemax="' + all + '" aria-valuenow="' + k + '"><i style="width:' + (k / all * 100).toFixed(1) + '%"></i></span><button type="button" class="tbtn" data-rest>先休息</button></div>' +
-      card(n, fresh) + (did ? '<div class="nx"><button type="button" class="go wide" data-nx>' + (k < all ? '下一題' : '看結果') + '</button>' + (t.kind === 'quiz' ? '<a class="tbtn" href="講義.html#' + t.x.id + '">看第 ' + t.x.c.no + ' 章的講義</a>' : '<button type="button" class="tbtn" data-law="' + t.law + '">看原文和白話</button>') + '</div>' : '') + '</div>';
+      card(n, fresh) + (did ? '<div class="nx"><button type="button" class="go wide" data-nx>' + (k < all ? '下一題' : '看結果') + '</button>' + (t.kind === 'kg' ? '' : t.kind === 'quiz' ? '<a class="tbtn" href="講義.html#' + t.x.id + '">看第 ' + t.x.c.no + ' 章的講義</a>' : '<button type="button" class="tbtn" data-law="' + t.law + '">看原文和白話</button>') + '</div>' : '') + '</div>';
   }
-  function answer(v) {
-    var n = run.at; if (run.a[n] != null) return;
-    run.a[n] = v; run.r[n] = R.hit(run.l[n].id, good(n)); keep(); play(true);
+  function answer(v, b) {
+    var n = run.at, t = R.item(run.l[n].id), y = b && b.getBoundingClientRect().top; if (run.a[n] != null) return;
+    run.a[n] = v; run.r[n] = R.hit(run.l[n].id, good(n)); if (t.kind === 'kg') S.setIn('law_kg', t.kg, v); keep(); play(true);
     var f = document.querySelector('.fb'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
+    if (t.kind === 'kg') { var o = document.querySelectorAll('.kgq .opt')[v]; if (o) scrollBy(0, o.getBoundingClientRect().top - y); return; }   /* 詳解很長：剛才按的選項留在原來的位置 */
     var b = document.querySelector('[data-nx]'), r = b && b.getBoundingClientRect();
     if (r && r.bottom > innerHeight - 12) scrollBy({ top: Math.min(r.bottom - innerHeight + 18, document.querySelector('.qq').getBoundingClientRect().top - 8), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
@@ -136,7 +142,9 @@
 
   /* ---- 一題的答案和理由（錯題本、結果用） ---- */
   function see(id) {
-    var t = R.item(id), q = t.q, a = t.law && TEXT[t.law], look = a ? '<button type="button" class="tbtn" data-law="' + t.law + '">看原文和白話</button>' : '<a class="tbtn" href="講義.html#' + t.x.id + '">看第 ' + t.x.c.no + ' 章的講義</a>';
+    var t = R.item(id), q = t.q, a = t.law && TEXT[t.law], g;
+    if (t.kind === 'kg') { g = KG.get(t.kg); return '<p class="qt"><span class="qn">' + where(t) + '</span><b>' + E(g.k) + '</b></p><div class="fb ok"><b>正確答案：' + [].concat(g.a).map(function (i) { return B.ABC[i] + '　' + E(g.o[i]); }).join('、') + '</b>' + B.within(g.lw, function () { return B.rich(g.s); }) + '</div><div class="btnrow"><a class="tbtn" href="考古題.html#' + t.kg + '">看題目和詳解</a></div>'; }
+    var look = a ? '<button type="button" class="tbtn" data-law="' + t.law + '">看原文和白話</button>' : '<a class="tbtn" href="講義.html#' + t.x.id + '">看第 ' + t.x.c.no + ' 章的講義</a>';
     var h = t.kind === 'quiz' ? '<p class="qt"><span class="qn">' + where(t) + (q.lv === 2 ? '・國考' : '') + '</span>' + B.rich(q.q) + '</p><div class="fb ok"><b>正確答案：' + B.rich(q.k === 'tf' ? (q.a ? '錯' : '對') : q.o[q.a]) + '</b>' + B.rich(q.w) + '</div>'
       : t.kind === 'no' ? '<p class="qt"><span class="qn">猜條號</span>「' + E(a.t) + '」是哪一條？</p><div class="fb ok"><b>正確答案：' + B.cite(t.law) + '</b>' + B.rich(a.p[0].zh) + '</div>'
       : '<p class="qt"><span class="qn">條文填空</span><b>' + B.cite(t.law) + '</b>　' + E(a.t) + '</p>' + gap(t, 1) + '<p class="q1">' + B.rich(t.b.p.zh) + '</p>';
@@ -144,6 +152,7 @@
   }
   function label(id) {
     var t = R.item(id), s, i;
+    if (t.kind === 'kg') return window.KGD.i[t.kg][0];
     if (t.kind === 'quiz') return B.plain(t.q.q);
     if (t.kind === 'no') return '「' + TEXT[t.law].t + '」是哪一條？';
     s = t.b.p.src.replace(t.b.t, '＿＿'); i = s.indexOf('＿＿') - 14;
@@ -168,7 +177,7 @@
     var show = more ? l : l.slice(0, 5);
     return '<ul class="eb">' + show.map(function (id) {
       var r = R.get(id), t = R.item(id);
-      return '<li><button type="button" data-see="' + id + '"><span class="t"><b>' + E(label(id)) + '</b><small>' + (t.kind === 'quiz' ? where(t) : t.kind === 'no' ? '猜條號' : '填空・' + B.cite(t.law)) + (r.w ? '・錯過 ' + r.w + ' 次' : '・自己放的') + '</small></span><span class="d">' + dots(r.n) + R.when(r.d) + '</span></button></li>';
+      return '<li><button type="button" data-see="' + id + '"><span class="t"><b>' + E(label(id)) + '</b><small>' + (t.kind === 'quiz' || t.kind === 'kg' ? where(t) : t.kind === 'no' ? '猜條號' : '填空・' + B.cite(t.law)) + (r.w ? '・錯過 ' + r.w + ' 次' : '・自己放的') + '</small></span><span class="d">' + dots(r.n) + R.when(r.d) + '</span></button></li>';
     }).join('') + '</ul>' + (l.length > show.length ? '<p class="again"><button type="button" class="tbtn" data-more1>看全部 ' + l.length + ' 題</button></p>' : '');
   }
   function home() {
@@ -199,9 +208,9 @@
     if ('due' in d) return review();
     if ('again' in d) return start(run.l.filter(function (z, i) { return !good(i); }).map(function (z) { return z.id; }), 'again');
     if ('more1' in d) { more = true; return home(); }
-    if (d.see) return window.SHEET.open('錯題本', see(d.see).replace(/<\/div>$/, '<button type="button" class="tbtn" data-drop="' + d.see + '">我會了，從錯題本拿掉</button></div>'));
+    if (d.see) return KG.need(kgs([d.see]), function () { window.SHEET.open('錯題本', see(d.see).replace(/<\/div>$/, '<button type="button" class="tbtn" data-drop="' + d.see + '">我會了，從錯題本拿掉</button></div>')); }, function () { window.SHEET.open('錯題本', '<p>這一題還沒存到這台裝置裡。連上網路，再試一次。</p>'); });
     if (d.drop) { R.drop(d.drop); window.SHEET.shut(); return home(); }
-    if (d.a) return answer(+d.a);
+    if (d.a) return answer(+d.a, t);
     if (d.g) return answer(+d.g);
     if ('show' in d) { run.s[n] = 1; keep(); play(); var a = document.querySelector('[data-g]'); if (a) a.focus({ preventScroll: true }); return; }
     if ('lucky' in d) { R.add(run.l[n].id); run.r[n] = { k: 'add', d: 1 }; keep(); play(); return; }
@@ -214,8 +223,12 @@
   function draw() { if (run.at < run.l.length) play(); else over(); scrollTo(0, 0); }
   function route() {
     window.SHEET.shut();
-    if (location.hash === '#go') { run = recall(); if (run) return draw(); }
+    if (location.hash === '#go') { run = recall(); if (run) return KG.need(kgs(run.l.map(function (z) { return z.id; })), function () { if (location.hash === '#go') draw(); }, offline); }
     came = false; home(); scrollTo(0, 0);
+  }
+  function offline() {
+    top(NAME[run.t]);
+    $('main').innerHTML = '<div class="wrap pg"><div class="hello">' + K.xie({ f: 'cold', p: 'cold' }) + '<p class="bal">有幾題考古題還沒存到這台裝置裡。連上網路，再試一次。</p></div><button type="button" class="go wide" onclick="location.reload()">再試一次</button><p class="again"><a class="tbtn" href="#">回練習首頁</a></p></div>';
   }
   addEventListener('hashchange', route);
   route();

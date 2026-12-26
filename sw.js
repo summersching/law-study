@@ -5,11 +5,11 @@
    這個網站和「我的基地」「語言學習」在同一個網域，快取空間是共用的：
      · 清舊檔只清自己的（名字開頭是 lawstudy-）；
      · 萬一這裡的快取被別的網站清掉，頁面每次打開會送 heal（pwa.js），缺的檔會補回來。 */
-const V = 7;
+const V = 8;
 const PREFIX = 'lawstudy-', CACHE = PREFIX + 'v' + V;
-const PAGES = ['./', 'index.html', '講義.html', '練習.html', '關於.html'];
+const PAGES = ['./', 'index.html', '講義.html', '練習.html', '考古題.html', '關於.html'];
 const PLAIN = ['lock_config.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
-const FILES = ['ui.css', 'law.css', 'lock.js', 'prefs.js', 'pwa.js', 'store.js', 'review.js', 'backup.js', 'sheet.js', 'blocks.js', 'cast.js', 'figs.js', 'terms.js', 'law_text.js', 'jy_intro.js'];
+const FILES = ['ui.css', 'law.css', 'lock.js', 'prefs.js', 'pwa.js', 'store.js', 'review.js', 'tts.js', 'backup.js', 'sheet.js', 'blocks.js', 'cast.js', 'figs.js', 'terms.js', 'law_text.js', 'jy_intro.js', 'kg.js', 'kg_data.js', 'kg-111-2301.js', 'kg-112-1301.js', 'kg-112-2301.js', 'kg-112-3301.js', 'kg-113-2301.js', 'kg-114-1301.js', 'kg-114-2301.js', 'kg-114-3301.js', 'kg-115-1301.js', 'kg-115-2301.js', 'kg-115-30120.js'];
 const ASSETS = PAGES.concat(PLAIN, FILES.map(f => f + '?v=' + V));
 
 function fill(c, onlyMissing) {

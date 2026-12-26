@@ -17,7 +17,7 @@
     d.scrollTop = 0;
   }
   function shut() { if (!d.hasAttribute('open')) return; if (d.close) d.close(); else d.removeAttribute('open'); }
-  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.sh-x')) shut(); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.sh-x,a[href]:not([target])')) shut(); });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-law],[data-term],[data-big]');
