@@ -479,3 +479,45 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .kgp label.y{background:var(--m-xb)}
 .kgp input{flex:none;width:21px;height:21px;margin:3px 0 0;accent-color:var(--cf)}
 .kgp label span{flex:1;min-width:0}.kgp label em{flex:none;font-style:normal;font-size:.9rem;font-weight:700;color:var(--sub);white-space:nowrap}
+
+/* ── 本章講義：目錄卡、一節一節 ── */
+.ltoc h3{margin:0 0 9px}
+.ltoc ol{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.ltoc li{margin:0}
+.ltoc button{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:7px 12px 7px 8px;border:0;border-radius:13px;background:var(--soft);color:var(--ink);font-size:1rem;font-weight:700;line-height:1.5;text-align:left}
+.ltoc button>b,.les-h>b{flex:none;display:grid;place-items:center;width:1.900em;height:1.900em;border-radius:9px;background:var(--cf);color:#fff;font-size:1rem;font-weight:900;line-height:1}
+.ltoc button>span{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.ltoc button.y{background:var(--m-xb)}.ltoc button.y>b{background:var(--ok);color:var(--card)}
+.ltoc i{flex:none;font-style:normal;font-size:.88rem;font-weight:800;color:var(--ok)}
+.lesg{margin:0 0 40px;scroll-margin-top:70px}
+.lesg>.blk{margin-bottom:12px}
+.les-h{display:flex;flex-wrap:wrap;align-items:flex-start;gap:9px 11px;margin:0 0 12px}
+.les-h h3{flex:1 1 8.6em;min-width:0;margin:0;padding-top:.08em;font-size:1.32rem;font-weight:900;line-height:1.45}.les-h h3:focus{outline:none}
+.les-h>b{width:1.640em;height:1.640em;font-size:1.16rem}
+.les-h .say{flex:none;min-height:36px;margin-left:auto}
+.card .les-k{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--cb);color:var(--c);font-weight:800;line-height:1.65}
+.les>p,.les-m p,.les-u p{line-height:1.8}
+.les ul,.les-m ul,.les-u ul{margin:0 0 10px}.les li,.les-m li,.les-u li{margin:5px 0;line-height:1.7}
+.card .les-c{margin:12px 0 0}.les-c .av{width:44px;height:44px}.les-c>span{background:var(--soft)}.les-c>span>b:first-child{color:var(--c)}
+.les .chips{margin:13px 0 0}
+.les-m h4,.les-mn h4{margin:0 0 8px;font-size:1.08rem;font-weight:900;line-height:1.45}
+.les-m>.more:only-child{margin:0}.les-m .more .more{margin-top:10px}
+.les-u .pill{background:#1f1b2e;color:#ffd43b}
+.les-w{margin:12px 0 0;padding:9px 14px 12px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.les-w>b{display:block;font-size:.88rem;font-weight:800;color:var(--c)}
+.les-w p{margin:3px 0 0;font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif;font-size:1.04rem;line-height:1.9}
+.card .les-q{margin:14px 0 7px;font-size:.92rem;font-weight:800;color:var(--c)}
+.btnrow.les-f{margin:0;gap:9px}.les-f .tbtn{min-height:44px;padding:6px 17px;font-size:.95rem;text-align:left}
+.les-f .lok{background:#1f1b2e;color:#fff}.les-f .lok.y{background:var(--m-xb);color:var(--ok)}
+.lok.y::before{content:"";flex:none;width:6px;height:11px;margin:-3px 3px 0 1px;border:solid;border-width:0 2.500px 2.500px 0;transform:rotate(42deg)}
+:root[data-theme="dark"] .les-f .lok:not(.y){background:#ffd43b;color:#1f1b2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .les-f .lok:not(.y){background:#ffd43b;color:#1f1b2e}}
+
+/* ── 本章名詞 ── */
+.tms dl{display:grid;gap:16px;margin:16px 0 0}
+.tms dt{margin:0 0 5px;font-size:1.06rem;font-weight:900;line-height:1.5;color:var(--c)}
+.tms dd{margin:0}
+.card .tms .zh,.tms .zh{margin:0;padding:9px 13px;border-radius:12px;background:var(--soft);line-height:1.7}
+.tms .fm{margin:8px 0 0;padding:8px 13px 10px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);line-height:1.8}
+.tms .fm>b{display:block;font-size:.84rem;font-weight:800;color:var(--c)}
+.tms .fm>span{font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif}

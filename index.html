@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=10"></script>
-<script src="prefs.js?v=10"></script>
+<script src="lock.js?v=11"></script>
+<script src="prefs.js?v=11"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=10">
-<link rel="stylesheet" href="law.css?v=10">
+<link rel="stylesheet" href="ui.css?v=11">
+<link rel="stylesheet" href="law.css?v=11">
 </head>
 <body data-sj="amber">
 <header><div class="wrap">
@@ -41,17 +41,17 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
   <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
 </div></footer>
-<script src="law_text.js?v=10"></script>
-<script src="terms.js?v=10"></script>
-<script src="cast.js?v=10"></script>
-<script src="figs.js?v=10"></script>
-<script src="blocks.js?v=10"></script>
-<script src="sheet.js?v=10"></script>
-<script src="jy_intro.js?v=10"></script>
-<script src="kg_data.js?v=10"></script>
-<script src="store.js?v=10"></script>
-<script src="review.js?v=10"></script>
-<script src="pwa.js?v=10" defer></script>
+<script src="law_text.js?v=11"></script>
+<script src="terms.js?v=11"></script>
+<script src="cast.js?v=11"></script>
+<script src="figs.js?v=11"></script>
+<script src="blocks.js?v=11"></script>
+<script src="sheet.js?v=11"></script>
+<script src="jy_intro.js?v=11"></script>
+<script src="kg_data.js?v=11"></script>
+<script src="store.js?v=11"></script>
+<script src="review.js?v=11"></script>
+<script src="pwa.js?v=11" defer></script>
 <script>
 /* index.html — 首頁：獬獬打招呼、開始／接著讀、練習、書架（13 科）、每日一則
    寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */
@@ -80,7 +80,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     var last = S.get('law_last', null), x = last && S.find(last.ch), z = x && S.SEC.filter(function (s) { return s.k === last.s; })[0];
     var done = all.filter(function (c) { return S.getIn('law_stamp', 'intro-' + c.no, null); }), next = all.filter(function (c) { return done.indexOf(c) < 0; })[0];
     var t, go, bt, f = 'smile', p = 'sit';
-    if (z && !(z.k === 'prac' && done.indexOf(x.c) >= 0)) { t = '你回來啦！上次讀到「' + z.t + '」，我幫你夾了書籤。'; go = x.id + '/' + z.k; bt = '接著讀：' + x.c.t; f = 'happy'; p = 'book'; }
+    if (z && !(z.k === 'prac' && done.indexOf(x.c) >= 0)) { t = '你回來啦！上次讀到「' + z.t + '」' + (last.l ? '第 ' + last.l + ' 節' : '') + '，我幫你夾了書籤。'; go = x.id + '/' + z.k + (last.l ? '/' + last.l : ''); bt = '接著讀：' + x.c.t; f = 'happy'; p = 'book'; }
     else if (!next) { t = done.length + ' 個案子都結案了，辛苦你！新的案子還在調查，先翻翻每日一則吧。'; go = ''; bt = '回目錄，挑一章複習'; f = 'happy'; p = 'stamp'; }
     else if (done.length) { t = '已經結案 ' + done.length + ' 個，辛苦你！下一個案子是「' + next.cs + '」：' + next.q; go = 'intro-' + next.no; bt = '開始辦第 ' + next.no + ' 個案子'; f = 'happy'; p = 'stamp'; }
     else { t = '我是獬獬，唸起來跟「謝謝」一樣。傳說裡，我的祖先獬豸會用角頂理虧的人。今天要辦哪個案子？'; go = 'intro-1'; bt = '開始辦第 1 個案子'; }

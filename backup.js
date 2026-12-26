@@ -28,6 +28,7 @@
   var KEY = {
     law_stamp: function (o) { return map(o, CH, function (v) { return typeof v === 'string' && /^\d{2,3}\.\d{1,2}\.\d{1,2}$/.test(v) ? v : undefined; }); },
     law_quiz: function (o) { return map(o, CH, function (q) { var a = q && int(q.v, 1, 9999) ? map(q.a, /^\d{1,2}$/, num(0, 9)) : null; return a ? { v: q.v, a: a } : undefined; }); },
+    law_les: function (o) { return map(o, CH, function (l) { return Array.isArray(l) && l.length && l.length < 21 && l.every(function (n, i) { return int(n, 1, 20) && l.indexOf(n) === i; }) ? l : undefined; }); },
     law_case: function (o) { return map(o, CH, num(0, 9)); },
     law_rev: function (o) {
       return map(o, QID, function (r) {
@@ -38,7 +39,7 @@
     law_seen: function (o) { return map(o, QID, num(1, 99999)); },
     law_kg: function (o) { return map(o, KG, num(0, 3)); },
     law_kge: function (o) { return map(o, ESSAY, function (l) { return Array.isArray(l) && l.length && l.length < 100 && l.every(function (n, i) { return int(n, 0, 99) && l.indexOf(n) === i; }) ? l : undefined; }); },
-    law_last: function (o) { return o && typeof o.ch === 'string' && CH.test(o.ch) && /^(case|idea|way|exam|prac)$/.test(o.s) ? { ch: o.ch, s: o.s } : null; },
+    law_last: function (o) { return o && typeof o.ch === 'string' && CH.test(o.ch) && /^(case|idea|way|exam|prac)$/.test(o.s) ? int(o.l, 1, 20) ? { ch: o.ch, s: o.s, l: o.l } : { ch: o.ch, s: o.s } : null; },
     law_set: function (o) {
       return o && /^(quiz|fill|no|kg)$/.test(o.kind) && typeof o.ch === 'string' && (o.ch === 'all' || CH.test(o.ch)) && [0, 5, 10].indexOf(o.n) >= 0 ? { kind: o.kind, ch: o.ch, n: o.n, fold: o.fold ? 1 : 0 } : null;
     },
@@ -52,7 +53,7 @@
   function put(d) { NAMES.forEach(function (k) { if (d[k] == null) { S.set(k, null); try { localStorage.removeItem(k); } catch (e) {} } else S.set(k, d[k]); }); }
   function size(o) { return o ? Object.keys(o).length : 0; }
   function count(d) { return { stamp: size(d.law_stamp), quiz: size(d.law_quiz), rev: size(d.law_rev), kg: size(d.law_kg), kge: size(d.law_kge) }; }
-  function none(d) { return !(size(d.law_stamp) + size(d.law_quiz) + size(d.law_rev) + size(d.law_case) + size(d.law_seen) + size(d.law_kg) + size(d.law_kge)) && !d.law_last; }
+  function none(d) { return !(size(d.law_stamp) + size(d.law_quiz) + size(d.law_rev) + size(d.law_case) + size(d.law_seen) + size(d.law_kg) + size(d.law_kge) + size(d.law_les)) && !d.law_last; }
 
   /* ---- 帶走 ---- */
   function two(n) { return (n < 10 ? '0' : '') + n; }
@@ -84,6 +85,7 @@
   /* ---- 放進來：合併 ---- */
   function when(s) { var p = s.split('.'); return p[0] * 1e4 + p[1] * 100 + +p[2]; }
   var BOTH = {   /* a = 這台的，b = 檔案裡的 */
+    law_les: function (a, b) { return a.concat(b.filter(function (n) { return a.indexOf(n) < 0; })).sort(function (x, y) { return x - y; }); },
     law_case: function (a) { return a; },
     law_kg: function (a) { return a; },
     law_kge: function (a) { return a; },

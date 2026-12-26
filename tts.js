@@ -2,7 +2,7 @@
    ------------------------------------------------------------------
    用手機內建的語音，沒有錄音檔。畫面上有 data-say 的地方才唸；data-say 有寫字就唸那些字，沒寫就唸畫面上的字。
    TTS.btn()      朗讀按鈕（這台裝置不能朗讀就是空的），按了呼叫 TTS.play(按鈕)
-   TTS.play(按鈕) 唸按鈕所在的那一段（.sec），沒有分段就唸整頁；再按一次停止
+   TTS.play(按鈕) 唸按鈕所在的那一節（.lesg）或那一段（.sec），沒有分段就唸整頁；再按一次停止
    TTS.show       捲到正在唸的地方，頁面可以換成自己的捲動方法 */
 (function () {
   'use strict';
@@ -32,7 +32,7 @@
   function play(b) {
     var same = b === btn; stop(); if (same) return;
     btn = b;
-    list = [].filter.call((b.closest('.sec') || document.querySelector('main')).querySelectorAll('[data-say]'), function (e) {
+    list = [].filter.call((b.closest('.lesg,.sec') || document.querySelector('main')).querySelectorAll('[data-say]'), function (e) {
       if (e.closest('.hidezh') && e.closest('.zh')) return false;
       /* 收起來的條文也唸（唸到時自動打開）；其他收起來的東西，例如擬答，不唸 */
       var d = e.closest('details:not([open])');

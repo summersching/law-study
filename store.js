@@ -2,7 +2,7 @@
    ------------------------------------------------------------------
    紀錄一律用 law_ 開頭：本站和考照 App 在同一個網域，瀏覽器儲存空間共用，這樣才不會互相蓋掉。
      law_level base 入門 | exam 國考　law_mode full 完整 | quick 快速
-     law_case {章:先猜的選項}　law_quiz {章:{v 題目版本, a:{題號:選的}}}　law_stamp {章:結案日期}　law_last {ch,s} 上次讀到
+     law_les {章:[讀過的講義小節]}　law_case {章:先猜的選項}　law_quiz {章:{v 題目版本, a:{題號:選的}}}　law_stamp {章:結案日期}　law_last {ch,s,l} 上次讀到（l = 講義第幾節）
      law_rev 錯題本　law_seen 每一題哪天看過（這兩個的格式寫在 review.js）　law_set 自選練習的設定（練習.html）
      law_kg {考古題的題號:選的}　law_kgset 上次在做哪一組（考古題.html）
    STORE.get(名稱, 預設) / set(名稱, 值)
@@ -24,7 +24,7 @@
   }
   var SEC = [
     { k: 'case', nav: '案例', t: '看案例', c: 'amber', xie: { f: 'happy', p: 'corn' }, say: '爆米花準備好了，開演！', quick: '先看劇情，一分鐘就好。' },
-    { k: 'idea', nav: '觀念', t: '學觀念', c: 'teal', xie: { f: 'happy', p: 'book' }, say: '翻書時間。放心，有白話。', quick: '圖和表看完，就懂一半了。' },
+    { k: 'idea', nav: '講義', t: '本章講義', c: 'teal', xie: { f: 'happy', p: 'book' }, say: '翻書時間。放心，有白話。', quick: '先看精簡版，看不懂再按「講細一點」。' },
     { k: 'way', nav: '方法', t: '學方法', c: 'blue', xie: { f: 'smug', p: 'lens' }, say: '學會招式，看條文不用猜。', quick: '招式名稱先記起來。' },
     { k: 'exam', nav: '國考', t: '國考加強', c: 'purple', xie: { f: 'stern', p: 'exam' }, say: '頭帶綁好，上場了。', quick: '考前看這兩張就好。' },
     { k: 'prac', nav: '練習', t: '練習和記憶', c: 'coral', xie: { f: 'happy', p: 'stamp' }, say: '全部答對，我幫你蓋章。', quick: '重點打包好了，帶著走。' }

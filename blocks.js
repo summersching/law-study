@@ -8,7 +8,9 @@
    BLK.legend()            顏色說明
    BLK.soft(標題)          標題只在標點後面、「的」後面、「怎麼辦、從哪、與」前面換行，詞不會被切開（配合 CSS 的 word-break:keep-all）
    BLK.question(x, ctx)    一題；x = { q 題目, i 作答紀錄的位置, n 第幾題, tag 換掉「第 n 題」, sub 題目下面多放的, note 理由下面多放的 }
-   BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的）, note(x) 答完後理由下面多放的 }
+   BLK.lessons(區塊們, ctx) 本章講義：把 les 和它後面的圖、表排成一節一節；區塊標 z:1 = 不屬於任何一節（條文對照、本章名詞）
+   BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的）, note(x) 答完後理由下面多放的,
+                           read 讀過的小節 [1,3], mns 各小節的口訣（章末一起複習） }
    BLK.icon(名稱)          這裡自己畫的小圖示（喇叭、停止、放大、眼睛）
    朗讀：要唸的元素加 data-say；值是空的就唸元素裡的文字。 */
 (function () {
@@ -30,6 +32,8 @@
   }
   var DE = /的(?=[^，。、：；？！「」<&]{2})/g;
   function soft(s) { return esc(s).replace(DE, '的<wbr>').replace(/(?!^)(怎麼辦|從哪|與|法律用語)/g, '<wbr>$1'); }
+  /* 小節的標題：窄手機在詞的前面換行，不要把「？」單獨擠到下一行 */
+  function hsoft(s) { return soft(plain(s)).replace(/(?!^)(怎麼(?!辦)|為什麼|什麼時候|差在|要聽|照什麼|結果|一定要|不一樣|也算|誰比較|會不會|才)/g, '<wbr>$1'); }
   function links(h) {
     return h.replace(CITE, function (m, n, a, b, at) {
       if (!n && (!DEF || at && OTHER.indexOf(h.charAt(at - 1)) >= 0)) return m;   /* 前面是「某某法」：那是沒收錄的法律，不要連錯 */
@@ -123,6 +127,9 @@
   function eg(list, no) {
     return (list || []).map(function (s) { return '<div class="eg' + (no ? ' no' : '') + '"><i>' + (no ? '反例' : '例') + '</i><span data-say="' + (no ? '反例：' : '例如：') + esc(plain(s)) + '">' + rich(s) + '</span></div>'; }).join('');
   }
+  /* 口訣：一個字一個字的直排籤 */
+  function charm(r) { return '<div><p class="cp" data-say="' + esc(r[0]) + '">' + r[0].split('、').map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + P(r[1]) + '</div>'; }
+  function more(q, h) { return '<details class="more"><summary>' + q + '</summary>' + h + '</details>'; }
   function P(s, c) { return '<p data-say' + (c ? ' class="' + c + '"' : '') + '>' + rich(s) + '</p>'; }
   function H(b) { return b.h ? '<h3 data-say>' + rich(b.h).replace(DE, '的<wbr>') + '</h3>' : ''; }
   /* 四步驟固定顏色：爭點紫、規定藍、套用橘、結論綠 */
@@ -177,7 +184,7 @@
     egs: function (b) { return '<div class="blk card">' + H(b) + eg(b.eg) + eg(b.no, 1) + '</div>'; },
     line: function (b) {
       return '<div class="blk card">' + H(b) + '<ol class="tl">' + b.s.map(function (r) { return '<li><span class="w">' + esc(r.w) + '</span><span class="tx"><span data-say="' + esc(r.w) + '：' + esc(plain(r.x)) + '">' + rich(r.x) + '</span>' + src1(r.l) + '</span></li>'; }).join('') + '</ol>' +
-        '<div class="fork">' + b.b.map(function (r) { return '<div class="k-' + r.k + '"><h4 data-say>' + esc(r.h) + '</h4><ul>' + r.x.map(function (t) { return '<li data-say>' + rich(t) + '</li>'; }).join('') + '</ul>' + src1(r.l) + '</div>'; }).join('') + '</div></div>';
+        '<div class="fork">' + b.b.map(function (r) { return '<div class="k-' + r.k + '"><h4 data-say>' + rich(r.h) + '</h4><ul>' + r.x.map(function (t) { return '<li data-say>' + rich(t) + '</li>'; }).join('') + '</ul>' + src1(r.l) + '</div>'; }).join('') + '</div></div>';
     },
     tree: function (b) {
       return '<div class="blk card">' + H(b) + '<div class="tree"><span class="root">' + esc(b.root) + '</span><div class="bs' + (b.b.length === 3 ? ' n3' : '') + '">' + b.b.map(function (r) {
@@ -224,10 +231,61 @@
     quiz: function (b, c) { return '<div class="blk quiz" data-quiz>' + H(b) + '<div class="qz">' + quizList(b, c).map(function (q) { return question(q, c); }).join('') + '</div><div data-done>' + done(b, c) + '</div></div>'; },
     sum: function (b) { return '<div class="blk card">' + H(b) + '<ol class="sum">' + b.l.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ol></div>'; },
     nums: function (b, c) { return '<div class="blk">' + H(b) + '<div class="nums">' + b.l.filter(function (r) { return !r[2] || r[2] <= c.lv; }).map(function (r) { return '<div data-say="' + esc(r[0]) + '：' + esc(plain(r[1])) + '"><b>' + esc(r[0]) + '</b>' + rich(r[1]) + '</div>'; }).join('') + '</div></div>'; },
-    mn: function (b) {
-      return '<div class="blk card mn">' + H(b) + b.l.map(function (r) { return '<div><p class="cp" data-say="' + esc(r[0]) + '">' + r[0].split('、').map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + P(r[1]) + '</div>'; }).join('') + '</div>';
-    }
+    mn: function (b, c) {   /* 章末的口訣：這裡寫的，加上各小節的 */
+      var l = b.l.slice(); (c && c.mns || []).forEach(function (r) { if (!l.some(function (x) { return x[0] === r[0]; })) l.push(r); });
+      return '<div class="blk card mn">' + H(b) + l.map(charm).join('') + '</div>';
+    },
+    /* 本章名詞：[詞, 例, 考試寫法, 2 = 國考才有]；解釋和小辭典（terms.js）是同一份 */
+    terms: function (b, c) {
+      return '<div class="blk card tms">' + H(b) + '<p class="told tight">按「遮住解釋」，看著名詞自己先說一次，再點解釋對答案。</p><div class="btnrow"><button type="button" class="tbtn" data-hidezh aria-pressed="false">' + icon('eye') + '<span>遮住解釋</span></button></div><dl>' +
+        b.l.filter(function (r) { return !r[3] || r[3] <= c.lv; }).map(function (r) { return '<div><dt data-say>' + esc(r[0]) + '</dt><dd><p class="zh"><span data-say>' + rich(TERMS[r[0]] || '') + '</span></p>' + (c.quick ? '' : eg([r[1]])) + (c.lv > 1 && r[2] ? '<p class="fm"><b>考試寫法</b><span data-say="考試寫法：' + esc(plain(r[2])) + '">' + rich(r[2]) + '</span></p>' : '') + '</dd></div>'; }).join('') + '</dl></div>';
+    },
+    /* 講義小節。k 一句話重點、x 講解、ul 條列、me 套回案例（who 是誰）、eg 例、mn 口訣 [口訣, 拆解]、laws 條文
+       再講細一點：more 講解、mul 條列、no 反例、ask 想一想 [問, 答]
+       國考：up 考試重點、uul 條列、w 申論句型、kg 考過的題目 */
+    les: function (b, c) { return lesA(b, c) + lesB(b, c); }
   };
+
+  /* ---- 講義小節：前半（一定看得到）和後半（完整才打開；快速收在「講細一點」裡） ---- */
+  function UL(l) { return l ? '<ul>' + l.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul>' : ''; }
+  function Ps(l) { return (l || []).map(function (s) { return P(s); }).join(''); }
+  function chips(l, f) { return '<div class="chips">' + l.map(f).join('') + '</div>'; }
+  function lesA(b) {
+    return '<div class="blk card les"><p class="les-k" data-say>' + rich(b.k) + '</p>' + Ps(b.x) + UL(b.ul) + Ps(b.x2) +
+      '<p class="who les-c">' + CAST.avatar(b.who || 'an', b.fc || 'smile') + '<span data-say="套回案例：' + esc(plain(b.me)) + '"><b>套回案例</b>' + rich(b.me) + '</span></p>' + eg(b.eg) +
+      chips(b.laws, function (id) { return '<button type="button" class="tbtn" data-law="' + id + '">' + cite(id) + '</button>'; }) + '</div>' +
+      (b.mn ? '<div class="blk card mn les-mn"><h4>口訣</h4>' + charm(b.mn) + '</div>' : '');
+  }
+  function lesB(b, c) {
+    var h = Ps(b.more) + UL(b.mul) + Ps(b.more2) + eg(b.no, 1) + more('想一想：' + rich(b.ask[0]), P(b.ask[1])), K = window.KGD;
+    return (c.quick ? '<div class="blk card les-m"><details class="more"><summary>講細一點</summary>' + h + '</details></div>' : '<div class="blk card les-m"><h4 data-say>再講細一點</h4>' + h + '</div>') +
+      (c.lv > 1 && b.up ? '<div class="blk card les-u"><span class="pill">國考</span>' + Ps(b.up) + UL(b.uul) + (b.w ? '<div class="les-w"><b>申論可以這樣寫</b>' + P(b.w) + '</div>' : '') +
+        (b.kg ? '<p class="les-q">考過的題目</p>' + chips(b.kg.filter(function (q) { return K && K.i[q]; }), function (q) { return '<a class="tbtn" href="考古題.html#' + q + '">' + esc(K.i[q][0]) + '</a>'; }) : '') + '</div>' : '');
+  }
+  var CN = '零一二三四五六七八九十';
+  function lessons(l, c) {
+    var g = [], out = '', all = l.filter(function (b) { return b.t === 'les'; });
+    l.forEach(function (b) { if (b.t === 'les') g.push({ b: b, l: [] }); else if (b.z || !g.length || g[g.length - 1].z) g.push({ z: b }); else g[g.length - 1].l.push(b); });
+    if (all.length) out = '<div class="blk card ltoc" data-ltoc>' + ltoc(all, c) + '</div>';
+    var n = 0;
+    return out + g.map(function (x) {
+      if (x.z) return render(x.z, c);
+      n++; var nx = all[n];
+      return '<div class="lesg" id="l-' + n + '" data-n="' + n + '"><div class="les-h"><b>' + CN[n] + '</b><h3 tabindex="-1" data-say="第' + CN[n] + '節，' + esc(plain(x.b.h)) + '">' + hsoft(x.b.h) + '</h3>' + (window.TTS ? window.TTS.btn() : '') + '</div>' +
+        lesA(x.b, c) + x.l.map(function (b) { return render(b, c); }).join('') + lesB(x.b, c) + '<div class="btnrow les-f" data-lf="' + n + '">' + lfoot(n, nx, c) + '</div></div>';
+    }).join('');
+  }
+  /* 目錄：讀過的打勾；下面一句告訴你從哪裡接著讀 */
+  function ltoc(all, c) {
+    var r = c.read || [], ok = all.filter(function (b, i) { return r.indexOf(i + 1) >= 0; }).length, at = 0;
+    all.forEach(function (b, i) { if (!at && r.indexOf(i + 1) < 0) at = i + 1; });
+    return '<h3>這一章講 ' + all.length + ' 件事</h3><ol>' + all.map(function (b, i) { var y = r.indexOf(i + 1) >= 0; return '<li><button type="button" data-les="' + (i + 1) + '"' + (y ? ' class="y"' : '') + '><b>' + CN[i + 1] + '</b><span>' + hsoft(b.h) + '</span>' + (y ? '<i>讀過</i>' : '') + '</button></li>'; }).join('') + '</ol>' +
+      '<p class="told">' + (!ok ? '一次讀一節就好，讀完按「讀完了」打勾。' : at ? '讀過 ' + ok + ' 節，接著讀第' + CN[at] + '節。' : all.length + ' 節都讀過了，去學方法吧。') + '</p>';
+  }
+  function lfoot(n, nx, c) {
+    var y = (c.read || []).indexOf(n) >= 0;
+    return '<button type="button" class="tbtn lok' + (y ? ' y' : '') + '" data-read="' + n + '" aria-pressed="' + y + '">' + (y ? '讀過了' : '讀完了') + '</button>' + (nx ? '<button type="button" class="tbtn" data-les="' + (n + 1) + '">下一節：' + hsoft(nx.h) + '</button>' : '<button type="button" class="tbtn" data-go="way">去學方法</button>');
+  }
 
   /* ---- 練習：題號用原本的順序，切換深度不會亂 ---- */
   var WIN = ['本庭判決：你勝訴！', '證據確鑿，答對了！', '獬獬收起角，點點頭。'], LOSE = ['被獬獬頂了一下。看看理由：', '證據不足，看看理由：', '這題敗訴，下次平反：'];
@@ -252,5 +310,5 @@
   }
 
   function render(b, c) { return R[b.t] ? R[b.t](b, c) : ''; }
-  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, score: score, done: done, types: Object.keys(R) };
+  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, lessons: lessons, ltoc: ltoc, lfoot: lfoot, score: score, done: done, types: Object.keys(R) };
 })();

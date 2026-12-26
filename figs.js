@@ -1,7 +1,7 @@
 /* figs.js — 每一章的漫畫格、封面、圖解（全部自己用 SVG 畫；角色和道具在 cast.js）
    ------------------------------------------------------------------
    FIGS.draw(名稱)    回傳一張 <svg>
-     法學入門第 1 章：cover1 封面、c1a～c1f 六格漫畫、relation 人物關係圖、venn 圖解、hold 三種犯罪、essay1 申論題的圖
+     法學入門第 1 章：cover1 封面、c1a～c1f 六格漫畫、relation 人物關係圖、venn 圖解、rights 權利和義務、hold 三種犯罪、essay1 申論題的圖
      法學入門第 2 章：cover2 封面、c2a～c2f 六格漫畫、relation2 人物關係圖、sources 法源、doors 三道門、similar 找最像的、essay2 申論題的圖
      法學入門第 3 章：cover3 封面、c3a～c3f 六格漫畫、relation3 規定是誰訂的、pyramid 金字塔、names 名字、seven 七種例外、levels 法律保留、essay3 申論題的圖
      法學入門第 4 章：cover4 封面、c4a～c4f 六格漫畫、relation4 半夜 12 點前後、life 法律的一生、third 第三天生效、seats 條號、reading 三讀、essay4 申論題的圖
@@ -143,6 +143,18 @@
         T(283, 129, '② 招領、歸還', { a: 'end', b: 800, c: 'teal' }) + T(283, 144, '民法第 805 條', { a: 'end', z: 11.5 }) +
         node(48, 178, face('an', 48, 178), '小安', '拾得人') + node(292, 42, face('staff', 292, 42), '站務人員', '或警察') + node(292, 176, face('owner', 292, 176), '失主', '') +
         node(292, 298, '<circle cx="292" cy="298" r="25.650" stroke-width="2.250" style="fill:var(--coral-b);stroke:var(--wire)"/>' + court(292, 299, .52), '國家', ''));
+    },
+
+    /* 權利和義務是一對：左右各一個人，兩件事 */
+    rights: function () {
+      function pair(y, l, r, item, name) {
+        return '<path d="M126 ' + y + 'H214" fill="none" stroke-width="3" style="stroke:var(--wire)"/>' + tagbox(68, y, 118, 46, l[0], l[1], l[2]) + tagbox(272, y, 118, 46, r[0], r[1], r[2]) +
+          '<circle cx="170" cy="' + y + '" r="25" stroke-width="2.250" style="fill:var(--lens);stroke:var(--wire)"/>' + item + T(170, y + 41, name, { b: 800 });
+      }
+      return fig(262,
+        face('an', 68, 34) + T(68, 78, '小安', { b: 800, z: 13.5 }) + face('owner', 272, 34) + T(272, 78, '失主', { b: 800, z: 13.5 }) +
+        pair(116, ['權利：可以要', '不要也可以', 'teal'], ['義務：要付', '不能裝沒聽到', 'coral'], K.bill(170, 116, -8, .62), '報酬') +
+        pair(204, ['義務：要還', '不能說不還', 'coral'], ['權利：拿回去', '6 個月內來領', 'teal'], K.wallet(156, 194, .54), '錢包'));
     },
 
     /* 法律和道德：兩個重疊的圓 */
