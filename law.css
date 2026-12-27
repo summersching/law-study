@@ -105,6 +105,7 @@ a.cvr:active{transform:scale(.99)}
 /* ── 章節開頭的控制列 ── */
 .ctl{display:flex;flex-wrap:wrap;gap:9px 16px;margin:18px 0 0}
 .bar{margin-top:14px}
+@media (max-width:359px){.ctl .segc>button{padding:4px 8px}}   /* 最窄的手機配最大的字，四個按鈕也放得下 */
 
 /* ── 五段：整片底色，上緣斜切 ── */
 .sec,.cvr,.daily{--c:var(--teal);--cb:var(--teal-b);--cf:var(--teal-f);--g:var(--g-teal)}
@@ -415,6 +416,8 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .kgx .pill{border:0;min-height:36px;overflow:visible}.kgx .pill::after{content:"";width:7px;height:7px;margin:0 1px 0 9px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips .tbtn{text-align:left}
+.kgx .lawg{margin:16px 0 8px;font-weight:700}
+.kgx .told+.lawg{margin-top:4px}
 .kgo{margin:13px 0 0!important}
 .kgs{display:block;margin:0 0 10px;scroll-margin-top:70px}
 .kgs>summary,.kgt>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;line-height:1.55}
@@ -521,3 +524,22 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .tms .fm{margin:8px 0 0;padding:8px 13px 10px;border-radius:10px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);line-height:1.8}
 .tms .fm>b{display:block;font-size:.84rem;font-weight:800;color:var(--c)}
 .tms .fm>span{font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif}
+
+/* ── 考前一頁：問題、一句話答案；數字；口訣 ── */
+.onb{margin:12px 0 0}.pr+.again{margin-top:14px}
+.one .sec{padding-bottom:36px}
+.one .hd{align-items:center;margin:0 0 12px}.one .hd .l{padding:0}.one .hd h2{font-size:1.4rem;line-height:1.4}.one .hd .say{flex:none}
+.one .blk{margin:0 0 12px}.one .blk:last-child{margin:0}
+.one .zh{margin:0;padding:0;border-radius:6px;background:none}
+.ok1{display:grid;gap:13px}
+.ok1>div{margin:0}
+.ok1 dt{font-weight:800;line-height:1.6}
+.ok1 dt a{display:flex;align-items:center;gap:8px;min-height:30px;color:var(--c);text-decoration:none}
+.ok1 dt a::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.ok1 dd{margin:0;line-height:1.7}
+.om{display:grid;gap:15px}
+.om .cp{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.om .cp span{padding:2px 11px 3px;border-radius:6px;background:#c8281d;color:#ffe9b5;font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif;font-size:1.08rem;font-weight:800;line-height:1.6;letter-spacing:.06em}
+.om p.zh{line-height:1.7}
+.one .nums>div{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}.one .nums b{color:var(--c)}
+.ol1>b{display:block;margin:0 0 7px;font-size:.92rem;font-weight:800}

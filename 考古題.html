@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=12"></script>
-<script src="prefs.js?v=12"></script>
+<script src="lock.js?v=13"></script>
+<script src="prefs.js?v=13"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=12">
-<link rel="stylesheet" href="law.css?v=12">
+<link rel="stylesheet" href="ui.css?v=13">
+<link rel="stylesheet" href="law.css?v=13">
 </head>
 <body data-sj="purple">
 <header><div class="wrap">
@@ -41,19 +41,19 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p>題目和選擇題的答案來自<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考選部考畢試題查詢平臺</a>。詳解、技巧和申論的寫法都是自己寫的，不是官方說法；條文以現行法為準，和考試那一年不一樣的地方會另外寫出來。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=12"></script>
-<script src="terms.js?v=12"></script>
-<script src="cast.js?v=12"></script>
-<script src="figs.js?v=12"></script>
-<script src="blocks.js?v=12"></script>
-<script src="sheet.js?v=12"></script>
-<script src="jy_intro.js?v=12"></script>
-<script src="kg_data.js?v=12"></script>
-<script src="store.js?v=12"></script>
-<script src="review.js?v=12"></script>
-<script src="tts.js?v=12"></script>
-<script src="kg.js?v=12"></script>
-<script src="pwa.js?v=12" defer></script>
+<script src="law_text.js?v=13"></script>
+<script src="terms.js?v=13"></script>
+<script src="cast.js?v=13"></script>
+<script src="figs.js?v=13"></script>
+<script src="blocks.js?v=13"></script>
+<script src="sheet.js?v=13"></script>
+<script src="jy_intro.js?v=13"></script>
+<script src="kg_data.js?v=13"></script>
+<script src="store.js?v=13"></script>
+<script src="review.js?v=13"></script>
+<script src="tts.js?v=13"></script>
+<script src="kg.js?v=13"></script>
+<script src="pwa.js?v=13" defer></script>
 <script>
 /* 考古題.html — 四個分頁和一題一題的畫面
    #（沒有）  選擇題：題目表      #essay 申論題　#tips 技巧　#trend 趨勢
@@ -209,7 +209,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
         var e = D.es[id], g = got(id).length, n = g && KG.sum(id, got(id));
         return '<a class="card kgc" href="#essay-' + id + '"><span class="pic">' + window.FIGS.draw(e.f) + '</span><span class="tx"><small>' + E(e.t) + '</small><b>' + E(e.n) + '</b>' + E(e.d) + '<em>' + e.p + ' 分，建議 ' + e.m + ' 分鐘' + (n ? '。上次自己打 ' + n + ' 分' : '') + '</em></span></a>';
       }).join('') +
-      '<div class="sub"><h2>暖身題</h2><p>自己出的短題目，在講義每一章的「國考加強」。</p></div><div class="card"><ol class="kgl">' + own.map(function (r) { return '<li><a href="講義.html#' + r[0] + '/exam" data-lv="exam"><span>' + E(r[1]) + '</span></a></li>'; }).join('') + '</ol></div>' +
+      '<div class="sub"><h2>暖身題</h2><p>自己出的短題目，在講義每一章的「國考加強」。</p></div><div class="blk card"><ol class="kgl">' + own.map(function (r) { return '<li><a href="講義.html#' + r[0] + '/exam" data-lv="exam"><span>' + E(r[1]) + '</span></a></li>'; }).join('') + '</ol></div>' +
       '<div class="card kgx"><h3>怎麼寫才拿得到分數？</h3><p>考選部公布的 114 年閱卷委員意見提到：好幾個爭點混在一起寫，看不出要處理哪一個，分數會比較差；一個一個分開，把實務和學說都說清楚，比較容易拿分。</p><div class="chips"><a class="tbtn" href="#tips">六招寫法</a><a class="tbtn" href="https://wwwc.moex.gov.tw/main/news/wfrmNews.aspx?kind=3&amp;menu_id=42&amp;news_id=7714" target="_blank" rel="noopener">考選部公告</a></div></div>' +
       '<p class="told">考選部不公布申論題的標準答案，只在放榜以後公布評分要點，115 年的還沒有出來。這裡的寫法都是自己寫的，給你對照用。申論題會一題一題加。</p></div>';
   }

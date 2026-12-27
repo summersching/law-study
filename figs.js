@@ -7,7 +7,7 @@
      法學入門第 4 章：cover4 封面、c4a～c4f 六格漫畫、relation4 半夜 12 點前後、life 法律的一生、third 第三天生效、seats 條號、reading 三讀、essay4 申論題的圖
      法學入門第 5 章：cover5 封面、c5a～c5f 六格漫畫、relation5 三條線、three 三扇門、family 公法社會法私法、oneact 幾個動作、essay5 申論題的圖
      法學入門第 6 章：cover6 封面、c6a～c6f 六格漫畫、relation6 各拿一本法律、rounds 三回合、nest 一圈一圈、onecrime 三種競合、essay6 申論題的圖
-     申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；tdog 列表上的小圖
+     申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；drone115 115 年刑訴「無人機案」三個問題的時間；tdog、tdrone 列表上的小圖
      目錄小圖：t2～t11（還沒寫的章）
    漫畫格寬 360（半格 180）、圖解寬 340，手機上約等於實際大小。
    漫畫格的顏色固定（像印好的漫畫）；圖解的底色和文字用 CSS 變數，跟著主題變。 */
@@ -67,6 +67,10 @@
   }
   function bubble(x, y, w, h, t, c, left) {
     return ink(P('M' + (x + 8) + ' ' + y + 'h' + (w - 16) + 'a8 8 0 0 1 8 8v' + (h - 16) + 'a8 8 0 0 1-8 8h' + (left ? -(w - 32) + 'l-10 10 1-10h-7' : '-7l1 10-10-10h' + -(w - 32)) + 'a8 8 0 0 1-8-8v-' + (h - 16) + 'a8 8 0 0 1 8-8Z', c)) + '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 9) + '" text-anchor="middle" font-size="25" font-weight="900" fill="' + INK + '">' + t + '</text>';
+  }
+  /* 無人機（帶鏡頭） */
+  function drone(x, y, s) {
+    return put(ink(P('M-29 -7H29M-29 -7V-15M29 -7V-15', '', sw(3.2)) + K.E(-29, -17, 15, 3.6, '#cfeeff', sw(2.2)) + K.E(29, -17, 15, 3.6, '#cfeeff', sw(2.2)) + P('M-14 -14H14C20 -14 20 5 14 5H-14C-20 5 -20 -14 -14 -14Z', '#fff') + P('M-9 5-15 13M9 5l6 8', '', sw(3)) + C(0, 9, 7, '#5b5570') + C(0, 9, 3, '#8fd0ff', NO) + C(9, -5, 2.2, '#e5392d', NO)), x, y, s);
   }
   function tile(body) { return svg(120, 84, body, 'tl-a'); }
   /* 人頭（圖解用）、名字 */
@@ -655,6 +659,23 @@
             arrow(224, y, 240, y, r[1]) + '<rect x="241" y="' + (y - 28) + '" width="94" height="56" rx="11" stroke-width="2.2" style="fill:var(--card);stroke:var(--' + a[2] + ')"/>' + T(288, y - 4, a[0], { b: 800, z: 13 }) + T(288, y + 14, a[1], { z: 11.5, b: i === 2 ? 800 : 0, c: i === 2 ? 'coral' : 'ink' });
         }).join(''));
     },
+    drone115: function () {
+      function band(y, h, c, n, t) { return '<rect x="3" y="' + y + '" width="334" height="' + h + '" rx="14" style="fill:var(--' + c + '-b)"/>' + T(14, y + 20, n, { a: 'start', b: 800, z: 13, c: c }) + T(326, y + 20, t, { a: 'end', b: 800, z: 13 }); }
+      function tick(x, y, c) { return '<circle cx="' + x + '" cy="' + y + '" r="6.500" stroke-width="3" style="fill:var(--card);stroke:var(--' + c + ')"/>'; }
+      function ox(x, y, s) { return '<circle cx="' + x + '" cy="' + y + '" r="11" style="fill:var(--coral)"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="14" font-weight="900" style="fill:var(--card)">' + s + '</text>'; }
+      return fig(462, band(3, 208, 'blue', '問題 1（45 分）', '無人機拍到的影片') +
+        R(12, 96, 316, 13, '#6b6580', 'rx="6"') + P('M20 102.500H322', '', 'stroke="#ffe45c" stroke-width="2.500" stroke-dasharray="14 9"') +
+        P('M150 60 112 78M156 62 140 88', '', 'stroke="#e5392d" stroke-width="2.200" stroke-dasharray="4 5"') + drone(166, 48, .82) + K.scooter(104, 82, .48) + K.burst(232, 76, 23, 13, 9, '#ffe45c', 8) + boom('!', 232, 85, 22, '#e5392d', 0, 5) + pawn(280, 78, 'coral', 'B') +
+        T(92, 126, 'A 騎車逃跑', { b: 800, z: 12.5 }) + T(254, 126, '撞到 B，B 隔天死亡', { b: 800, z: 12.5 }) +
+        '<path d="M44 152H226" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--teal)"/><path d="M226 152H296" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9" style="stroke:var(--coral)"/>' + tick(44, 152, 'teal') + tick(226, 152, 'teal') + tick(296, 152, 'coral') +
+        T(135, 145, '30 天', { b: 800, z: 12.5, c: 'teal' }) + T(44, 177, '3 月 1 日', { b: 800, z: 12.5 }) + T(44, 194, '拍完，收回', { z: 12 }) + T(214, 177, '3 月 31 日', { b: 800, z: 12.5 }) + T(214, 194, '最後一天', { z: 12 }) + T(294, 177, '4 月 2 日', { b: 800, z: 12.5, c: 'coral' }) + T(294, 194, '才報給法院', { z: 12, c: 'coral' }) +
+        band(219, 106, 'purple', '問題 2（20 分）', '「再」執行羈押？') +
+        [['沒關過', '問過話', 'blue'], ['限制住居', '不用關', 'blue'], ['搬走了', '沒說一聲', 'amber'], ['再執行？', '當庭宣布', 'coral']].map(function (r, i) { var x = 45 + i * 83.4; return tagbox(x, 282, 68, 48, r[0], r[1], r[2]) + (i ? arrow(x - 49, 282, x - 35, 282, 'sub') : ''); }).join('') +
+        band(333, 126, 'teal', '問題 3（35 分）', '醫院的鑑定書') +
+        put(ink(P('M-26 -36H16L28 -24V36H-26Z', '#fff') + P('M16 -36V-24H28', '#dfe8fb') + P('M-16 -14H16M-16 -3H18M-16 8H8', '', 'stroke="#8d86a6" ' + sw(3)) + P('M-16 25H16', '', 'stroke="#e5392d" stroke-dasharray="4 4" ' + sw(2.6))) + '<text x="-5" y="-21" text-anchor="middle" font-size="11" font-weight="900" fill="' + INK + '">鑑定書</text>', 52, 404, .98, -4) +
+        ox(106, 372, '✕') + T(124, 377, '醫師 C 沒有具名', { a: 'start', b: 800, z: 13.5 }) + ox(106, 402, '✕') + T(124, 407, '醫師 C 沒有具結', { a: 'start', b: 800, z: 13.5 }) + ox(106, 432, '？') + T(124, 437, 'A 聽不太懂，還是說同意', { a: 'start', b: 800, z: 13.5 }));
+    },
+    tdrone: function () { return tile(P('M44 40 34 58M58 42 62 58', '', 'stroke="#e5392d" stroke-width="2.600" stroke-dasharray="4 5"') + drone(50, 26, 1.02) + K.scooter(52, 66, .5) + K.burst(98, 50, 18, 10, 9, '#ffe45c', 8) + boom('!', 98, 58, 19, '#e5392d', 0, 5)); },
     tdog: function () { return tile(K.flame(94, 46, .95) + K.pup(42, 48, .92)); },
 
     /* ──────── 目錄小圖（2～11 章） ──────── */

@@ -7,6 +7,7 @@
    BLK.law(代號, 選項)     一張條文卡；{mini:1} 只有標題和拆解（快速複習用）、{fold:1} 可以收合、{open:1} 收合但先打開
    BLK.legend()            顏色說明
    BLK.soft(標題)          標題只在標點後面、「的」後面、「怎麼辦、從哪、與」前面換行，詞不會被切開（配合 CSS 的 word-break:keep-all）
+   BLK.hsoft(標題)         小節的標題：詞的前面可以換行，不會把「？」單獨擠到下一行
    BLK.question(x, ctx)    一題；x = { q 題目, i 作答紀錄的位置, n 第幾題, tag 換掉「第 n 題」, sub 題目下面多放的, note 理由下面多放的 }
    BLK.lessons(區塊們, ctx) 本章講義：把 les 和它後面的圖、表排成一節一節；區塊標 z:1 = 不屬於任何一節（條文對照、本章名詞）
    BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的）, note(x) 答完後理由下面多放的,
@@ -310,5 +311,5 @@
   }
 
   function render(b, c) { return R[b.t] ? R[b.t](b, c) : ''; }
-  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, lessons: lessons, ltoc: ltoc, lfoot: lfoot, score: score, done: done, types: Object.keys(R) };
+  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, hsoft: hsoft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, lessons: lessons, ltoc: ltoc, lfoot: lfoot, score: score, done: done, types: Object.keys(R) };
 })();

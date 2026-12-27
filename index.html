@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=12"></script>
-<script src="prefs.js?v=12"></script>
+<script src="lock.js?v=13"></script>
+<script src="prefs.js?v=13"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=12">
-<link rel="stylesheet" href="law.css?v=12">
+<link rel="stylesheet" href="ui.css?v=13">
+<link rel="stylesheet" href="law.css?v=13">
 </head>
 <body data-sj="amber">
 <header><div class="wrap">
@@ -41,17 +41,17 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
   <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
 </div></footer>
-<script src="law_text.js?v=12"></script>
-<script src="terms.js?v=12"></script>
-<script src="cast.js?v=12"></script>
-<script src="figs.js?v=12"></script>
-<script src="blocks.js?v=12"></script>
-<script src="sheet.js?v=12"></script>
-<script src="jy_intro.js?v=12"></script>
-<script src="kg_data.js?v=12"></script>
-<script src="store.js?v=12"></script>
-<script src="review.js?v=12"></script>
-<script src="pwa.js?v=12" defer></script>
+<script src="law_text.js?v=13"></script>
+<script src="terms.js?v=13"></script>
+<script src="cast.js?v=13"></script>
+<script src="figs.js?v=13"></script>
+<script src="blocks.js?v=13"></script>
+<script src="sheet.js?v=13"></script>
+<script src="jy_intro.js?v=13"></script>
+<script src="kg_data.js?v=13"></script>
+<script src="store.js?v=13"></script>
+<script src="review.js?v=13"></script>
+<script src="pwa.js?v=13" defer></script>
 <script>
 /* index.html — 首頁：獬獬打招呼、開始／接著讀、練習、書架（13 科）、每日一則
    寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */
@@ -97,6 +97,8 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     return '<a class="pr" href="考古題.html"><b>考古題</b><span>' + (d ? '做過 ' + d + '／' + n + ' 題' : '選擇題、申論題，一題一題拆開講') + '</span></a>';
   }
 
+  function one() { return '<a class="pr" href="講義.html#one"><b>考前一頁</b><span>重點、數字、口訣，一次看完</span></a>'; }
+
   /* ---- 書架 ---- */
   function shelf(from, to, extra) {
     return '<div class="shelf">' + BOOK.slice(from, to).map(function (b, i) {
@@ -123,7 +125,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
       '<div class="btnrow">' + (d.law ? '<button type="button" class="tbtn" data-law="' + d.law + '">看原文和白話</button>' : '') + '<button type="button" class="tbtn" data-next>換一則</button></div></div>';
   }
 
-  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() + drill() + past() +
+  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() + drill() + past() + one() +
     '<div class="sub"><h2>每日一則</h2><p>' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日，每天換一則，一分鐘讀完。</p></div><div id="daily" aria-live="polite">' + daily() + '</div>' +
     '<div class="sub"><h2>書架</h2><p>一共 13 科，照這個順序一本一本開。點書背，看那一科在講什麼。</p></div>' + shelf(0, 7) + shelf(7, 13, K.nap()) + '</div>';
 
