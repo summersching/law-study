@@ -7,6 +7,7 @@
      法學入門第 4 章：cover4 封面、c4a～c4f 六格漫畫、relation4 半夜 12 點前後、life 法律的一生、third 第三天生效、seats 條號、reading 三讀、essay4 申論題的圖
      法學入門第 5 章：cover5 封面、c5a～c5f 六格漫畫、relation5 三條線、three 三扇門、family 公法社會法私法、oneact 幾個動作、essay5 申論題的圖
      法學入門第 6 章：cover6 封面、c6a～c6f 六格漫畫、relation6 各拿一本法律、rounds 三回合、nest 一圈一圈、onecrime 三種競合、essay6 申論題的圖
+     法學入門第 7 章：cover7 封面、c7a～c7f 六格漫畫、relation7 一塊牌子四個問題、rings 三個圈、who7 誰說了算、essay7 申論題的圖
      申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；drone115 115 年刑訴「無人機案」三個問題的時間；tdog、tdrone 列表上的小圖
      目錄小圖：t2～t11（還沒寫的章）
    漫畫格寬 360（半格 180）、圖解寬 340，手機上約等於實際大小。
@@ -67,6 +68,12 @@
   }
   function bubble(x, y, w, h, t, c, left) {
     return ink(P('M' + (x + 8) + ' ' + y + 'h' + (w - 16) + 'a8 8 0 0 1 8 8v' + (h - 16) + 'a8 8 0 0 1-8 8h' + (left ? -(w - 32) + 'l-10 10 1-10h-7' : '-7l1 10-10-10h' + -(w - 32)) + 'a8 8 0 0 1-8-8v-' + (h - 16) + 'a8 8 0 0 1 8-8Z', c)) + '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 9) + '" text-anchor="middle" font-size="25" font-weight="900" fill="' + INK + '">' + t + '</text>';
+  }
+  /* 公園：天空、樹、草地從 g 開始，中間一條小路 */
+  function park(h, g) {
+    function tree(x, y, q) { return put(ink(P('M-5 0H5V34H-5Z', '#a86f45') + C(-14, -8, 17, '#58b45a') + C(14, -8, 17, '#58b45a') + C(0, -24, 20, '#6cc76a')) + C(-6, -30, 4, '#8fdc85', NO), x, y, q); }
+    return R(0, 0, 360, h, '#bfe9ff') + K.tone(0, 0, 360, 44, '#4f9dff', .16) + P('M34 34a13 13 0 0 1 25-4 10 10 0 0 1 11 11h-46a9 9 0 0 1 10-7ZM262 24a11 11 0 0 1 21-3 9 9 0 0 1 10 10h-40a8 8 0 0 1 9-7Z', '#fff') + tree(20, g - 28, .9) + tree(342, g - 30, 1) + tree(268, g - 24, .7) +
+      P('M0 ' + g + 'Q90 ' + (g - 12) + ' 180 ' + (g - 2) + 'T360 ' + (g - 6) + 'V' + h + 'H0Z', '#9bd982') + P('M120 ' + h + 'C150 ' + (g + 24) + ' 168 ' + (g + 10) + ' 172 ' + (g - 2) + 'H196C204 ' + (g + 12) + ' 226 ' + (g + 26) + ' 262 ' + h + 'Z', '#f3e2bd') + grass(16, h - 14) + grass(326, h - 10);
   }
   /* 無人機（帶鏡頭） */
   function drone(x, y, s) {
@@ -643,6 +650,65 @@
       return fig(284, pawn(48, 40, 'coral', '甲') + T(48, 80, '稽查員', { b: 800, z: 13 }) + pawn(292, 40, 'blue', '乙') + T(292, 80, '工廠老闆', { b: 800, z: 13 }) + T(170, 18, '現金 20 萬元', { b: 800, z: 12.5, c: 'blue' }) + arrow(266, 28, 76, 28, 'blue') + arrow(76, 50, 266, 50, 'coral') + T(170, 70, '不舉發偷排廢水', { b: 800, z: 12.5, c: 'coral' }) +
         T(84, 110, '收錢的人', { b: 900, z: 13, c: 'coral' }) + T(256, 110, '送錢的人', { b: 900, z: 13, c: 'blue' }) + box(4, 120, 160, 48, 'coral', ['刑法第 122 條', '第 1 項、第 2 項'], 1) + box(176, 120, 160, 48, 'blue', ['刑法第 122 條', '第 3 項'], 1) +
         box(4, 178, 160, 48, 'coral', ['貪污治罪條例第 4 條', '第 1 項第 5 款']) + box(176, 178, 160, 48, 'blue', ['貪污治罪條例第 11 條', '第 1 項']) + '<path d="M84 228V240H256V228" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--purple)"/><rect x="52" y="246" width="236" height="36" rx="11" stroke-width="2.200" style="fill:var(--purple-b);stroke:var(--purple)"/>' + T(170, 269, '兩部法律都有寫，用哪一部？', { b: 900, z: 13.5, c: 'purple' }));
+    },
+
+    /* ════════ 法學入門第 7 章：嬰兒車闖公園案 ════════ */
+    cover7: function () {
+      return scene(214, park(214, 150) + K.nocar(284, 74, .9, { post: 76 }) + K.kick(46, 148, .7) + K.pram(216, 146, .74) + put(K.xieG({ f: 'wow', p: 'lens' }), 132, 130, .8) + boom('車？', 184, 62, 38, '#ffe45c', 5, 7.5));
+    },
+    c7a: function () {
+      return scene(216, park(216, 156) + K.nocar(186, 66, .84, { post: 92 }) + put(K.kid('an', { f: 'wow' }), 42, 104, 1.16) + K.pram(144, 160, .82) + K.limb('M62 172C74 180 82 170 80 156', 12, '#3f86f4') + ink(C(80, 150, 8, '#ffdcb8')) +
+        put(K.kid('guard', { f: 'angry', m: 1 }), 300, 118, 1.04) + K.limb('M278 178C258 176 246 164 238 148', 14, '#6f9a45') + ink(P('M226 122h20a6 6 0 0 1 6 6v18a7 7 0 0 1-7 7h-14a8 8 0 0 1-8-8v-20a3 3 0 0 1 3-3Z', '#ffdcb8') + P('M231 122v14M238 122v14M245 124v12', '', sw(2))) + boom('嗶！', 296, 48, 38, '#ffe45c', 6, 8));
+    },
+    c7b: function () {
+      return scene(212, R(0, 0, 360, 212, '#ffc9d6') + K.rays(180, 110, 380, 20, '#ffdfe7', .9) + fade(360, 212, '#ffc9d6') + K.pram(74, 138, 1) + put(K.kid('an', { f: 'angry' }), 164, 112, .98) + K.limb('M140 166C130 160 126 150 124 142', 12, '#3f86f4') + ink(C(123, 138, 8, '#ffdcb8')) +
+        put(K.kid('guard', { f: 'calm', m: 1 }), 292, 114, 1) + K.limb('M270 170C256 168 246 158 238 150', 13, '#6f9a45') + ink(C(235, 147, 8.5, '#ffdcb8') + P('M230 143L214 134', '', sw(9.5)) + P('M230 143L214 134', '', 'stroke="#ffdcb8" ' + sw(4.5))) + '<g fill="none" stroke="#e5392d" stroke-width="4" stroke-dasharray="7 6"><circle cx="45" cy="198" r="18"/><circle cx="114" cy="198" r="18"/></g>' + boom('有輪子！', 252, 36, 30, '#fff', 3, 7));
+    },
+    c7c: function () {
+      return scene(208, park(208, 150) + K.speed(214, 108, 330, 34, '#ffffff', 120, 86) + K.kick(214, 156, .98, '#2fbf71', -4) + K.limb('M194 128L186 152', 13, '#5a6b8f') + K.limb('M212 128L216 152', 13, '#5a6b8f') + ink(P('M174 156h22v8h-26ZM206 156h24v8h-24Z', '#fff', sw(2.6))) + put(K.kid('zhe', { f: 'grin' }), 200, 62, .82, 4) + K.limb('M218 106C230 106 238 96 240 86', 11, '#ff8b2b') + ink(C(241, 82, 7.5, '#ffdcb8')) +
+        P('M96 176h-34M112 156h-46M90 140h-26', '', 'stroke="#fff" stroke-width="6" stroke-linecap="round"') + boom('咻～', 80, 62, 40, '#ffe45c', -8, 8) + K.nocar(326, 76, .62, { post: 100 }));
+    },
+    c7d: function () {
+      return half(156, R(0, 0, 180, 156, '#ffd0c4') + K.rays(66, 40, 220, 14, '#ffb6a6', .75) + fade(180, 156, '#ffd0c4', 50) + K.ambu(92, 98, 1.02) + boom('喔咿喔咿', 92, 31, 27, '#ffe45c', -4, 6.5));
+    },
+    c7e: function () {
+      return half(156, R(0, 0, 180, 156, '#cdeac0') + P('M0 116Q50 106 100 114T180 110V156H0Z', '#a3d68f') + grass(12, 150) + grass(158, 146) + K.horse(82, 108, .86) + put(K.kid('qing', { f: 'smile' }), 72, 46, .56) + K.limb('M86 84C96 88 104 84 110 78', 7, '#9166f2') + ink(P('M62 92C60 104 64 112 70 118', '', sw(12)) + P('M62 92C60 104 64 112 70 118', '', 'stroke="#5a6b8f" ' + sw(7)) + C(112, 76, 5, '#ffdcb8', sw(2.2))));
+    },
+    c7f: function () {
+      return scene(232, park(232, 168) + K.nocar(180, 58, .8, { post: 60 }) + put(K.kid('an', { f: 'worry' }), 36, 122, .66) + K.pram(74, 196, .56) + put(K.kid('zhe', { f: 'grin' }), 110, 112, .62) + put(K.kid('qing', { f: 'calm', m: 1 }), 254, 112, .62) + put(K.kid('guard', { f: 'worry', m: 1 }), 322, 124, .74) + put(K.xieG({ f: 'stern', p: 'stop' }), 182, 172, .8) + boom('先等一下！', 70, 40, 23, '#ffe45c', -4, 6));
+    },
+
+    /* ──────── 第 7 章：圖解 ──────── */
+    /* 一塊牌子，四個問題 */
+    relation7: function () {
+      function q(x, y, c, art, a, b) { return '<rect x="' + x + '" y="' + y + '" width="160" height="104" rx="14" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>' + art + T(x + 80, y + 78, a, { b: 900, z: 14, c: c }) + T(x + 80, y + 95, b, { z: 11.5 }); }
+      return fig(354, '<path d="M170 112V300M162 188H178M162 300H178" fill="none" stroke-width="3" style="stroke:var(--wire)"/>' + K.nocar(170, 60, 1.02, { post: 0 }) + q(4, 136, 'coral', K.pram(84, 170, .4), '嬰兒車', '有輪子，就算嗎？') + q(176, 136, 'teal', K.kick(256, 184, .46), '電動滑板車', '叫「板」，就不算？') +
+        q(4, 248, 'blue', K.ambu(84, 284, .5), '救護車', '要救人，也擋？') + q(176, 248, 'amber', K.horse(256, 288, .38), '騎馬', '不是車，就可以？'));
+    },
+    /* 字的三圈 */
+    rings: function () {
+      function lab(x, y, t, c) { return T(x, y, t, { b: 900, z: 13, c: c }); }
+      return fig(364, '<rect x="2" y="2" width="336" height="360" rx="20" stroke-width="2.400" stroke-dasharray="7 6" style="fill:var(--amber-b);stroke:var(--amber)"/><circle cx="170" cy="196" r="138" stroke-width="2.600" style="fill:var(--blue-b);stroke:var(--blue)"/><circle cx="170" cy="222" r="66" stroke-width="2.600" style="fill:var(--coral-b);stroke:var(--coral)"/>' +
+        T(16, 28, '外面：怎麼講都不算', { a: 'start', b: 900, z: 14.5, c: 'amber' }) + K.horse(296, 50, .36) + lab(296, 84, '馬', 'ink') + pawn(34, 62, 'amber', '人') + lab(34, 98, '走路的人', 'ink') +
+        T(170, 86, '邊邊：看目的', { b: 900, z: 14.5, c: 'blue' }) + K.pram(112, 118, .34) + lab(108, 156, '嬰兒車', 'ink') + K.kick(228, 128, .38) + lab(230, 156, '電動滑板車', 'ink') +
+        T(170, 184, '中間：一定算', { b: 900, z: 14.5, c: 'coral' }) + car(144, 212, .5, '#4f9dff') + K.scooter(198, 212, .28) + lab(170, 238, '汽車、機車', 'ink') + K.ambu(170, 258, .28) + T(170, 283, '救護車', { b: 900, z: 12 }) +
+        T(170, 354, '罰人的時候，不可以把外面的拉進來', { z: 12, b: 900, c: 'coral' }));
+    },
+    /* 誰說了算：一層一層往上 */
+    who7: function () {
+      function step(y, x, c, no, h, d, w) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + (336 - x) + '" height="74" rx="14" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/><circle cx="' + (x + 24) + '" cy="' + (y + 24) + '" r="14" style="fill:var(--' + c + '-f)"/><text x="' + (x + 24) + '" y="' + (y + 30) + '" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">' + no + '</text>' +
+          T(x + 46, y + 29, h, { a: 'start', b: 900, z: 15.5, c: c }) + T(x + 16, y + 58, d, { a: 'start', z: 12 }) + '<rect x="' + (326 - w) + '" y="' + (y + 10) + '" width="' + w + '" height="26" rx="13" stroke-width="2" style="fill:var(--card);stroke:var(--' + c + ')"/>' + T(326 - w / 2, y + 28, { 1: '只是看法', 2: '自己人要照做', 3: '這一件聽它的', 4: '大家都要照做' }[no], { b: 800, z: 11.5 });
+      }
+      function up(y, t) { return arrow(150, y + 26, 150, y + 2, 'sub') + T(164, y + 19, t, { a: 'start', b: 800, z: 12 }); }
+      return fig(396, step(2, 2, 'purple', 4, '憲法法庭', '解釋憲法。法院說法不同，也由它統一。', 98) + up(80, '官司打完了，還覺得違憲') + step(108, 2, 'blue', 3, '法院', '可以參考函釋，也可以不採用。', 98) + up(186, '不服，先訴願，再打行政訴訟') + step(214, 2, 'teal', 2, '主管機關', '發函釋，說明這一條怎麼用。', 98) + up(292, '不確定，可以寫信問') + step(320, 2, 'amber', 1, '你和管理員', '各說各的，誰都不能說「我說了算」。', 74));
+    },
+    /* 國考申論：微型電動二輪車，算不算動力交通工具 */
+    essay7: function () {
+      function card(x, c, art, a, b) { return '<rect x="' + x + '" y="112" width="160" height="128" rx="14" stroke-width="2.400" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>' + art + T(x + 80, 214, a, { b: 900, z: 13.5, c: c }) + T(x + 80, 231, b, { z: 11.5 }); }
+      return fig(306, pawn(44, 40, 'coral', '甲') + T(44, 78, '喝了酒', { b: 800, z: 12.5 }) + '<rect x="88" y="14" width="248" height="58" rx="12" stroke-width="2.400" style="fill:var(--coral-b);stroke:var(--coral)"/>' + T(212, 38, '每公升 0.40 毫克', { b: 900, z: 17, c: 'coral' }) + T(212, 59, '超過刑法的 0.25 毫克', { z: 12 }) + arrow(84, 90, 84, 110, 'sub') + arrow(256, 90, 256, 110, 'sub') + '<path d="M84 90H256" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--sub)"/>' +
+        card(4, 'purple', K.bike(84, 158, .82, '#2fbf71', 1), '微型電動二輪車', '電力為主') + card(176, 'teal', K.bike(256, 158, .82, '#4f9dff'), '腳踏自行車', '全靠人踩') +
+        '<path d="M84 240V254H256V240M170 254V262" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--blue)"/><rect x="50" y="264" width="240" height="38" rx="12" stroke-width="2.400" style="fill:var(--blue-b);stroke:var(--blue)"/>' + T(170, 288, '是不是「動力交通工具」？', { b: 900, z: 14.5, c: 'blue' }));
     },
 
     /* ──────── 申論題 ──────── */
