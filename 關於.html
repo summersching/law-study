@@ -19,13 +19,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=14"></script>
-<script src="prefs.js?v=14"></script>
+<script src="lock.js?v=15"></script>
+<script src="prefs.js?v=15"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=14">
-<link rel="stylesheet" href="law.css?v=14">
+<link rel="stylesheet" href="ui.css?v=15">
+<link rel="stylesheet" href="law.css?v=15">
 </head>
 <body data-sj="blue">
 <header><div class="wrap">
@@ -49,6 +49,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
       <div><dt>「灋」和獬豸的典故</dt><dd>東漢的《說文解字》，早就屬於公眾領域。</dd></div>
       <div><dt>字型和朗讀聲音</dt><dd>用你手機內建的，網站沒有放字型檔和錄音檔。</dd></div>
       <div><dt>考古題和選擇題答案</dt><dd>考選部<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考畢試題查詢平臺</a>，律師、司法官考試，民國 111 到 115 年。題目照原文，每題都標年份、科目、題號，也連到官方試題。依法令舉行的考試試題，同樣不受著作權保護（著作權法第 9 條）。</dd></div>
+      <div><dt>申論題怎麼考、怎麼給分</dt><dd>考選部的<a href="https://wwwc.moex.gov.tw/Main/content/wfrmContent.aspx?menu_id=6451" target="_blank" rel="noopener">第二試應考人專區</a>，還有民國 <a href="https://wwwc.moex.gov.tw/main/news/wfrmNews.aspx?kind=3&amp;menu_id=42&amp;news_id=4841" target="_blank" rel="noopener">111</a>、<a href="https://wwwc.moex.gov.tw/main/news/wfrmNews.aspx?kind=3&amp;menu_id=42&amp;news_id=6190" target="_blank" rel="noopener">112</a>、<a href="https://wwwc.moex.gov.tw/main/news/wfrmNews.aspx?kind=3&amp;menu_id=42&amp;news_id=7714" target="_blank" rel="noopener">114</a> 年公布的評分要點。只取事實，用自己的話寫。</dd></div>
       <div><dt>出題趨勢</dt><dd>用程式數那五年的 1,500 題選擇題。用關鍵字分類，看個大概就好。</dd></div>
     </dl>
   </section>
@@ -62,7 +63,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
 
   <section class="blk card">
     <h2>你的紀錄在哪裡？</h2>
-    <p>讀到哪裡、選了哪個答案、錯題本、蓋了哪些章，只存在這台裝置的瀏覽器裡，不會傳出去。清除瀏覽器資料，紀錄就會不見。偶爾存一份檔案，比較安心。</p>
+    <p>讀到哪裡、選了哪個答案、自己寫的申論題、錯題本、蓋了哪些章，只存在這台裝置的瀏覽器裡，不會傳出去。清除瀏覽器資料，紀錄就會不見。偶爾存一份檔案，比較安心。</p>
     <p>網站放在 GitHub 的免費空間。GitHub 為了安全，會記錄訪客的 IP 位址。</p>
   </section>
 
@@ -78,7 +79,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     <input type="file" id="recFile" accept=".txt,.json,text/plain,application/json" aria-label="選擇學習紀錄的檔案" hidden>
     <details class="more"><summary>沒有檔案？貼上文字</summary><textarea id="recText" rows="4" autocomplete="off" spellcheck="false" aria-label="把複製的文字貼在這裡" placeholder="把複製的文字貼在這裡"></textarea></details>
     <div id="recIn" aria-live="polite"></div>
-    <p class="told">換瀏覽器，或 iPhone 從 Safari 改用主畫面的圖示，也是用這個方法搬。字級、主題和進入密碼不會跟著走。</p>
+    <p class="told">換瀏覽器，或 iPhone 從 Safari 改用主畫面的圖示，也是用這個方法搬。字級、主題、計時器和進入密碼不會跟著走。</p>
   </section>
 
   <section class="blk card">
@@ -87,10 +88,10 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   </section>
 </div></main>
 <footer><div class="wrap"><p><a href="index.html">回法律學習</a></p></div></footer>
-<script src="cast.js?v=14"></script>
-<script src="store.js?v=14"></script>
+<script src="cast.js?v=15"></script>
+<script src="store.js?v=15"></script>
 <script>document.getElementById('xie').outerHTML = CAST.xie({ f: 'smug', p: 'lens' }); document.getElementById('xie2').outerHTML = CAST.xie({ f: 'happy', p: 'box' });</script>
-<script src="backup.js?v=14"></script>
-<script src="pwa.js?v=14" defer></script>
+<script src="backup.js?v=15"></script>
+<script src="pwa.js?v=15" defer></script>
 </body>
 </html>

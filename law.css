@@ -543,3 +543,90 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .om p.zh{line-height:1.7}
 .one .nums>div{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}.one .nums b{color:var(--c)}
 .ol1>b{display:block;margin:0 0 7px;font-size:.92rem;font-weight:800}
+
+/* ════════ 申論題的小練習（drill.js）、申論教室和自己寫（room.js） ════════ */
+.dr .card{margin:0 0 12px}
+.dr .card h3{margin:0 0 6px;font-size:1.12rem;font-weight:900;line-height:1.45}
+.dr .sub h2:focus,.dr-r:focus{outline:none}
+.dr-z>.card{margin:0 0 12px}
+/* 圈線索：一小段一小段都可以點 */
+.dr-q1 p{margin:10px 0 0;line-height:2.150}
+.cl{padding:3px 4px;border-radius:7px;background:var(--soft);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cl[role=button]{cursor:pointer}
+.cl.on{background:var(--hl);font-weight:700}
+.cl:focus-visible{outline-offset:0}
+.cl.hit{background:var(--m-xb)}.cl.miss{background:var(--amber-b);box-shadow:inset 0 0 0 1.500px var(--amber-f)}.cl.g{color:var(--sub)}.cl.z{padding:0;background:none}
+.cl b{font-weight:800}
+.cl i,.cll>li>b{display:inline-block;width:1.650em;height:1.650em;border-radius:50%;background:var(--ok);color:var(--card);font-style:normal;font-size:.8em;font-weight:900;line-height:1.650em;text-align:center}
+.cl i{margin:0 4px 0 1px}.cl.miss i,.cll>li.miss>b{background:var(--amber-f);color:#fff}
+.fb.mid{background:var(--amber-b)}.fb.mid>b:first-child{color:var(--amber)}
+.cll{margin:14px 0 0;padding:0;list-style:none}
+.cll>li{display:flex;gap:10px;margin:0 0 11px;line-height:1.65}.cll>li:last-child{margin:0}
+.cll>li>b{flex:none;margin-top:.25em}.cll>li>span{flex:1;min-width:0}
+.cll em{display:block;font-style:normal;font-weight:800}.cll small{margin-left:7px;color:var(--amber);font-size:.84rem;font-weight:800;white-space:nowrap}
+/* 分分看 */
+.dr-l ul{margin:0!important;padding:0!important;list-style:none}
+.dr-l li{margin:0 0 9px;padding:11px 13px 12px;border-radius:12px;background:var(--soft)}.dr-l li:last-child{margin:0}
+.dr-l li>p:first-child{margin:0 0 8px;font-weight:700;line-height:1.6}
+.dr-l .segc>button{min-width:58px}
+@media (max-width:359px){.dr-l .segc>button{min-width:0;padding:4px 8px}.bar .segc>button{font-size:min(.94rem,4.9vw)}}   /* 最窄的手機配最大的字，四個按鈕也放得下 */
+.card .dr-r{display:flex;gap:9px;margin:10px 0 0;line-height:1.65}
+.dr-r>b{flex:none;align-self:flex-start;margin-top:.1em;padding:0 9px;border-radius:7px;font-size:.88rem;line-height:1.750;color:var(--card)}
+.dr-r>span{flex:1;min-width:0}.dr-r.ok>b{background:var(--ok)}.dr-r.no>b{background:var(--no)}
+/* 填句型：像寫在紙上 */
+.dr-k{display:flex;align-items:baseline;gap:9px;margin:0 0 9px;font-weight:800;line-height:1.5}
+.dr-k>i,.pen-s>i{flex:none;padding:0 9px;border-radius:7px;background:var(--cf);color:#fff;font-style:normal;font-size:.84rem;font-weight:800;line-height:1.750}
+.card .dr-p,.pen-p,.wr-c textarea{margin:0;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;font-size:1.06rem;line-height:2}
+.dr-u{font-weight:900;text-decoration:none}
+u.dr-u{display:inline-block;min-width:3.600em;margin:0 3px;border-bottom:2px solid var(--c);color:var(--c);text-align:center;line-height:1.5}
+.dr-u.y{color:var(--ok)}.dr-u.n{color:var(--no)}
+.dr-b{display:flex;gap:9px;margin:13px 0 0}.dr-b>b{flex:none;color:var(--c);line-height:36px}.dr-b .chips{flex:1;min-width:0}
+.dr-b .tbtn{font-size:.95rem}
+/* 同一段，兩種寫法 */
+.pen{margin-bottom:12px}
+.card .pen-q{margin:0 0 17px;line-height:1.75}.pen-q>b{display:block;font-size:.9rem;color:var(--c)}
+.pen-w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 9px}.pen-w>b{display:flex;align-items:center;gap:8px;font-size:1.08rem;font-weight:900}.pen-w svg{width:38px;height:38px}
+.pen-w>em{margin-left:auto;padding:1px 13px;border-radius:999px;color:var(--card);font-style:normal;font-size:.88rem;font-weight:800}
+.pen-w.no>em{background:var(--no)}.pen-w.ok>em{background:var(--ok)}.pen-w.ok{margin-top:24px}
+.card .pen-p>p{margin:0}.pen-p s{padding-bottom:1px;border-bottom:2.500px solid var(--no);text-decoration:none}.pen-p sup{margin-left:1px;color:var(--no);font:900 .78rem/1 system-ui,sans-serif}
+.pen-r{margin:11px 0 0;padding:0;list-style:none;counter-reset:pen;color:var(--no);font-weight:700}
+.card .pen-r li{position:relative;margin:0 0 5px;padding-left:1.500em;line-height:1.65;counter-increment:pen}.pen-r li::before{content:counter(pen);position:absolute;left:0;font-weight:900}
+.pen-p h4{margin:0 0 5px;font-size:1.06rem;font-weight:900;line-height:1.75}
+.card .pen-p>.pen-s{display:flex;gap:10px;margin:0 0 7px;line-height:1.850}.pen-s>i{align-self:flex-start;margin-top:.24em;font-family:system-ui,"Microsoft JhengHei",sans-serif}.pen-s>span{flex:1;min-width:0}
+/* 分頁上，過了的那一關打勾 */
+.bar .segc>button.y::after{content:"";display:inline-block;width:.34em;height:.62em;margin:0 0 .1em .36em;border:solid;border-width:0 .15em .15em 0;transform:rotate(45deg)}
+.kgc em.ok{color:var(--ok)}.kgc .xp{background:var(--g-blue)}.kgc .xp .stk{width:100%;padding:8px 8px 4px}
+.lkr{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:.28em}
+/* 申論教室 */
+[id^=r-]{scroll-margin-top:14px}
+.rm-6{margin:0;padding:0;list-style:none}
+.rm-6>li{position:relative;margin:0;padding:0 0 13px}.rm-6>li:last-child{padding:0}
+.rm-6>li:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:3px;border-radius:2px;background:var(--line)}
+.rm-6 summary{display:flex;align-items:flex-start;gap:12px;list-style:none;cursor:pointer;line-height:1.55}.rm-6 summary::-webkit-details-marker{display:none}
+.rm-6 summary>i{flex:none;width:37px;height:37px;border-radius:50%;background:var(--cf);color:#fff;font-style:normal;font-size:1.05rem;font-weight:900;line-height:37px;text-align:center}
+.rm-6 summary>span{flex:1;min-width:0}.rm-6 summary b{display:block;font-size:1.08rem;font-weight:900}.rm-6 summary small{display:block;font-size:.93rem;color:var(--sub)}
+.rm-6 summary::after{content:"";flex:none;width:9px;height:9px;margin:9px 4px 0 0;border:solid var(--ink);border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}.rm-6 [open]>summary::after{transform:rotate(225deg);margin-top:14px}
+.rm-6 details>:not(summary){margin-left:49px}.rm-6 .kst{margin-top:9px}
+@media (max-width:359px){.rm-6 details>:not(summary){margin-left:0}.rm-6>li:has([open])::before{display:none}}   /* 最窄的手機：打開的那一步不縮排，字才不會擠成一條 */
+#bone h3{margin:15px 0 11px}
+.rm-b{margin:0;padding:0;list-style:none}
+.card .rm-b li{position:relative;margin:0 0 17px;padding:9px 14px 10px;border:2px solid var(--c);border-radius:13px;background:var(--cb);line-height:1.6;text-align:center}.card .rm-b li:last-child{margin:0}
+.rm-b li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-16px;margin-left:-7px;border:7px solid transparent;border-top:10px solid var(--wire);border-bottom:0}
+.rm-b b{display:block;color:var(--c);font-weight:900}.rm-b span{display:block;font-weight:700}.rm-b small{display:block;font-size:.9rem}
+.rm-t>div{margin:0 0 19px}.rm-t>div:last-child{margin:0}
+.rm-t>div>b{display:inline-block;padding:0 11px;border-radius:8px;background:var(--cf);color:#fff;font-size:.92rem;line-height:1.8}
+.card .rm-m{margin:6px 0 0;font-weight:800;line-height:1.7}
+.pg>.card:first-child{margin-top:12px}
+.rm-l{margin:0!important;padding:0!important;list-style:none}.card.rm-q{margin:14px 0 12px}
+.card .rm-l li{display:flex;align-items:center;gap:11px;margin:0 0 8px;padding:9px 10px 9px 13px;border-radius:12px;background:var(--soft);line-height:1.55}
+.rm-l li>span{flex:1;min-width:0}.rm-l b{display:block;font-weight:800}.rm-l small{display:block;font-size:.88rem;color:var(--sub)}
+.rm-l .tbtn{flex:none;background:var(--card)}
+.rm-f{margin:0}.rm-f>div{margin:0 0 11px;line-height:1.7}.rm-f>div:last-child{margin:0}.rm-f dt{font-weight:900;color:var(--c)}.rm-f dd{margin:0}
+/* 自己寫 */
+.wr-q,.wr-c{margin:0 0 12px}.wr-q>summary{font-weight:900}
+.wr-c h3{margin:0 0 6px;font-size:1.12rem;font-weight:900}
+.wr-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin:0;line-height:1.6}.wr-t>b{font-size:2.100rem;font-weight:900;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--c)}.wr-t>b.over{color:var(--no)}.wr-t>span{flex:1 1 11em}
+.wr-c textarea{display:block;width:100%;min-height:260px;font-size:max(1.06rem,16px);line-height:1.9;resize:vertical;overflow-wrap:anywhere}
+.wr-c textarea:focus{outline:1px solid var(--focus);outline-offset:-1px}
+.wr-c textarea[readonly]{margin-top:10px}
+#wrC{margin-top:8px}#wrC>b{color:var(--ink)}#wrC.over,#wrC.over>b{color:var(--no)}

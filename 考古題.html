@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=14"></script>
-<script src="prefs.js?v=14"></script>
+<script src="lock.js?v=15"></script>
+<script src="prefs.js?v=15"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=14">
-<link rel="stylesheet" href="law.css?v=14">
+<link rel="stylesheet" href="ui.css?v=15">
+<link rel="stylesheet" href="law.css?v=15">
 </head>
 <body data-sj="purple">
 <header><div class="wrap">
@@ -41,29 +41,32 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p>題目和選擇題的答案來自<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考選部考畢試題查詢平臺</a>。詳解、技巧和申論的寫法都是自己寫的，不是官方說法；條文以現行法為準，和考試那一年不一樣的地方會另外寫出來。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=14"></script>
-<script src="terms.js?v=14"></script>
-<script src="cast.js?v=14"></script>
-<script src="figs.js?v=14"></script>
-<script src="blocks.js?v=14"></script>
-<script src="sheet.js?v=14"></script>
-<script src="jy_intro.js?v=14"></script>
-<script src="kg_data.js?v=14"></script>
-<script src="store.js?v=14"></script>
-<script src="review.js?v=14"></script>
-<script src="tts.js?v=14"></script>
-<script src="kg.js?v=14"></script>
-<script src="pwa.js?v=14" defer></script>
+<script src="law_text.js?v=15"></script>
+<script src="terms.js?v=15"></script>
+<script src="cast.js?v=15"></script>
+<script src="figs.js?v=15"></script>
+<script src="blocks.js?v=15"></script>
+<script src="sheet.js?v=15"></script>
+<script src="jy_intro.js?v=15"></script>
+<script src="kg_data.js?v=15"></script>
+<script src="store.js?v=15"></script>
+<script src="review.js?v=15"></script>
+<script src="tts.js?v=15"></script>
+<script src="kg.js?v=15"></script>
+<script src="drill.js?v=15"></script>
+<script src="room.js?v=15"></script>
+<script src="pwa.js?v=15" defer></script>
 <script>
 /* 考古題.html — 四個分頁和一題一題的畫面
    #（沒有）  選擇題：題目表      #essay 申論題　#tips 技巧　#trend 趨勢
-   #115-1301-5  一題            #set-intro-4  題目表，直接打開那一組　　#essay-115-30120-1  一題申論題
+   #115-1301-5  一題            #set-intro-4  題目表，直接打開那一組　　#room  申論教室
+   #essay-115-30120-1  一題申論題：分四關，打開還沒過的那一關；後面加 /clue 拆題 /fill 填句型 /write 自己寫 /ans 詳解
    紀錄：law_kg { 題號: 選了什麼 }，答錯的放進錯題本（review.js，代號 kg:115-1301-5）；law_kgset 上次在做哪一組
-         law_kge { 申論題代號: [自己打分時打勾的項目] } */
+         law_kge { 申論題代號: [自己打分時打勾的項目] }；拆題、填句型、自己寫的紀錄寫在 room.js、drill.js 開頭 */
 (function () {
   'use strict';
-  var B = window.BLK, K = window.CAST, S = window.STORE, R = window.REV, KG = window.KG, D = KG.D, E = B.esc, $ = function (id) { return document.getElementById(id); };
-  var TAB = [['', '選擇題', 'purple'], ['essay', '申論題', 'coral'], ['tips', '技巧', 'blue'], ['trend', '趨勢', 'teal']];
+  var B = window.BLK, K = window.CAST, S = window.STORE, R = window.REV, KG = window.KG, RM = window.ROOM, D = KG.D, E = B.esc, $ = function (id) { return document.getElementById(id); };
+  var TAB = [['', '選擇題', 'purple'], ['essay', '申論題', 'coral'], ['tips', '技巧', 'blue'], ['trend', '趨勢', 'teal']], TINT = { clue: 'amber', fill: 'blue', write: 'coral', ans: 'teal' };
   var DONE = Object.keys(D.i).length, calm = matchMedia('(prefers-reduced-motion:reduce)');
 
   /* ---- 紀錄 ---- */
@@ -80,15 +83,22 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   }
   function todo(s) { return s.q.filter(function (id) { return pick(id) == null; })[0]; }
 
-  /* ---- 頁首和分頁 ---- */
-  function top(h, p, tab, back) {
+  /* ---- 頁首和分頁 ----　one = { id, k }：一題申論題，分頁換成這一題的四關 */
+  function top(h, p, tab, back, one) {
     $('h1').textContent = h; $('lead').textContent = p || '';
     document.title = (h === '考古題' ? '' : h + '｜') + '考古題｜法律學習';
-    $('bar').hidden = tab == null;
+    $('bar').hidden = tab == null && !one; $('bar').setAttribute('aria-label', one ? '這一題的四關' : '考古題的四個分頁');
     $('home').href = tab == null ? '#' + (back || '') : 'index.html'; $('home').textContent = tab == null ? '考古題' : '法律學習';
     if (tab != null) { $('tabs').innerHTML = TAB.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" data-c="' + t[2] + '" class="' + (t[0] === tab ? 'on' : '') + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join(''); window.SEGSHOW($('tabs')); }
-    $('main').dataset.c = document.body.dataset.sj = TAB.filter(function (t) { return t[0] === (tab == null ? back || '' : tab); })[0][2];
+    if (one) { $('tabs').innerHTML = RM.STAGE.map(function (t) { return '<button type="button" data-stage="' + t[0] + '" data-c="' + TINT[t[0]] + '" class="' + (t[0] === one.k ? 'on' : '') + '"' + (t[0] === one.k ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join(''); marks(one.id); window.SEGSHOW($('tabs')); }
+    $('main').dataset.c = document.body.dataset.sj = one ? TINT[one.k] : TAB.filter(function (t) { return t[0] === (tab == null ? back || '' : tab); })[0][2];
     if (window.LAWTINT) window.LAWTINT();
+  }
+
+  /* 過了的那一關打勾 */
+  function marks(id) {
+    var y = RM.passed(id);
+    document.querySelectorAll('#tabs [data-stage]').forEach(function (b) { var ok = y[b.dataset.stage]; b.classList.toggle('y', ok); b.setAttribute('aria-label', b.textContent + (ok ? '，過了' : '')); });
   }
 
   /* ---- 選擇題：題目表 ---- */
@@ -164,7 +174,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
             '<h4>用這一招的題目</h4><div class="chips">' + [t.q].concat(u.filter(function (x) { return x !== t.q; })).slice(0, 5).map(function (id) { return '<a class="tbtn" href="#' + id + '">' + E(D.i[id][0]) + '</a>'; }).join('') + '</div></details>';
         }).join('') + '</div>';
       }).join('') +
-      '<div data-c="coral"><div class="sub"><h2>申論題的寫法</h2><p>寫得出來，還要讓閱卷的人找得到分數。</p></div>' + D.e.map(function (t, i) {
+      '<div data-c="coral"><div class="sub"><h2>申論題的寫法</h2><p>寫得出來，還要讓閱卷的人找得到分數。想從頭學，去<a class="lkr" href="#room">申論教室</a>。</p></div>' + D.e.map(function (t, i) {
         return '<details class="card kgt"><summary><i>' + (i + 1) + '</i><span><b>' + E(t.n) + '</b><small>' + B.rich(t.w) + '</small></span></summary>' + B.eg([t.eg]) + B.eg([t.no], 1) + '</details>';
       }).join('') + '</div></div>';
   }
@@ -204,20 +214,23 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     var own = [], l = Object.keys(D.es);
     Object.keys(window.JY).forEach(function (k) { window.JY[k].ch.forEach(function (c) { var e = c.sec && c.sec.exam.filter(function (b) { return b.t === 'essay'; })[0]; if (e) own.push([k + '-' + c.no, '第 ' + c.no + ' 章　' + c.t]); }); });
     top('考古題', '第二試是申論題：題目、爭點、架構、參考寫法。', 'essay');
-    $('main').innerHTML = '<div class="wrap pg"><div class="hello">' + K.xie({ f: 'stern', p: 'book' }) + '<p class="bal">申論題不用背答案。先找爭點，再把條文、事實、結論一段一段寫清楚。寫完自己打分。</p></div>' +
+    $('main').innerHTML = '<div class="wrap pg"><div class="hello">' + K.xie({ f: 'stern', p: 'book' }) + '<p class="bal">申論題不用背答案。一題分四關：拆題、填句型、自己寫，最後才看詳解。</p></div>' +
+      '<a class="card kgc" href="#room"><span class="pic xp">' + K.xie({ f: 'smug', p: 'book' }) + '</span><span class="tx"><small>第一次寫，從這裡開始</small><b>申論教室</b>六步寫完一題、七種句型、兩種寫法，還有閱卷委員常說的失分原因。</span></a>' +
       '<div class="sub"><h2>考古題</h2><p>律師、司法官第二試考過的。</p></div>' + l.map(function (id) {
-        var e = D.es[id], g = got(id).length, n = g && KG.sum(id, got(id));
-        return '<a class="card kgc" href="#essay-' + id + '"><span class="pic">' + window.FIGS.draw(e.f) + '</span><span class="tx"><small>' + E(e.t) + '</small><b>' + E(e.n) + '</b>' + E(e.d) + '<em>' + e.p + ' 分，建議 ' + e.m + ' 分鐘' + (n ? '。上次自己打 ' + n + ' 分' : '') + '</em></span></a>';
+        var e = D.es[id], y = RM.passed(id), n = RM.STAGE.filter(function (r) { return y[r[0]]; }).length, g = got(id).length;
+        return '<a class="card kgc" href="#essay-' + id + '"><span class="pic">' + window.FIGS.draw(e.f) + '</span><span class="tx"><small>' + E(e.t) + '</small><b>' + E(e.n) + '</b>' + E(e.d) + '<em>' + e.p + ' 分，建議 ' + e.m + ' 分鐘</em>' + (n ? '<em class="ok">' + (n === 4 ? '四關都過了' : '過了 ' + n + ' 關，還有 ' + (4 - n) + ' 關') + (g ? '，自己打 ' + KG.sum(id, got(id)) + ' 分' : '') + '</em>' : '') + '</span></a>';
       }).join('') +
-      '<div class="sub"><h2>暖身題</h2><p>自己出的短題目，在講義每一章的「國考加強」。</p></div><div class="blk card"><ol class="kgl">' + own.map(function (r) { return '<li><a href="講義.html#' + r[0] + '/exam" data-lv="exam"><span>' + E(r[1]) + '</span></a></li>'; }).join('') + '</ol></div>' +
-      '<div class="card kgx"><h3>怎麼寫才拿得到分數？</h3><p>考選部公布的 114 年閱卷委員意見提到：好幾個爭點混在一起寫，看不出要處理哪一個，分數會比較差；一個一個分開，把實務和學說都說清楚，比較容易拿分。</p><div class="chips"><a class="tbtn" href="#tips">六招寫法</a><a class="tbtn" href="https://wwwc.moex.gov.tw/main/news/wfrmNews.aspx?kind=3&amp;menu_id=42&amp;news_id=7714" target="_blank" rel="noopener">考選部公告</a></div></div>' +
+      '<div class="sub"><h2>暖身題</h2><p>自己出的短題目，在講義每一章的「國考加強」。每一章還會練一招。</p></div><div class="blk card"><ol class="kgl">' + own.map(function (r) { return '<li><a href="講義.html#' + r[0] + '/exam" data-lv="exam"><span>' + E(r[1]) + '</span></a></li>'; }).join('') + '</ol></div>' +
       '<p class="told">考選部不公布申論題的標準答案，只在放榜以後公布評分要點，115 年的還沒有出來。這裡的寫法都是自己寫的，給你對照用。申論題會一題一題加。</p></div>';
   }
-  function essay1(id) {
+  function essay1(id, k) {
     var e = D.es[id];
-    top(e.n, e.d, null, 'essay');
-    $('main').innerHTML = '<div class="wrap pg">' + KG.essay(id, got(id)) + '<div class="nx"><a class="go wide" href="#essay">回申論題</a></div></div>';
-    NOW = id;
+    top(e.n, e.d, null, 'essay', { id: id, k: k });
+    $('main').innerHTML = RM.stage(id, k); NOW = id; RM.start(id, k);
+  }
+  function room() {
+    top('申論教室', '一題申論題，從讀題到寫完，一步一步來。', null, 'essay');
+    $('main').innerHTML = RM.html();
   }
   /* 打勾：只更新分數，不重畫整頁 */
   function tick(id) {
@@ -227,15 +240,17 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     s = KG.score(id, l);
     document.querySelector('#e-score .tot b').textContent = s.n; document.querySelector('#e-score .tot em').textContent = KG.say(s.n);
     s.g.forEach(function (g, i) { h[i].textContent = g[0] + '／' + g[1]; });
+    marks(id);
   }
 
   /* ---- 點擊 ---- */
   function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-tab],[data-in],[data-a],[data-redo],[data-once],[data-lucky],[data-sj],[data-tr],[data-clue],[data-jump],[data-ansall],[data-sclear],[data-lv],[data-saybtn],a[href^="考古題.html#"]'), d = t && t.dataset;
+    var t = e.target.closest && e.target.closest('[data-tab],[data-stage],[data-in],[data-a],[data-redo],[data-once],[data-lucky],[data-sj],[data-tr],[data-clue],[data-jump],[data-ansall],[data-sclear],[data-lv],[data-saybtn],a[href^="考古題.html#"]'), d = t && t.dataset;
     if (!t || t === document.body) return;
     if (d.in) return S.set('law_kgset', d.in);
     if ('tab' in d) return go(d.tab);
+    if (d.stage) return go('essay-' + NOW + '/' + d.stage);
     if (d.a) return answer(t);
     if (d.redo) return redo(d.redo, setBy(d.set));
     if ('once' in d) { window.TTS.stop(); S.setIn('law_kg', NOW, undefined); play(NOW); return top0(); }
@@ -254,9 +269,14 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
 
   /* ---- 網址 → 畫面 ---- */
   function route() {
-    var h = decodeURIComponent(location.hash.slice(1)), m, es = /^essay-(.+)$/.exec(h);
-    window.SHEET.shut(); window.TTS.stop(); NOW = null;
-    if (es && D.es[es[1]]) return KG.need([es[1]], function () { if (decodeURIComponent(location.hash.slice(1)) !== h) return; essay1(es[1]); top0(); }, function () { fail(es[1]); });
+    var h = decodeURIComponent(location.hash.slice(1)), m, es = /^essay-([^/]+)(?:\/(clue|fill|write|ans))?$/.exec(h), k;
+    window.SHEET.shut(); window.TTS.stop(); RM.stop(); NOW = null;
+    if (es && D.es[es[1]]) {
+      k = es[2] || RM.next(es[1]);
+      if (!es[2]) { h = 'essay-' + es[1] + '/' + k; history.replaceState(null, '', '#' + h); }   /* 網址寫清楚是哪一關，按上一頁才回得去 */
+      return KG.need([es[1]], function () { if (decodeURIComponent(location.hash.slice(1)) !== h) return; essay1(es[1], k); top0(); }, function () { fail(es[1]); });
+    }
+    if (h === 'room') { k = function () { if (location.hash.slice(1) !== h) return; room(); top0(); }; return KG.need(['115-30120-1'], k, k); }   /* 「兩種寫法」用小狗案的；沒載到就少那一段 */
     if (D.i[h]) return KG.need(setOf(h).q, function () { if (decodeURIComponent(location.hash.slice(1)) !== h) return; play(h); top0(); }, function () { fail(h); });
     if (h === 'tips' || h === 'trend' || h === 'essay') { ({ tips: tips, trend: trend, essay: essays })[h](); return top0(); }
     m = /^set-(.+)$/.exec(h); home(m && m[1]); top0();
@@ -267,6 +287,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     $('main').innerHTML = '<div class="wrap pg"><div class="hello">' + K.xie({ f: 'cold', p: 'cold' }) + '<p class="bal">這一題還沒存到這台裝置裡。連上網路，再試一次。</p></div><button type="button" class="go wide" onclick="location.reload()">再試一次</button></div>';
   }
   addEventListener('hashchange', route);
+  window.DRILL.on = function (id) { if (D.es[id]) marks(id); };
   route();
 })();
 </script>

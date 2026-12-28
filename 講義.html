@@ -19,13 +19,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=14"></script>
-<script src="prefs.js?v=14"></script>
+<script src="lock.js?v=15"></script>
+<script src="prefs.js?v=15"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=14">
-<link rel="stylesheet" href="law.css?v=14">
+<link rel="stylesheet" href="ui.css?v=15">
+<link rel="stylesheet" href="law.css?v=15">
 </head>
 <body data-sj="amber">
 <header class="pk"><div class="wrap">
@@ -39,18 +39,19 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p>條文都是台灣現行的法律，引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>，修正日期和查證日期寫在每張條文卡下面。案例、白話、圖和題目都是自己寫、自己畫的，人物和情節是虛構的。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=14"></script>
-<script src="terms.js?v=14"></script>
-<script src="cast.js?v=14"></script>
-<script src="figs.js?v=14"></script>
-<script src="blocks.js?v=14"></script>
-<script src="sheet.js?v=14"></script>
-<script src="jy_intro.js?v=14"></script>
-<script src="kg_data.js?v=14"></script>
-<script src="store.js?v=14"></script>
-<script src="review.js?v=14"></script>
-<script src="tts.js?v=14"></script>
-<script src="pwa.js?v=14" defer></script>
+<script src="law_text.js?v=15"></script>
+<script src="terms.js?v=15"></script>
+<script src="cast.js?v=15"></script>
+<script src="figs.js?v=15"></script>
+<script src="blocks.js?v=15"></script>
+<script src="sheet.js?v=15"></script>
+<script src="jy_intro.js?v=15"></script>
+<script src="kg_data.js?v=15"></script>
+<script src="store.js?v=15"></script>
+<script src="drill.js?v=15"></script>
+<script src="review.js?v=15"></script>
+<script src="tts.js?v=15"></script>
+<script src="pwa.js?v=15" defer></script>
 <script>
 /* 講義.html — 目錄（沒有 #）、章節（#intro-1，或 #intro-1/way 直接到某一段）、考前一頁（#one，或 #one/3 直接到第 3 章）
    紀錄的格式寫在 store.js；區塊的畫法在 blocks.js；小視窗在 sheet.js；答錯的題目放進錯題本（review.js）。 */
@@ -74,7 +75,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   function body(x, k, c) { return k === 'idea' ? B.lessons(blocks(x, k, c), c) : blocks(x, k, c).map(function (b) { return B.render(b, c); }).join(''); }
   function minutes(x, lv, md) {
     var c = ctx(x, lv, md), d = document.createElement('div');
-    c.st = { guess: null, quiz: {}, stamp: null }; c.read = [];   /* 用沒作答的樣子算，數字才不會變來變去 */
+    c.st = { guess: null, quiz: {}, stamp: null }; c.read = []; c.blank = 1;   /* 用沒作答的樣子算，數字才不會變來變去 */
     d.innerHTML = secs(x, c).map(function (s) { return body(x, s.k, c); }).join('');
     if (c.quick) d.querySelectorAll('.les-m').forEach(function (e) { e.remove(); });   /* 快速：「講細一點」收著，不算 */
     return mins(d);

@@ -40,7 +40,7 @@
       if (!n && (!DEF || at && OTHER.indexOf(h.charAt(at - 1)) >= 0)) return m;   /* 前面是「某某法」：那是沒收錄的法律，不要連錯 */
       var id = (n ? LAWKEY[n] : DEF) + '-' + a + (b ? '-' + b : '');
       return TEXT[id] && (n || id !== SELF) ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + (m.length > 9 ? m.replace(/^([^第]+)第/, '$1<wbr>第') : m) + '</a>' : m;   /* 名稱長的：窄手機可以在「第 n 條」前面換行 */
-    });
+    }).replace(/(<a class="lkl nb"[^>]*>[^<]*(?:<wbr>[^<]*)?<\/a>)([」』）》，。、：；？！]+)/g, '<span class="nw">$1$2</span>');   /* 後面的標點跟著走，不要自己跑到下一行 */
   }
   function rich(s) {
     s = links(esc(s));
@@ -179,7 +179,7 @@
       return '<div class="blk card">' + H(b) + '<table class="cmp"><thead><tr>' + b.c.map(function (x, i) { return '<th scope="col" class="k-' + b.cc[i] + '">' + rich(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         b.r.map(function (r) {
           return '<tr class="lab"><th colspan="' + n + '" data-say="' + esc(plain(r[0])) + '。' + r[1].map(function (t, i) { return esc(plain(b.c[i]) + '：' + plain(t)); }).join('。') + '">' + rich(r[0]) + '</th></tr>' +
-            '<tr>' + r[1].map(function (t, i) { return '<td class="k-' + b.cc[i] + '">' + rich(t).replace(/<\/a>、(?=<a class="lkl)/g, '</a><br>') + '</td>'; }).join('') + '</tr>';
+            '<tr>' + r[1].map(function (t, i) { return '<td class="k-' + b.cc[i] + '">' + rich(t).replace(/<span class="nw">(<a class="lkl(?:(?!<\/a>).)*<\/a>)、<\/span>(?=<(?:span class="nw"><)?a class="lkl)/g, '$1<br>').replace(/<\/a>、(?=<(?:span class="nw"><)?a class="lkl)/g, '</a><br>') + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table>' + (b.note ? '<ul class="nt">' + b.note.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
     },
     egs: function (b) { return '<div class="blk card">' + H(b) + eg(b.eg) + eg(b.no, 1) + '</div>'; },
@@ -244,6 +244,7 @@
     /* 講義小節。k 一句話重點、x 講解、ul 條列、me 套回案例（who 是誰）、eg 例、mn 口訣 [口訣, 拆解]、laws 條文
        再講細一點：more 講解、mul 條列、no 反例、ask 想一想 [問, 答]
        國考：up 考試重點、uul 條列、w 申論句型、kg 考過的題目 */
+    drill: function (b, c) { return window.DRILL ? window.DRILL.block(b, c) : ''; },   /* 申論練一招：格式和畫法在 drill.js */
     les: function (b, c) { return lesA(b, c) + lesB(b, c); }
   };
 
