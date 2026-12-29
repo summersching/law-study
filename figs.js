@@ -8,7 +8,7 @@
      法學入門第 5 章：cover5 封面、c5a～c5f 六格漫畫、relation5 三條線、three 三扇門、family 公法社會法私法、oneact 幾個動作、essay5 申論題的圖
      法學入門第 6 章：cover6 封面、c6a～c6f 六格漫畫、relation6 各拿一本法律、rounds 三回合、nest 一圈一圈、onecrime 三種競合、essay6 申論題的圖
      法學入門第 7 章：cover7 封面、c7a～c7f 六格漫畫、relation7 一塊牌子四個問題、rings 三個圈、who7 誰說了算、essay7 申論題的圖
-     申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；drone115 115 年刑訴「無人機案」三個問題的時間；tdog、tdrone 列表上的小圖
+     申論題（考古題頁）：dog115 115 年刑法「小狗案」四個人做的事和 A 的狀況；drone115 115 年刑訴「無人機案」三個問題的時間；vote114、bag114 114 年「選戰影片案」「名牌包案」；shop112、boss112 112 年「深夜超商案」「董事長案」；tdog、tdrone、tvote、tbag、tshop、tclock 列表上的小圖
      目錄小圖：t2～t11（還沒寫的章）
    漫畫格寬 360（半格 180）、圖解寬 340，手機上約等於實際大小。
    漫畫格的顏色固定（像印好的漫畫）；圖解的底色和文字用 CSS 變數，跟著主題變。 */
@@ -741,8 +741,85 @@
         put(ink(P('M-26 -36H16L28 -24V36H-26Z', '#fff') + P('M16 -36V-24H28', '#dfe8fb') + P('M-16 -14H16M-16 -3H18M-16 8H8', '', 'stroke="#8d86a6" ' + sw(3)) + P('M-16 25H16', '', 'stroke="#e5392d" stroke-dasharray="4 4" ' + sw(2.6))) + '<text x="-5" y="-21" text-anchor="middle" font-size="11" font-weight="900" fill="' + INK + '">鑑定書</text>', 52, 404, .98, -4) +
         ox(106, 372, '✕') + T(124, 377, '醫師 C 沒有具名', { a: 'start', b: 800, z: 13.5 }) + ox(106, 402, '✕') + T(124, 407, '醫師 C 沒有具結', { a: 'start', b: 800, z: 13.5 }) + ox(106, 432, '？') + T(124, 437, 'A 聽不太懂，還是說同意', { a: 'start', b: 800, z: 13.5 }));
     },
-    tdrone: function () { return tile(P('M44 40 34 58M58 42 62 58', '', 'stroke="#e5392d" stroke-width="2.600" stroke-dasharray="4 5"') + drone(50, 26, 1.02) + K.scooter(52, 66, .5) + K.burst(98, 50, 18, 10, 9, '#ffe45c', 8) + boom('!', 98, 58, 19, '#e5392d', 0, 5)); },
-    tdog: function () { return tile(K.flame(94, 46, .95) + K.pup(42, 48, .92)); },
+    /* 114 年第一題：照時間排，每一件事是誰做的 */
+    vote114: function () {
+      function hot(s) { return '<tspan font-weight="800" style="fill:var(--coral)">' + s + '</tspan>'; }
+      var box = ink(P('M-25 -4H25V26H-25Z', '#8fc4ff') + P('M-30 -12H30V-2H-30Z', '#4f9dff') + P('M-12 -34H12V-9H-12Z', '#fff')) + P('M-6 -24 -1 -18 7 -29', '', 'stroke="#e5392d" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"') + P('M-17 -7H17', '', sw(3.4)),
+        pc = ink(P('M-28 -24H28V12H-28Z', '#3a3347') + P('M-23 -19H23V7H-23Z', '#8fd0ff', sw(2)) + P('M-7 12H7L10 22H-10Z', '#cfcadd', sw(2.4)) + P('M-16 22H16', '', sw(4))) + P('M-6 -13 9 -6 -6 1Z', '#fff'),
+        tree = ink(P('M-5 4H5V28H-5Z', '#a86f45') + C(-11, -2, 13, '#58b45a') + C(11, -2, 13, '#58b45a') + C(0, -14, 15, '#6cc76a')) + grass(-24, 29) + grass(15, 29),
+        doc = ink(P('M-19 -27H12L21 -18V27H-19Z', '#fff') + P('M12 -27V-18H21', '#dfe8fb', sw(2.4)) + P('M-11 -10H11M-11 0H13M-11 10H4', '', 'stroke="#8d86a6" ' + sw(3))) + '<circle cx="12" cy="17" r="9" fill="none" stroke="#e5392d" stroke-width="3"/>' + P('M19 24 26 31', '', 'stroke="#e5392d" stroke-width="4" stroke-linecap="round"'),
+        ph = ink('<rect x="-14" y="-25" width="28" height="50" rx="6" fill="#3a3347"/>') + R(-10, -19, 20, 36, '#cdeffc', 'rx="2"') + C(0, -1, 6, '#e5392d', NO),
+        L = [['競選期間', 'purple', ['甲'], '答應 A：當選後推薦兒子上班', '對員工乙說：「我支持你的想法！」', box],
+          ['當天夜裡', 'blue', ['乙'], '錄下丙的車，傳給甲', '錄到聲音和晃動，沒有拍到人', ph],
+          ['接著', 'coral', ['丙', '丁'], '丙開車追乙，丁一直催', '撞昏路人 B，兩個人都離開', car(0, 2, .56, '#ffd43b')],
+          ['半小時後', 'coral', ['丙'], hot('一個人') + '回來，把 B 掩埋', hot('以為') + ' B 死了。B 這時候才真的死亡', tree],
+          ['隔天', 'purple', ['甲'], '用電腦合成影片', '打算選前散布，' + hot('還沒') + '散布', pc],
+          ['兩天後', 'teal', [], '法醫查出 B 的死因', '是掩埋，不是撞擊', doc]];
+      return fig(492, '<path d="M26 30V470" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" style="stroke:var(--sub)"/>' + L.map(function (r, i) {
+        var y = 41 + i * 82, x = r[2].length === 2 ? 82 : r[2].length ? 50 : 16;
+        return '<rect x="3" y="' + (y - 38) + '" width="334" height="75" rx="13" style="fill:var(--' + r[1] + '-b)"/>' + r[2].map(function (n, k) { return pawn(26 + k * 32, y + 8, n === '丁' ? 'amber' : r[1], n); }).join('') +
+          T(x, y - 18, r[0], { a: 'start', b: 800, z: 12, c: r[1] }) + T(x, y + 3, r[3], { a: 'start', b: 800, z: 13.5 }) + T(x, y + 24, r[4], { a: 'start', z: 12 }) + put(r[5], 304, y - 1, .9);
+      }).join(''));
+    },
+    /* 114 年第二題：兩件案子，同一條時間線；粗線是緩起訴期間 */
+    bag114: function () {
+      function bag(x, y, s) { return put(ink(P('M-11 -8C-11 -24 11 -24 11 -8', '', sw(5)) + P('M-17 -9H17L22 18H-22Z', '#ff9eb5') + P('M-18.500 0C-9 6 9 6 18.500 0', '', sw(2.4)) + C(0, 4, 3.4, '#ffd43b', sw(2))), x, y, s); }
+      function watch(x, y, s) { return put(ink(P('M-7 -24H7V24H-7Z', '#b9783c') + C(0, 0, 14, '#ffd43b') + C(0, 0, 9, '#fff', sw(2)) + P('M0 -5V0L4 3', '', sw(2.4)) + P('M14 -2h4v4h-4Z', '#ffd43b', sw(2))), x, y, s); }
+      function card(x, y, c, a, b, on) { return '<rect x="' + x + '" y="' + (y - 23) + '" width="110" height="46" rx="11" stroke-width="' + (on ? 3 : 2) + '" style="fill:var(--' + c + '-b);stroke:var(--' + c + ')"/>' + T(x + 55, y - 3, a, { b: 800, z: 13, c: on ? c : 'ink' }) + T(x + 55, y + 14, b, { z: 11.5 }); }
+      function day(y, t, on) { var w = t.length > 9 ? 100 : 78; return '<rect x="' + (170 - w / 2) + '" y="' + (y - 13) + '" width="' + w + '" height="26" rx="13" stroke-width="2.200" style="fill:var(--card);stroke:var(--' + (on ? 'coral' : 'sub') + ')"/>' + T(170, y + 4.5, t, { b: 800, z: 12, c: on ? 'coral' : 'ink' }); }
+      var l = 3, r = 227;
+      return fig(486, bag(24, 28, .92) + T(50, 25, '案件 1', { a: 'start', b: 900, z: 14.5, c: 'blue' }) + T(50, 42, '偷名牌包', { a: 'start', b: 800, z: 12.5 }) + watch(250, 28, .92) + T(276, 25, '案件 2', { a: 'start', b: 900, z: 14.5, c: 'purple' }) + T(276, 42, '搶名錶', { a: 'start', b: 800, z: 12.5 }) +
+        '<path d="M170 86V428" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" style="stroke:var(--sub)"/><path d="M170 140V428" fill="none" stroke-width="13" stroke-linecap="round" style="stroke:var(--teal);opacity:.55"/>' +
+        card(l, 86, 'blue', '先扣押', '再叫醒、逮捕甲') + day(86, '113 年 3 月') + card(l, 142, 'blue', '緩起訴開始', '甲要接受治療') + day(142, '4 月 8 日') +
+        day(198, '5 月') + card(r, 198, 'purple', '搶名錶', '很便宜賣給丁') + card(l, 256, 'blue', '撤銷緩起訴', '因為又犯了案件 2') + day(256, '6 月') + card(r, 256, 'purple', '被起訴', '沒有聲請沒收') +
+        day(314, '114 年 2 月 4 日', 1) + card(r, 314, 'coral', '無罪確定', '監護 5 年、沒收錶', 1) + card(l, 371, 'coral', '起訴案件 1', '還沒有期滿！', 1) + day(371, '2 月 21 日', 1) + card(l, 428, 'blue', '本來的期滿日', '緩起訴到這一天') + day(428, '4 月 7 日') +
+        '<path d="M92 468H124" fill="none" stroke-width="13" stroke-linecap="round" style="stroke:var(--teal);opacity:.55"/>' + T(140, 473, '緩起訴期間：1 年', { a: 'start', b: 800, z: 12.5, c: 'teal' }));
+    },
+    tvote: function () { return tile(put(ink(P('M-30 -2H30V30H-30Z', '#8fc4ff') + P('M-35 -12H35V0H-35Z', '#4f9dff') + P('M-15 -40H15V-8H-15Z', '#fff')) + P('M-8 -27 -2 -20 9 -33', '', 'stroke="#e5392d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"') + P('M-20 -6H20', '', sw(3.6)), 42, 48, .98) + car(92, 58, .44, '#ffd43b')); },
+    tbag: function () { return tile(put(ink(P('M-13 -8C-13 -28 13 -28 13 -8', '', sw(5.4)) + P('M-21 -10H21L27 24H-27Z', '#ff9eb5') + P('M-22.500 2C-10 9 10 9 22.500 2', '', sw(2.6)) + C(0, 7, 4, '#ffd43b', sw(2.2))), 42, 48, 1.02) + put(ink(P('M-8 -27H8V27H-8Z', '#b9783c') + C(0, 0, 16, '#ffd43b') + C(0, 0, 10.500, '#fff', sw(2.2)) + P('M0 -6V0L5 3', '', sw(2.6))), 93, 45, 1)); },
+    /* 112 年第一題：照時間排，每一件事是誰做的（中性的畫法：只畫告示、門、收銀機、盾牌、麥克風、筆錄） */
+    shop112: function () {
+      function hot(s) { return '<tspan font-weight="800" style="fill:var(--coral)">' + s + '</tspan>'; }
+      var WHO = { '甲': 'coral', '乙': 'blue', '丙': 'teal', '丁': 'purple' },
+        sign = ink(P('M-24 -27H24V27H-24Z', '#fff') + P('M-24 -27H24V-11H-24Z', '#ff6f5e')) + '<text x="0" y="-15" text-anchor="middle" font-size="11.500" font-weight="900" fill="#fff">10 點後</text><text x="0" y="8" text-anchor="middle" font-size="17" font-weight="900" fill="' + INK + '">1000</text><text x="0" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="' + INK + '">元以下</text>',
+        door = ink(P('M-26 -28H6V28H-26Z', '#8fd0ff') + P('M-20 -21H0V-2H-20Z', '#dff2ff', sw(2.2)) + C(0, 7, 2.6, '#ffd43b', sw(1.8))) + P('M-6 12H25M16 3 25 12 16 21', '', 'stroke="#e5392d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"'),
+        till = ink(P('M-5 -29H17V-14H-5Z', '#3a3347') + P('M-19 -15H19L24 4H-24Z', '#8fc4ff') + P('M-27 4H27V26H-27Z', '#4f9dff')) + P('M-12 -9H-6M-1 -9H5M10 -9H16M-14 -2H-7M-1 -2H6M12 -2H18', '', 'stroke="#fff" ' + sw(3.4)) + ink(P('M-9 15H9', '', sw(4))) + '<text x="6" y="-17.500" text-anchor="middle" font-size="10" font-weight="900" fill="#7CFFB2">$0</text>',
+        shield = ink(P('M0 -29 25 -20V1C25 16 13 25 0 30C-13 25 -25 16 -25 1V-20Z', '#4fc3a1')) + P('M-11 1 -3 10 12 -9', '', 'stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"'),
+        mic = '<g transform="translate(-4 0) rotate(24)">' + ink(P('M-6 -4H6L4 30H-4Z', '#5b5570') + C(0, -14, 14, '#cfcadd') + P('M-14 -6H14V1H-14Z', '#ff6f5e', sw(2.4))) + P('M-9 -21 8 -21M-12 -14H12', '', sw(1.8)) + '</g>' + P('M15 -26q7 5 8 12M20 -32q9 6 11 16', '', 'stroke="#e5392d" stroke-width="3" stroke-linecap="round"'),
+        rec = ink(P('M-20 -28H12L21 -19V28H-20Z', '#fff') + P('M12 -28V-19H21', '#dfe8fb', sw(2.4))) + P('M-12 -14H6M-12 -5H12M-12 18H10', '', 'stroke="#8d86a6" ' + sw(3)) + P('M-12 7H12', '', 'stroke="#e5392d" stroke-width="4" stroke-dasharray="5 4"'),
+        L = [['深夜，超商門口', 'amber', ['甲', '乙'], '各帶一把金屬玩具槍', '看到告示：現金很少', sign],
+          ['接著', 'blue', ['乙'], '「我不做了」', '告訴甲，然後離開', door],
+          ['店裡', 'coral', ['甲'], hot('獨自') + '進去，叫店員丙交錢', '錢' + hot('還沒') + '拿到，又強制猥褻丙', till],
+          ['當下', 'teal', ['丙'], '用棒球棍反擊', '甲昏倒，送醫，沒有大礙', shield],
+          ['不久以後', 'purple', ['丁'], '只聽路人說，就連線報導', hot('沒有查證') + '，還配上字幕', mic],
+          ['看到新聞以後', 'teal', ['丙'], '到警察局說明經過', '有一段是' + hot('假的') + '，比真的更嚴重', rec]];
+      return fig(492, '<path d="M26 30V470" fill="none" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" style="stroke:var(--sub)"/>' + L.map(function (r, i) {
+        var y = 41 + i * 82, x = r[2].length === 2 ? 82 : 50;
+        return '<rect x="3" y="' + (y - 38) + '" width="334" height="75" rx="13" style="fill:var(--' + r[1] + '-b)"/>' + r[2].map(function (n, k) { return pawn(26 + k * 32, y + 8, WHO[n], n); }).join('') +
+          T(x, y - 18, r[0], { a: 'start', b: 800, z: 12, c: r[1] }) + T(x, y + 3, r[3], { a: 'start', b: 800, z: 13.5 }) + T(x, y + 24, r[4], { a: 'start', z: 12 }) + put(r[5], 304, y - 1, .9);
+      }).join(''));
+    },
+    /* 112 年第二題：同一個終點，三個起點；長條超過 24 小時的部分塗紅 */
+    boss112: function () {
+      var H = 9.7, Y0 = 64, yy = function (h) { return Y0 + h * H; }, end = yy(32);
+      function ev(h, t, s, hot, two) { var y = yy(h); return C(24, y, 6.5, hot ? '#e5392d' : '#fff', 'style="stroke:var(--ink)" stroke-width="2.400"') + T(38, y + (two ? -3 : 4.5), t, { a: 'start', b: 800, z: 12.5, c: hot ? 'coral' : 'ink' }) + T(two ? 38 : 38 + two0(t), y + (two ? 13 : 4.5), s, { a: 'start', z: 12, b: hot ? 800 : 0, c: hot ? 'coral' : 'ink' }); }
+      function two0(t) { return t.replace(/[^\d]/g, '').length * 7.2 + t.replace(/[\d ]/g, '').length * 12.5 + 13; }
+      function bar(x, h, name) {
+        var y = yy(h), len = 32 - h, ok = len <= 24, cut = yy(h + 24);
+        return '<rect x="' + (x - 14) + '" y="' + y + '" width="28" height="' + (end - y) + '" rx="8" stroke-width="2.200" style="fill:var(--teal-b);stroke:var(--' + (ok ? 'teal' : 'coral') + ')"/>' +
+          (ok ? '' : '<path d="M' + (x - 13) + ' ' + cut + 'H' + (x + 13) + 'V' + (end - 8) + 'q0 7-7 7H' + (x - 6) + 'q-7 0-7-7Z" style="fill:var(--coral-f)"/><path d="M' + (x - 18) + ' ' + cut + 'H' + (x + 18) + '" stroke-width="2.400" stroke-dasharray="4 3" style="stroke:var(--coral)"/>' + T(x, cut - 6, '24', { b: 800, z: 11.5, c: 'coral' })) +
+          T(x, y - 8, name, { b: 800, z: 12, c: ok ? 'teal' : 'coral' }) + T(x, end + 19, len, { b: 900, z: 17, c: ok ? 'teal' : 'coral' }) + T(x, end + 34, '小時', { z: 11.5 }) + T(x, end + 53, ok ? '沒超過' : '超過', { b: 800, z: 12.5, c: ok ? 'teal' : 'coral' });
+      }
+      return fig(442, '<rect x="3" y="' + (Y0 - 17) + '" width="200" height="' + (16 * H + 17) + '" rx="12" style="fill:var(--blue-b)"/><rect x="3" y="' + (yy(16) + 3) + '" width="200" height="' + (16 * H + 14) + '" rx="12" style="fill:var(--purple-b)"/>' +
+        T(8, 20, '發生了什麼', { a: 'start', b: 900, z: 13.5 }) + T(195, yy(6.4), '5 月 27 日', { a: 'end', b: 800, z: 12, c: 'blue' }) + T(277, 20, '從哪裡開始算？', { b: 900, z: 13.5 }) + T(195, yy(21), '5 月 28 日', { a: 'end', b: 800, z: 12, c: 'purple' }) +
+        '<path d="M24 ' + Y0 + 'V' + end + '" fill="none" stroke-width="3" style="stroke:var(--sub)"/>' +
+        ev(0, '8 點', '搜索，不准離開') + ev(2, '10 點', '搜索完，同意跟去') + ev(11, '19 點', '同意去地檢署') + ev(17, '凌晨 1 點，想回家', '檢察官宣布逮捕', 1, 1) + ev(24, '8 點', '休息後繼續問') + ev(32, '16 點', '聲請羈押', 1) +
+        bar(229, 0, '搜索') + bar(272, 2, '同意') + bar(315, 17, '逮捕'));
+    },
+    tshop: function () { return tile(ink(P('M20 30H100V79H20Z', '#fff') + P('M28 47H56V69H28Z', '#8fd0ff', sw(2.6)) + P('M66 45H90V79H66Z', '#8fc4ff')) + C(70, 63, 2.4, '#ffd43b', sw(1.6)) + ink(P('M14 20H106L110 38H10Z', '#ff6f5e') + P('M28 20 25 38H41L42 20ZM56 20 56 38H72L70 20ZM84 20 88 38H103L98 20Z', '#fff', sw(2))) + '<text x="42" y="64" text-anchor="middle" font-size="17" font-weight="900" fill="' + INK + '">24</text>' + P('M103 4a10 10 0 1 0 9 14a8 8 0 0 1-9-14Z', '#ffd43b', sw(2.4))); },
+    tclock: function () { return tile(ink(C(44, 46, 31, '#fff')) + '<path d="M44 46V19A27 27 0 1 1 20.600 59.500Z" fill="#ff9f94"/>' + ink(P('M44 22V27M44 65V70M20 46H25M63 46H68', '', sw(3.4)) + P('M44 46V29M44 46 57 53', '', sw(4.4))) + C(44, 46, 3.6, INK, NO) + boom('24', 97, 57, 28, '#e5392d', 0, 6)); },
+    tdrone: function () { return tile(P('M44 38 34 53M58 40 62 53', '', 'stroke="#e5392d" stroke-width="2.600" stroke-dasharray="4 5"') + drone(50, 24, 1.02) + K.scooter(52, 59, .48) + K.burst(98, 50, 18, 10, 9, '#ffe45c', 8) + boom('!', 98, 58, 19, '#e5392d', 0, 5)); },
+    tdog: function () { return tile(K.flame(94, 45, .95) + K.pup(42, 46, .88)); },
 
     /* ──────── 目錄小圖（2～11 章） ──────── */
     t2: function () { return tile(ink(P('M-6 24H52C62 24 68 30 68 40V50H50V42H-6Z', '#c9d6f2') + P('M30 24V12M18 12H42', '', sw(7)) + P('M46 50h26v7H46Z', '#8fa6d8')) + boom('§', 59, 80, 26, '#ff6f5e', 0, 6)); },

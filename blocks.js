@@ -32,7 +32,7 @@
     return s.replace(/\*\*/g, '');
   }
   var DE = /的(?=[^，。、：；？！「」<&]{2})/g;
-  function soft(s) { return esc(s).replace(DE, '的<wbr>').replace(/(?!^)(怎麼辦|從哪|與|法律用語)/g, '<wbr>$1'); }
+  function soft(s) { return esc(s).replace(DE, '的<wbr>').replace(/(?!^)(怎麼辦|從哪|與|法律用語)/g, '<wbr>$1').replace(/第 ?\d+ ?(?:條(?:之 ?\d+)?|項|款)/g, '<span class="nw">$&</span>'); }   /* 「第 319 條之 4」不要從中間換行 */
   /* 小節的標題：窄手機在詞的前面換行，不要把「？」單獨擠到下一行 */
   function hsoft(s) { return soft(plain(s)).replace(/(?!^)(怎麼(?!辦)|為什麼|什麼時候|差在|要聽|照什麼|結果|一定要|不一樣|也算|誰比較|會不會|才)/g, '<wbr>$1'); }
   function links(h) {

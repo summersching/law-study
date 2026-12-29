@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=15"></script>
-<script src="prefs.js?v=15"></script>
+<script src="lock.js?v=16"></script>
+<script src="prefs.js?v=16"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=15">
-<link rel="stylesheet" href="law.css?v=15">
+<link rel="stylesheet" href="ui.css?v=16">
+<link rel="stylesheet" href="law.css?v=16">
 </head>
 <body data-sj="purple">
 <header><div class="wrap">
@@ -41,21 +41,21 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p>題目和選擇題的答案來自<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考選部考畢試題查詢平臺</a>。詳解、技巧和申論的寫法都是自己寫的，不是官方說法；條文以現行法為準，和考試那一年不一樣的地方會另外寫出來。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=15"></script>
-<script src="terms.js?v=15"></script>
-<script src="cast.js?v=15"></script>
-<script src="figs.js?v=15"></script>
-<script src="blocks.js?v=15"></script>
-<script src="sheet.js?v=15"></script>
-<script src="jy_intro.js?v=15"></script>
-<script src="kg_data.js?v=15"></script>
-<script src="store.js?v=15"></script>
-<script src="review.js?v=15"></script>
-<script src="tts.js?v=15"></script>
-<script src="kg.js?v=15"></script>
-<script src="drill.js?v=15"></script>
-<script src="room.js?v=15"></script>
-<script src="pwa.js?v=15" defer></script>
+<script src="law_text.js?v=16"></script>
+<script src="terms.js?v=16"></script>
+<script src="cast.js?v=16"></script>
+<script src="figs.js?v=16"></script>
+<script src="blocks.js?v=16"></script>
+<script src="sheet.js?v=16"></script>
+<script src="jy_intro.js?v=16"></script>
+<script src="kg_data.js?v=16"></script>
+<script src="store.js?v=16"></script>
+<script src="review.js?v=16"></script>
+<script src="tts.js?v=16"></script>
+<script src="kg.js?v=16"></script>
+<script src="drill.js?v=16"></script>
+<script src="room.js?v=16"></script>
+<script src="pwa.js?v=16" defer></script>
 <script>
 /* 考古題.html — 四個分頁和一題一題的畫面
    #（沒有）  選擇題：題目表      #essay 申論題　#tips 技巧　#trend 趨勢
@@ -142,7 +142,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     top(title(s));
     $('main').innerHTML = '<div class="wrap pg"><div class="prg"><b>' + (i + 1) + '／' + s.q.length + '</b><span class="tk" role="progressbar" aria-label="第幾題" aria-valuemin="0" aria-valuemax="' + s.q.length + '" aria-valuenow="' + (i + 1) + '"><i style="width:' + ((i + 1) / s.q.length * 100).toFixed(1) + '%"></i></span><a class="tbtn" href="#' + (s.id ? 'set-' + s.id : '') + '">題目表</a></div>' +
       KG.card(id, a, { fresh: fresh, note: a == null ? '' : rev(o, id) }) + (a == null ? '' : KG.more(id)) +
-      (a != null && !next && t.all > 1 ? '<div class="done card">' + K.xie(t.ok === t.all ? { f: 'happy', p: 'stamp' } : { f: 'happy', p: 'sit' }) + '<div class="tx"><b>' + (t.did === t.all ? '這一組做完了，答對 ' + t.ok + '／' + t.all + ' 題' : '還有 ' + (t.all - t.did) + ' 題沒做') + '</b>' + (t.did < t.all ? '剛才跳過的，回頭做一做。' : t.ok === t.all ? '全部答對！' : '答錯的再做一次，印象最深。') + '<div class="act">' +
+      (a != null && !next && t.all > 1 ? '<div class="done card">' + K.xie(t.ok === t.all ? { f: 'happy', p: 'stamp' } : { f: 'happy', p: 'sit' }) + '<div class="tx"><b>' + (t.did === t.all ? '這一組做完了，答對 <span class="nw">' + t.ok + '／' + t.all + ' 題</span>' : '還有 ' + (t.all - t.did) + ' 題沒做') + '</b>' + (t.did < t.all ? '剛才跳過的，回頭做一做。' : t.ok === t.all ? '全部答對！' : '答錯的再做一次，印象最深。') + '<div class="act">' +
         (t.did < t.all ? '<a class="gobtn" href="#' + todo(s) + '">做還沒做的</a>' : t.ok < t.all ? '<button type="button" class="gobtn" data-redo="bad" data-set="' + s.id + '">只重做答錯的</button>' : '') + '</div></div></div>' : '') +
       '<div class="nx">' + (a != null ? (next ? '<a class="go wide" href="#' + next + '">下一題</a>' : '<a class="go wide" href="#' + (s.id ? 'set-' + s.id : '') + '">回題目表</a>') : '') +
       '<p class="again">' + (prev ? '<a class="tbtn" href="#' + prev + '">上一題</a>' : '') + (a == null && next ? '<a class="tbtn" href="#' + next + '">先跳過</a>' : '') + (a != null ? '<button type="button" class="tbtn" data-once>這一題再做一次</button>' : '') + '</p></div></div>';

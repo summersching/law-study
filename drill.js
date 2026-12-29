@@ -155,7 +155,7 @@
   }
   function block(b, c) {
     return '<div class="blk dr-z" id="s-drill"><div class="card"><span class="pill">申論練一招</span><h3 data-say>' + B.hsoft(b.h) + '</h3><p data-say>' + B.rich(b.x) + '</p>' + B.eg(b.eg) + B.eg(b.no, 1) + '</div>' +
-      html(c.id, b, ALL, { blank: c.blank, end: function (ok, all) { return '<div class="fb ' + (ok === all ? 'ok"><b>全部答對，這一招會了！' : 'mid"><b>練完了，答對 ' + ok + '／' + all + '。') + '</b>' + (ok === all ? '' : '答錯的，理由再看一次就好。') + B.rich(b.z) + '<div class="btnrow kgo"><a class="tbtn" href="考古題.html#room">去申論教室，看完整的六步</a></div></div>'; } }) + '</div>';
+      html(c.id, b, ALL, { blank: c.blank, end: function (ok, all) { return '<div class="fb ' + (ok === all ? 'ok"><b>全部答對，這一招會了！' : 'mid"><b>練完了，答對 <span class="nw">' + ok + '／' + all + '。</span>') + '</b>' + (ok === all ? '' : '答錯的，理由再看一次就好。') + B.rich(b.z) + '<div class="btnrow kgo"><a class="tbtn" href="考古題.html#room">去申論教室，看完整的六步</a></div></div>'; } }) + '</div>';
   }
 
   /* ---- 按了什麼 ---- */

@@ -19,13 +19,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=15"></script>
-<script src="prefs.js?v=15"></script>
+<script src="lock.js?v=16"></script>
+<script src="prefs.js?v=16"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=15">
-<link rel="stylesheet" href="law.css?v=15">
+<link rel="stylesheet" href="ui.css?v=16">
+<link rel="stylesheet" href="law.css?v=16">
 </head>
 <body data-sj="blue">
 <header><div class="wrap">
@@ -35,6 +35,11 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
 </div></header>
 <main><div class="wrap ab" data-c="blue">
   <div class="hello"><span id="xie"></span><p class="bal">每一樣東西從哪裡來，我都查過、記下來了。</p></div>
+
+  <section class="blk card" id="log">
+    <h2>更新紀錄</h2>
+    <div id="logB"></div>
+  </section>
 
   <section class="blk card">
     <h2>東西從哪裡來</h2>
@@ -88,10 +93,26 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   </section>
 </div></main>
 <footer><div class="wrap"><p><a href="index.html">回法律學習</a></p></div></footer>
-<script src="cast.js?v=15"></script>
-<script src="store.js?v=15"></script>
+<script src="cast.js?v=16"></script>
+<script src="store.js?v=16"></script>
+<script src="log.js?v=16"></script>
+<script>
+/* 更新紀錄：最新的一版直接看，以前的收起來。看過以後，首頁就不再提醒（law_ver） */
+(function () {
+  var KIND = [['add', '新增'], ['fix', '修正'], ['chg', '調整'], ['del', '刪除']], L = window.LOG, S = window.STORE;
+  function item(x) { return '<li>' + (typeof x === 'string' ? x : '<a href="' + x[1] + '">' + x[0] + '</a>') + '</li>'; }
+  function one(r) {
+    return '<div class="lg"><h3>版本 ' + r.v + '<small>' + r.d + '</small></h3><p>' + r.h + '</p><dl>' + KIND.map(function (k) {
+      return r[k[0]] ? '<div class="lg-' + k[0] + '"><dt>' + k[1] + '</dt><dd><ul>' + r[k[0]].map(item).join('') + '</ul></dd></div>' : '';
+    }).join('') + '</dl></div>';
+  }
+  document.getElementById('logB').innerHTML = one(L[0]) + '<details class="more"><summary>以前的 ' + (L.length - 1) + ' 版</summary>' + L.slice(1).map(one).join('') + '<p class="told">第 1、2 版是上線以前的測試，沒有公開。</p></details>';
+  function seen() { if (location.hash === '#log') S.set('law_ver', { v: L[0].v, d: 0 }); }
+  seen(); addEventListener('hashchange', seen);
+})();
+</script>
 <script>document.getElementById('xie').outerHTML = CAST.xie({ f: 'smug', p: 'lens' }); document.getElementById('xie2').outerHTML = CAST.xie({ f: 'happy', p: 'box' });</script>
-<script src="backup.js?v=15"></script>
-<script src="pwa.js?v=15" defer></script>
+<script src="backup.js?v=16"></script>
+<script src="pwa.js?v=16" defer></script>
 </body>
 </html>

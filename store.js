@@ -6,6 +6,7 @@
      law_rev 錯題本　law_seen 每一題哪天看過（這兩個的格式寫在 review.js）　law_set 自選練習的設定（練習.html）
      law_kg {考古題的題號:選的}　law_kgset 上次在做哪一組（考古題.html）　law_kge {申論題:[自己打分時打勾的項目]}
      law_kgd {申論題、章、room:拆題和填句型的作答}（drill.js）　law_kgw {申論題:自己寫的字}　law_kgt 計時器，不跟著搬家（room.js）
+     law_ver {v 看過哪一版的更新紀錄, n 正在提醒哪一版, d 從哪一天開始提醒}，不跟著搬家（首頁、關於.html）
    STORE.get(名稱, 預設) / set(名稱, 值)
    STORE.getIn(名稱, 章, 預設) / setIn(名稱, 章, 值)    一章一格的紀錄；值給 undefined 就是刪掉
    STORE.find('intro-1')    { id, s 科目, c 章 }；還沒寫好的章回傳 null

@@ -92,6 +92,7 @@ a.cvr:active{transform:scale(.99)}
 .pr{display:flex;align-items:center;gap:12px;margin:11px 0 0;padding:9px 17px;min-height:54px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;line-height:1.5}
 .pr b{flex:none;font-size:1.1rem;font-weight:900}.pr span{flex:1;min-width:0;font-size:.95rem}
 .pr::after{content:"";flex:none;width:9px;height:9px;margin:0 3px 0 -3px;border:solid var(--sub);border-width:2.500px 2.500px 0 0;transform:rotate(45deg)}
+.upd{display:flex;align-items:center;gap:10px;margin:11px 0 0;padding:7px 17px;min-height:46px;border-radius:14px;background:var(--amber-b);color:var(--ink);text-decoration:none;line-height:1.5}.upd b{flex:none;font-weight:900;color:var(--amber)}.upd span{flex:1;min-width:0;font-size:.95rem;font-weight:700}.upd::after{content:"";flex:none;width:9px;height:9px;margin:0 3px 0 -3px;border:solid var(--amber);border-width:2.500px 2.500px 0 0;transform:rotate(45deg)}
 .pr i{flex:none;min-width:1.900em;height:1.900em;padding:0 .5em;border-radius:1em;background:#d42a1c;color:#fff;font-style:normal;font-weight:900;line-height:1.900em;text-align:center}
 .toc{padding-bottom:34px}
 
@@ -460,7 +461,7 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 /* 申論題 */
 .kgx li a,.kgx p a:not(.tbtn),.card>p a:not(.tbtn):not(.lkl){color:var(--blue);font-weight:700}
 .kgc{display:flex;align-items:center;gap:13px;margin:0 0 10px;padding:13px;color:var(--ink);text-decoration:none;line-height:1.6}
-.kgc .pic{flex:none;width:98px;border-radius:12px;background:var(--cb);overflow:hidden}.kgc .pic svg{display:block;width:100%;height:auto}
+.kgc .pic{flex:none;width:98px;border-radius:12px;background:var(--cb);overflow:hidden}.kgc .pic svg{display:block;width:100%;max-width:none;height:auto;margin:0}
 .kgc .tx{flex:1;min-width:0}.kgc small{display:block;font-size:.86rem;color:var(--sub)}.kgc b{display:block;font-size:1.16rem;font-weight:900;line-height:1.5}
 .kgc em{display:block;margin-top:3px;font-style:normal;font-size:.88rem;font-weight:700;color:var(--c)}
 .kge{margin:10px 0 12px}.ekq p{margin:9px 0 0;line-height:1.95}
@@ -589,7 +590,7 @@ u.dr-u{display:inline-block;min-width:3.600em;margin:0 3px;border-bottom:2px sol
 .pen-w>em{margin-left:auto;padding:1px 13px;border-radius:999px;color:var(--card);font-style:normal;font-size:.88rem;font-weight:800}
 .pen-w.no>em{background:var(--no)}.pen-w.ok>em{background:var(--ok)}.pen-w.ok{margin-top:24px}
 .card .pen-p>p{margin:0}.pen-p s{padding-bottom:1px;border-bottom:2.500px solid var(--no);text-decoration:none}.pen-p sup{margin-left:1px;color:var(--no);font:900 .78rem/1 system-ui,sans-serif}
-.pen-r{margin:11px 0 0;padding:0;list-style:none;counter-reset:pen;color:var(--no);font-weight:700}
+.pen-r{margin:11px 0 0;padding:0;list-style:none;counter-reset:pen;color:var(--no);font-weight:700}.pen-r .hl{color:var(--ink)}
 .card .pen-r li{position:relative;margin:0 0 5px;padding-left:1.500em;line-height:1.65;counter-increment:pen}.pen-r li::before{content:counter(pen);position:absolute;left:0;font-weight:900}
 .pen-p h4{margin:0 0 5px;font-size:1.06rem;font-weight:900;line-height:1.75}
 .card .pen-p>.pen-s{display:flex;gap:10px;margin:0 0 7px;line-height:1.850}.pen-s>i{align-self:flex-start;margin-top:.24em;font-family:system-ui,"Microsoft JhengHei",sans-serif}.pen-s>span{flex:1;min-width:0}
@@ -630,3 +631,11 @@ u.dr-u{display:inline-block;min-width:3.600em;margin:0 3px;border-bottom:2px sol
 .wr-c textarea:focus{outline:1px solid var(--focus);outline-offset:-1px}
 .wr-c textarea[readonly]{margin-top:10px}
 #wrC{margin-top:8px}#wrC>b{color:var(--ink)}#wrC.over,#wrC.over>b{color:var(--no)}
+
+/* ── 關於頁的更新紀錄：一版一塊，新增、修正、調整、刪除各一種顏色 ── */
+.lg h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:0;font-size:1.1rem;font-weight:900}.lg h3 small{color:var(--sub);font-size:.85rem;font-weight:700}
+.ab .lg>p{margin:0 0 8px}.lg dl{margin:0;display:grid;gap:7px}.lg dl>div{display:flex;gap:10px;align-items:flex-start}
+.lg dt{flex:none;margin:.12em 0 0;padding:0 .6em;border-radius:7px;font-size:.85rem;font-weight:900;line-height:1.75}.lg dd{flex:1;min-width:0;margin:0}
+.lg dd ul{margin:0;padding:0!important;list-style:none}.lg dd li{margin:0;line-height:1.65}.lg dd li+li{margin-top:4px}
+.lg-add dt{background:var(--teal-b);color:var(--teal)}.lg-fix dt{background:var(--coral-b);color:var(--coral)}.lg-chg dt{background:var(--blue-b);color:var(--blue)}.lg-del dt{background:var(--soft);color:var(--sub)}
+#logB .more .lg{margin:18px 0 0}#logB .more .told{margin:18px 0 0}

@@ -138,7 +138,7 @@
   }
   function next(id) { var p = passed(id), k = STAGE.filter(function (s) { return !p[s[0]]; })[0]; return k ? k[0] : 'ans'; }
   /* 一關做完：全對、有錯，各說各的話 */
-  function won(t, good, bad, to, b) { return function (ok, all) { var y = ok === all; return '<div class="done card">' + K.xie(y ? { f: 'happy', p: 'stamp' } : { f: 'smile', p: 'book' }) + '<div class="tx"><b>' + t + (y ? '，全部答對！' : '做完了，答對 ' + ok + '／' + all + '。') + '</b>' + (y ? good : bad) + '<div class="act"><a class="gobtn" href="#essay-' + to + '">' + b + '</a></div></div></div>'; }; }
+  function won(t, good, bad, to, b) { return function (ok, all) { var y = ok === all; return '<div class="done card">' + K.xie(y ? { f: 'happy', p: 'stamp' } : { f: 'smile', p: 'book' }) + '<div class="tx"><b>' + t + (y ? '，全部答對！' : '做完了，答對 <span class="nw">' + ok + '／' + all + '。</span>') + '</b>' + (y ? good : bad) + '<div class="act"><a class="gobtn" href="#essay-' + to + '">' + b + '</a></div></div></div>'; }; }
   function asked(x, open) { return '<details class="card more wr-q"' + (open ? ' open' : '') + '><summary>看題目</summary><div class="ekq">' + x.q.map(function (s) { return '<p>' + KG.raw(s) + '</p>'; }).join('') + '</div></details>'; }
 
   function stage(id, k) {

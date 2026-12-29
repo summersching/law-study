@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=15"></script>
-<script src="prefs.js?v=15"></script>
+<script src="lock.js?v=16"></script>
+<script src="prefs.js?v=16"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=15">
-<link rel="stylesheet" href="law.css?v=15">
+<link rel="stylesheet" href="ui.css?v=16">
+<link rel="stylesheet" href="law.css?v=16">
 </head>
 <body data-sj="amber">
 <header><div class="wrap">
@@ -39,19 +39,21 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p>這裡的內容是學習用，不是法律意見。遇到自己的案子，請找律師或法律扶助。</p>
   <p>條文都是台灣現行的法律，引自法務部<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>；考古題來自<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考選部</a>。案例、白話、圖、練習題和詳解都是自己寫、自己畫的，案例的人物和情節是虛構的。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
+  <p><a href="關於.html#log" id="verNow">更新紀錄</a></p>
   <p><button type="button" class="lockb" id="lockNow" hidden>上鎖</button></p>
 </div></footer>
-<script src="law_text.js?v=15"></script>
-<script src="terms.js?v=15"></script>
-<script src="cast.js?v=15"></script>
-<script src="figs.js?v=15"></script>
-<script src="blocks.js?v=15"></script>
-<script src="sheet.js?v=15"></script>
-<script src="jy_intro.js?v=15"></script>
-<script src="kg_data.js?v=15"></script>
-<script src="store.js?v=15"></script>
-<script src="review.js?v=15"></script>
-<script src="pwa.js?v=15" defer></script>
+<script src="law_text.js?v=16"></script>
+<script src="terms.js?v=16"></script>
+<script src="cast.js?v=16"></script>
+<script src="figs.js?v=16"></script>
+<script src="blocks.js?v=16"></script>
+<script src="sheet.js?v=16"></script>
+<script src="jy_intro.js?v=16"></script>
+<script src="kg_data.js?v=16"></script>
+<script src="store.js?v=16"></script>
+<script src="review.js?v=16"></script>
+<script src="log.js?v=16"></script>
+<script src="pwa.js?v=16" defer></script>
 <script>
 /* index.html — 首頁：獬獬打招呼、開始／接著讀、練習、書架（13 科）、每日一則
    寫好新的一科：在 BOOK 那一筆加 go:'講義.html#…'，書上就會掛「可以讀了」。 */
@@ -99,6 +101,17 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
 
   function one() { return '<a class="pr" href="講義.html#one"><b>考前一頁</b><span>重點、數字、口訣，一次看完</span></a>'; }
 
+  /* ---- 剛更新：以前來過的人，換了新版才提醒。點進去看過，或提醒了三天，就不再出現 ---- */
+  function fresh() {
+    var L = window.LOG[0], o = S.get('law_ver', null), day = window.REV.day();
+    if (o && !(o.v >= 0)) o = null;
+    if (!o && !['law_last', 'law_stamp', 'law_quiz', 'law_kg', 'law_rev'].some(function (k) { return S.get(k, null); })) o = { v: L.v, d: 0 };   /* 第一次來 */
+    else if (!o || o.v < L.v && o.n !== L.v) o = { v: o ? o.v : 0, n: L.v, d: day };
+    if (o.v < L.v && day - o.d >= 3) o = { v: L.v, d: 0 };
+    S.set('law_ver', o);
+    return o.v < L.v ? '<a class="upd" href="關於.html#log"><b>剛更新</b><span>版本 ' + L.v + '：' + L.h + '</span></a>' : '';
+  }
+
   /* ---- 書架 ---- */
   function shelf(from, to, extra) {
     return '<div class="shelf">' + BOOK.slice(from, to).map(function (b, i) {
@@ -125,7 +138,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
       '<div class="btnrow">' + (d.law ? '<button type="button" class="tbtn" data-law="' + d.law + '">看原文和白話</button>' : '') + '<button type="button" class="tbtn" data-next>換一則</button></div></div>';
   }
 
-  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() + drill() + past() + one() +
+  document.getElementById('main').innerHTML = '<div class="wrap hm">' + hello() + fresh() + drill() + past() + one() +
     '<div class="sub"><h2>每日一則</h2><p>' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日，每天換一則，一分鐘讀完。</p></div><div id="daily" aria-live="polite">' + daily() + '</div>' +
     '<div class="sub"><h2>書架</h2><p>一共 13 科，照這個順序一本一本開。點書背，看那一科在講什麼。</p></div>' + shelf(0, 7) + shelf(7, 13, K.nap()) + '</div>';
 
@@ -135,6 +148,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     var b = BOOK[+t.dataset.bk];
     window.SHEET.open(b.n, '<p>' + b.d + '</p><div class="eg"><i>例</i><span>' + b.e + '</span></div><p class="told">這一本還在寫。先讀《法學入門》，後面會輕鬆很多。</p>');
   });
+  document.getElementById('verNow').textContent = '版本 ' + window.LOG[0].v + '：這一版更新了什麼';
   var lk = document.getElementById('lockNow');
   if (window.APPLOCK && window.APPLOCK.enabled()) { lk.hidden = false; lk.onclick = function () { window.APPLOCK.lock(); }; }
 })();
