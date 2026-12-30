@@ -60,8 +60,7 @@
     for (i = n - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; j = (h >>> 16) % (i + 1); t = l[i]; l[i] = l[j]; l[j] = t; }
     return l;
   }
-  /* 「第 208 條」「3 月」不要從中間斷行 */
-  function nb(s) { return E(s).replace(/(第|之) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0').replace(/(條(?:之\u00a0\d+)?)第/g, '$1<wbr>第'); }
+  var nb = B.nb;   /* 「第 208 條」「3 月」不要從中間斷行 */
   function fb(ok, w, i, x) { return '<div class="fb ' + (ok ? 'ok' : 'bad') + '" tabindex="-1" role="status"><b>' + (x.grave ? (ok ? '答對了。' : '答錯了，看看理由。') : (ok ? WIN : LOSE)[i % 3]) + '</b>' + B.rich(w) + '</div>'; }
 
   /* ---- 圈線索 ---- */

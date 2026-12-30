@@ -98,8 +98,7 @@
   /* 列表上要顯示的分數：題目還沒載入，用存在目錄裡的配分算 */
   function sum(id, got) { return D.es[id].g.reduce(function (v, n, i) { return v + (got.indexOf(i) >= 0 ? n : 0); }, 0); }
   function say(p) { return !p ? '寫到了就打勾。' : p < 40 ? '先把漏掉的爭點補起來，過兩天再寫一次。' : p < 60 ? '骨架有了，再把兩邊的說法和理由補上。' : p < 80 ? '主要的爭點都有寫到，接下來練把理由寫清楚。' : '幾乎都寫到了，獬獬收起角，點點頭。'; }
-  /* 「第 208 條」不要從中間斷行（不做連結的地方用） */
-  function nb(s) { return E(s).replace(/(第|之) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0').replace(/(條(?:之\u00a0\d+)?)第/g, '$1<wbr>第'); }
+  var nb = B.nb;   /* 不做連結的地方用：「第 208 條」不要從中間斷行 */
   /* 條文按鈕，照法律分組；名稱只寫一次 */
   function groups(l) {
     var k = [], g = {};
@@ -109,6 +108,12 @@
       return '<p class="lawg">' + E(n) + '</p><div class="chips">' + g[w].map(function (id) { return '<button type="button" class="tbtn" data-law="' + id + '" aria-label="' + E(B.cite(id)) + '">' + nb(B.cite(id).slice(n.length)) + '</button>'; }).join('') + '</div>';
     }).join('');
   }
+  /* 參考寫法大約幾個字（取到百位）。考選部抽樣看錄取的人，一題多半不到 3,000 字：比這個長的，提醒先寫分數多的 */
+  function size(x) {
+    function len(s) { return B.plain(s).replace(/\s/g, '').length; }
+    var n = Math.round(x.ans.reduce(function (v, a) { return a.p.reduce(function (u, p) { return u + len(p); }, v + len(a.h)); }, 0) / 100) * 100;
+    return '這份大約 ' + n.toLocaleString('en-US') + ' 字' + (n > 3000 ? '，考場上不一定寫得完：先寫分數多的。' : '。');
+  }
   /* 同一段，兩種寫法 */
   var TONE = { '爭點': 'purple', '規定': 'blue', '套用': 'amber', '結論': 'teal' };
   function pen(p, w) {
@@ -117,7 +122,7 @@
       return '<div class="blk card pen"><p class="pen-q" data-say="' + E('題目：' + p.q) + '"><b>題目</b>' + nb(p.q) + '</p>' +
         '<div class="pen-w no"><b>' + K.avatar('xie', 'mad') + '不及格版</b><em>先別急著下結論</em></div><div class="pen-p"><p data-say="' + E('不及格版：' + p.bad.replace(/[{}]/g, '')) + '">' + nb(p.bad).replace(/\{([^{}]*)([^{}])\}([，。；？！]?)/g, function (m, t, z, e) { i++; return '<s>' + t + '</s><span class="nw"><s>' + z + '</s><sup>' + i + '</sup>' + e + '</span>'; }) + '</p></div>' +
         '<ol class="pen-r">' + p.red.map(function (r) { return '<li data-say>' + B.rich(r) + '</li>'; }).join('') + '</ol>' +
-        '<div class="pen-w ok"><b>' + K.avatar('xie', 'happy') + '高分版</b><em>就是這樣</em></div><div class="pen-p"><h4 data-say>' + nb(p.h) + '</h4>' + p.s.map(function (r) { return '<p class="pen-s" data-c="' + TONE[r[0]] + '" data-say="' + E(r[0] + '。' + B.plain(r[1])) + '"><i>' + r[0] + '</i><span>' + B.rich(r[1]) + '</span></p>'; }).join('') + '</div></div>';
+        '<div class="pen-w ok"><b>' + K.avatar('xie', 'happy') + '高分版</b><em>就是這樣</em></div><div class="pen-p"><h4 data-say>' + B.words(nb(p.h)) + '</h4>' + p.s.map(function (r) { return '<p class="pen-s" data-c="' + TONE[r[0]] + '" data-say="' + E(r[0] + '。' + B.plain(r[1])) + '"><i>' + r[0] + '</i><span>' + B.rich(r[1]) + '</span></p>'; }).join('') + '</div></div>';
     });
   }
   function essay(id, got, bal) {
@@ -135,7 +140,7 @@
         '<div class="sub" id="e-two"><h2>有爭議，兩邊都要寫</h2><p>寫完兩邊，一定要選一邊，再說為什麼。</p></div>' + x.two.map(function (c) { return B.render(Object.assign({ t: 'cmp' }, c), {}); }).join('') +
         (x.pen ? '<div class="sub" id="e-pen"><h2>同一段，兩種寫法</h2><p>挑這一題的一小段，看看差在哪裡。</p></div>' + pen(x.pen, x.w) : '') +
         '<div class="blk card" id="e-plan"><h3>架構：標題就寫結論</h3><ol class="epl">' + x.ans.map(function (a) { return '<li><b data-say>' + B.rich(a.h) + '</b>' + li(a.k) + '</li>'; }).join('') + '</ol></div>' +
-        '<div class="blk card" id="e-ans"><h3>參考寫法</h3><p>自己寫完再打開，一段一段對。</p><div class="btnrow kgo"><button type="button" class="tbtn" data-ansall aria-pressed="false">全部打開</button></div>' + x.ans.map(function (a) { return '<details class="more"><summary>' + nb(a.h) + '</summary><div class="ans' + (/^（/.test(a.p[0]) ? ' e' : '') + '">' + a.p.map(function (s) { return '<p data-say>' + B.rich(s) + '</p>'; }).join('') + '</div></details>'; }).join('') +
+        '<div class="blk card" id="e-ans"><h3>參考寫法</h3><p>自己寫完再打開，一段一段對。' + size(x) + '</p><div class="btnrow kgo"><button type="button" class="tbtn" data-ansall aria-pressed="false">全部打開</button></div>' + x.ans.map(function (a) { return '<details class="more"><summary>' + nb(a.h) + '</summary><div class="ans' + (/^（/.test(a.p[0]) ? ' e' : '') + '">' + a.p.map(function (s) { return '<p data-say>' + B.rich(s) + '</p>'; }).join('') + '</div></details>'; }).join('') +
         (x.off ? '<p class="told">爭點參考考選部公布的 ' + id.slice(0, 3) + ' 年<a href="https://wwwc.moex.gov.tw/main/news/wfrmNews.aspx?kind=3&amp;menu_id=42&amp;news_id=' + x.off + '" target="_blank" rel="noopener">評分要點</a>，內容用自己的話寫。</p>' : '') +
         '<p class="warn">這是學習用的參考寫法，不是官方答案。選另一邊的說法，理由寫得清楚，一樣可以拿分。</p></div>' +
         '<div class="blk card kgp" id="e-score"><h3>自己打分</h3><p class="tot" role="status"><b>' + sc.n + '</b><span>／' + sc.all + ' 分</span><em>' + say(sc.n) + '</em></p>' + x.score.map(function (g, i) {

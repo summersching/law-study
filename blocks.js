@@ -8,6 +8,8 @@
    BLK.legend()            顏色說明
    BLK.soft(標題)          標題只在標點後面、「的」後面、「怎麼辦、從哪、與」前面換行，詞不會被切開（配合 CSS 的 word-break:keep-all）
    BLK.hsoft(標題)         小節的標題：詞的前面可以換行，不會把「？」單獨擠到下一行
+   BLK.words(HTML)         標題裡太長的一段，在詞和詞中間也可以換行
+   BLK.nb(字)              不做連結的地方：「第 208 條」不從中間換行
    BLK.question(x, ctx)    一題；x = { q 題目, i 作答紀錄的位置, n 第幾題, tag 換掉「第 n 題」, sub 題目下面多放的, note 理由下面多放的 }
    BLK.lessons(區塊們, ctx) 本章講義：把 les 和它後面的圖、表排成一節一節；區塊標 z:1 = 不屬於任何一節（條文對照、本章名詞）
    BLK.render(區塊, ctx)   一個區塊；ctx = { id 章代號, lv 1|2, quick, st 作答狀態, next 下一章代號（還沒寫就是空的）, note(x) 答完後理由下面多放的,
@@ -32,15 +34,33 @@
     return s.replace(/\*\*/g, '');
   }
   var DE = /的(?=[^，。、：；？！「」<&]{2})/g;
-  function soft(s) { return esc(s).replace(DE, '的<wbr>').replace(/(?!^)(怎麼辦|從哪|與|法律用語)/g, '<wbr>$1').replace(/第 ?\d+ ?(?:條(?:之 ?\d+)?|項|款)/g, '<span class="nw">$&</span>'); }   /* 「第 319 條之 4」不要從中間換行 */
+  var NW = '<x-n class="nw">$&</x-n>';   /* 不換行的一小段。不用 span：有些容器的樣式會管到裡面所有的 span，讓它自己佔一行 */
+  function soft(s) { return esc(s).replace(DE, '的<wbr>').replace(/(?!^)(怎麼辦|從哪|與|法律用語)/g, '<wbr>$1').replace(/第 ?\d+ ?(?:條(?:之 ?\d+)?|項|款)/g, NW); }   /* 「第 319 條之 4」不要從中間換行 */
+  /* 超過 9 個字、中間沒有標點的小標題，在詞和詞中間也可以換行（9 到 11 個字的，只有最窄的手機才會），「？」「、」才不會被擠到行首 */
+  var SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  function words(h) {
+    return !SEG ? h : h.replace(/<[^>]*>|[\u4e00-\u9fff]{9,}/g, function (m) {
+      if (m.charAt(0) === '<') return m;
+      return Array.from(SEG.segment(m)).reduce(function (o, x) { return o + (o && x.segment.length > 1 ? (m.length > 11 ? '<wbr>' : '<wbr class="sg">') : '') + x.segment; }, '');
+    });
+  }
   /* 小節的標題：窄手機在詞的前面換行，不要把「？」單獨擠到下一行 */
-  function hsoft(s) { return soft(plain(s)).replace(/(?!^)(怎麼(?!辦)|為什麼|什麼時候|差在|要聽|照什麼|結果|一定要|不一樣|也算|誰比較|會不會|才)/g, '<wbr>$1'); }
+  function hsoft(s) { return words(soft(plain(s)).replace(/(?!^)(怎麼(?!辦)|為什麼|什麼時候|差在|要聽|照什麼|結果|一定要|不一樣|也算|誰比較|會不會|才)/g, '<wbr>$1')); }
+  /* 不做連結的地方：「第 208 條」「3 月」不要從中間換行；下一個「第」的前面可以換行 */
+  function nb(s) { return esc(s).replace(/(第|之) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0').replace(/(條之\u00a0\d+)\u00a0(?=第)/g, '$1 ').replace(/([條項])(?=第)/g, '$1<wbr>'); }
+  /* 「第 273 條之 2」連成一塊；名稱長的，可以在「第」前面換行。cut 只有表格的格子才用：整塊放不下，才在那裡換行 */
+  function glue(m, n) {
+    m = m.replace(/ /g, '\u00a0');
+    if (n) m = m.replace('第', (m.length > 9 ? '<wbr>' : '<wbr class="cut">') + '第');
+    return m.replace(/條之.*$/, (n ? '' : '<wbr class="cut">') + NW);
+  }
   function links(h) {
     return h.replace(CITE, function (m, n, a, b, at) {
-      if (!n && (!DEF || at && OTHER.indexOf(h.charAt(at - 1)) >= 0)) return m;   /* 前面是「某某法」：那是沒收錄的法律，不要連錯 */
+      var only = b && m.length < 13 ? '<x-c>' + glue(m, n) + '</x-c>' : m;   /* 沒有收錄的條文：不做連結，一樣不從中間換行 */
+      if (!n && (!DEF || at && OTHER.indexOf(h.charAt(at - 1)) >= 0)) return only;   /* 前面是「某某法」：那是沒收錄的法律，不要連錯 */
       var id = (n ? LAWKEY[n] : DEF) + '-' + a + (b ? '-' + b : '');
-      return TEXT[id] && (n || id !== SELF) ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + (m.length > 9 ? m.replace(/^([^第]+)第/, '$1<wbr>第') : m) + '</a>' : m;   /* 名稱長的：窄手機可以在「第 n 條」前面換行 */
-    }).replace(/(<a class="lkl nb"[^>]*>[^<]*(?:<wbr>[^<]*)?<\/a>)([」』）》，。、：；？！]+)/g, '<span class="nw">$1$2</span>');   /* 後面的標點跟著走，不要自己跑到下一行 */
+      return TEXT[id] && (n || id !== SELF) ? '<a class="lkl' + (m.length < 13 ? ' nb' : '') + '" role="button" tabindex="0" data-law="' + id + '">' + glue(m, n) + '</a>' : only;
+    }).replace(/[「『（《]?(?:<a class="lkl nb"[^>]*>(?:(?!<\/a>).)*<\/a>|<x-c>(?:(?!<\/x-c>).)*<\/x-c>)[」』）》，。、：；？！]*/g, '<x-n class="lb">$&</x-n>');   /* 前後的括號、標點跟著走，不要自己跑到別行（樣式在 law.css 的 .lb） */
   }
   function rich(s) {
     s = links(esc(s));
@@ -51,7 +71,7 @@
         return TERMS[k] ? '<a class="term" role="button" tabindex="0" data-term="' + k + '">' + a + '</a>' : a;
       }).replace(/\{([要效但數]):([^{}]*)\}/g, function (m, k, t) { return '<span class="m m-' + MK[k] + '">' + t + '</span>'; });
     }
-    return s.replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/（[ㄅ-ㄩ˙ˊˇˋ ]+）|\d{3}-\d{4}/g, '<span class="nw">$&</span>')
+    return s.replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>').replace(/（[ㄅ-ㄩ˙ˊˇˋ ]+）|\d{3}-\d{4}/g, NW)
       .replace(/(第|之) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0');   /* 「第 2 條」「6 個月」不要在數字旁邊換行 */
   }
   function cite(id) {
@@ -60,7 +80,7 @@
     return LAWS[a.law].n + '第 ' + n[0] + ' 條' + (n[1] ? '之 ' + n[1] : '');
   }
   /* 關係圖的條號：標題就是那部法律才省略名稱，不然會出現兩個分不清楚的「第 12 條」 */
-  function leaf(id, h) { var n = LAWS[TEXT[id].law].n, s = cite(id).slice(n.length); return h === n ? s : n + '<wbr><span class="nw">' + s + '</span>'; }
+  function leaf(id, h) { var n = LAWS[TEXT[id].law].n, s = cite(id).slice(n.length); return h === n ? s : n + '<wbr><x-n class="nw">' + s + '</x-n>'; }
   function url(id) { var a = TEXT[id]; return 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=' + LAWS[a.law].pcode + '&flno=' + a.no; }
   function roc(d) { var p = d.split('-'); return '民國 ' + p[0] + ' 年 ' + (+p[1]) + ' 月 ' + (+p[2]) + ' 日'; }
 
@@ -132,7 +152,7 @@
   function charm(r) { return '<div><p class="cp" data-say="' + esc(r[0]) + '">' + r[0].split(/[、，]/).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + P(r[1]) + '</div>'; }
   function more(q, h) { return '<details class="more"><summary>' + q + '</summary>' + h + '</details>'; }
   function P(s, c) { return '<p data-say' + (c ? ' class="' + c + '"' : '') + '>' + rich(s) + '</p>'; }
-  function H(b) { return b.h ? '<h3 data-say>' + rich(b.h).replace(DE, '的<wbr>') + '</h3>' : ''; }
+  function H(b) { return b.h ? '<h3 data-say>' + words(rich(b.h).replace(DE, '的<wbr>')) + '</h3>' : ''; }
   /* 四步驟固定顏色：爭點紫、規定藍、套用橘、結論綠 */
   var STEP = { '爭點': 'purple', '抓爭點': 'purple', '規定': 'blue', '找規定': 'blue', '套用': 'amber', '結論': 'teal', '畫關係圖': 'coral' };
   function steps(s) {
@@ -179,7 +199,7 @@
       return '<div class="blk card">' + H(b) + '<table class="cmp"><thead><tr>' + b.c.map(function (x, i) { return '<th scope="col" class="k-' + b.cc[i] + '">' + rich(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         b.r.map(function (r) {
           return '<tr class="lab"><th colspan="' + n + '" data-say="' + esc(plain(r[0])) + '。' + r[1].map(function (t, i) { return esc(plain(b.c[i]) + '：' + plain(t)); }).join('。') + '">' + rich(r[0]) + '</th></tr>' +
-            '<tr>' + r[1].map(function (t, i) { return '<td class="k-' + b.cc[i] + '">' + rich(t).replace(/<span class="nw">(<a class="lkl(?:(?!<\/a>).)*<\/a>)、<\/span>(?=<(?:span class="nw"><)?a class="lkl)/g, '$1<br>').replace(/<\/a>、(?=<(?:span class="nw"><)?a class="lkl)/g, '</a><br>') + '</td>'; }).join('') + '</tr>';
+            '<tr>' + r[1].map(function (t, i) { return '<td class="k-' + b.cc[i] + '">' + rich(t).replace(/<\/a>、(<\/x-n>)?(?=(?:<x-n class="lb">)?<a class="lkl)/g, '</a>$1<br>') + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table>' + (b.note ? '<ul class="nt">' + b.note.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
     },
     egs: function (b) { return '<div class="blk card">' + H(b) + eg(b.eg) + eg(b.no, 1) + '</div>'; },
@@ -216,7 +236,7 @@
     ruling: function (b) {
       function row(t, h) { return '<dt>' + t + '</dt><dd>' + h + '</dd>'; }
       function S(s) { return '<span data-say>' + rich(s) + '</span>'; }
-      return '<div class="blk">' + (b.h ? '<h3 data-say>' + rich(b.h) + '</h3>' : '') + '<article class="card rul"><div class="rh"><b data-say>' + esc(b.no) + '</b><span>' + esc(b.d) + '</span></div><dl>' +
+      return '<div class="blk">' + H(b) + '<article class="card rul"><div class="rh"><b data-say>' + esc(b.no) + '</b><span>' + esc(b.d) + '</span></div><dl>' +
         row('爭點', S(b.q)) + row('結論', S(b.a)) + row('理由', '<ol>' + b.why.map(function (s) { return '<li data-say>' + rich(s) + '</li>'; }).join('') + '</ol>') + row('後來', S(b.aft)) + row('和這一章的關係', S(b.link)) +
         '</dl><p class="law-f" style="margin:0;padding:0 16px 14px">重點是自己整理的，不是原文。出處：' + b.src.map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>'; }).join('、') + '</p></article></div>';
     },
@@ -312,5 +332,5 @@
   }
 
   function render(b, c) { return R[b.t] ? R[b.t](b, c) : ''; }
-  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, hsoft: hsoft, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, lessons: lessons, ltoc: ltoc, lfoot: lfoot, score: score, done: done, types: Object.keys(R) };
+  window.BLK = { MK: MK, ABC: ABC, esc: esc, rich: rich, within: within, eg: eg, plain: plain, soft: soft, hsoft: hsoft, words: words, nb: nb, cite: cite, url: url, roc: roc, law: law, legend: legend, icon: icon, seal: seal, render: render, quizList: quizList, question: question, lessons: lessons, ltoc: ltoc, lfoot: lfoot, score: score, done: done, types: Object.keys(R) };
 })();

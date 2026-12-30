@@ -153,7 +153,8 @@
     return '<div class="wrap pg">' + h + '<div class="nx">' + (k === 'ans' ? '' : '<p class="again"><a class="tbtn" href="#room">忘了怎麼寫？去申論教室</a></p>') + '<a class="' + (k === 'ans' ? 'go wide' : 'tbtn') + '" href="#essay">回申論題</a></div></div>';
   }
 
-  /* ---- 自己寫 ---- */
+  /* ---- 自己寫：格子裡的提示、「放進骨架」的內容 ---- */
+  var HINT = { crim: '一、甲……，成立……罪（刑法第…條第…項）', crimp: '一、……，合法／不合法（刑事訴訟法第…條第…項）' };
   var BLANK = {
     crim: '一、甲＿＿＿＿，成立＿＿＿罪（刑法第＿條第＿項）\n（一）爭點：\n（二）規定：\n（三）套用：\n（四）結論：\n\n二、乙＿＿＿＿，成立＿＿＿罪（刑法第＿條第＿項）\n（一）爭點：\n（二）規定：\n（三）套用：\n（四）結論：\n\n三、結論\n甲：\n乙：\n',
     crimp: '一、＿＿＿＿，合法／不合法（刑事訴訟法第＿條第＿項）\n（一）爭點：\n（二）規定：\n（三）套用：\n（四）結論：\n\n二、＿＿＿＿，合法／不合法（刑事訴訟法第＿條第＿項）\n（一）爭點：\n（二）規定：\n（三）套用：\n（四）結論：\n\n三、結論\n1.\n2.\n'
@@ -165,7 +166,7 @@
   function write(id, x) {
     return '<div class="hello">' + K.xie({ f: 'stern', p: 'exam' }) + '<p class="bal">現在的考場是打字作答，所以這裡也用打的。不用一次寫完，寫的字會存在這台裝置裡。</p></div>' + asked(x, 1) +
       '<div class="card wr-c"><h3>計時：' + x.m + ' 分鐘</h3><p class="wr-t"><b id="wrT" role="timer">' + x.m + ':00</b><span id="wrN"></span></p><div class="btnrow kgo"><button type="button" class="gobtn" data-w="run">開始計時</button><button type="button" class="tbtn" data-w="zero">從頭計時</button></div></div>' +
-      '<div class="card wr-c"><h3><label for="wrX">寫在這裡</label></h3><textarea id="wrX" rows="14" maxlength="20000" placeholder="一、甲……，成立……罪（刑法第…條第…項）"></textarea><p class="told" id="wrC" aria-live="off"></p>' +
+      '<div class="card wr-c"><h3><label for="wrX">寫在這裡</label></h3><textarea id="wrX" rows="14" maxlength="20000" placeholder="' + HINT[x.k[0]] + '"></textarea><p class="told" id="wrC" aria-live="off"></p>' +
       '<div class="btnrow kgo"><button type="button" class="tbtn" data-w="bone">放進骨架</button><button type="button" class="tbtn" data-w="copy">複製</button><button type="button" class="tbtn" data-w="wipe">清掉</button></div><p class="told">想請人看，按「複製」就能貼給別人。</p></div>' +
       '<button type="button" class="go wide" data-w="done">寫好了，對答案</button><p class="told">寫在紙上也可以，寫完一樣按這裡。</p>';
   }

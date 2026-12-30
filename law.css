@@ -13,7 +13,10 @@
 .m-n{white-space:nowrap}.src .m-n,.legend .m-n{white-space:normal}
 @media (max-width:359px){.cmp td .m-n{white-space:normal}}   /* 最窄的手機：表格一格放不下「1 萬 5 千元以下」，讓它換行 */
 a.term{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1.500px;text-underline-offset:.28em;cursor:help}
-.lkl.nb{white-space:nowrap}td .lkl.nb,.lkl.nb wbr{white-space:normal}
+.lkl.nb,x-c,.lb{white-space:nowrap}.lkl.nb wbr{white-space:normal}.cut,wbr.sg{display:none}
+/* 表格的格子很窄：括號、條號、標點放在同一個小方塊，整塊一起換行；真的放不下，才在 .cut 的地方分成兩行 */
+td .lb{display:inline-block;white-space:normal}td .lkl.nb,td x-c{white-space:normal}td .cut{display:inline}
+@media (max-width:359px){.lb{display:inline-block;white-space:normal}.lkl.nb,x-c{white-space:normal}.cut{display:inline}main .who{gap:7px}main .who>span{padding-left:11px;padding-right:6px}}   /* 最窄的手機，對話那一欄比表格的格子還窄 */
 a.lkl{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin:0 0 16px;padding:9px 14px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:.88rem;line-height:1.6}
 
@@ -184,7 +187,7 @@ main h3,main h4{text-wrap:balance;word-break:keep-all}   /* 小標題：在標�
 
 /* ── 比較表：每一項一個小標，下面並排，手機不用左右滑 ── */
 .cmp{table-layout:fixed;border-collapse:separate;border-spacing:5px 0;margin:0 -5px;width:calc(100% + 10px)}
-.cmp thead th{padding:8px 4px;border-radius:11px;font-size:1.02rem;font-weight:900;line-height:1.4;color:#fff}
+.cmp thead th{padding:8px 4px;border-radius:11px;font-size:1.02rem;font-weight:900;line-height:1.4;color:#fff}.cmp thead .lkl{color:inherit}
 .cmp thead .k-teal{background:var(--teal-f)}.cmp thead .k-blue{background:var(--blue-f)}.cmp thead .k-purple{background:var(--purple-f)}.cmp thead .k-coral{background:var(--coral-f)}.cmp thead .k-amber{background:var(--amber-f)}
 .cmp .lab th{padding:12px 4px 4px;text-align:left;font-size:.88rem;font-weight:800;line-height:1.4}
 .cmp td{padding:8px 9px;border-radius:9px;vertical-align:top;font-size:.94rem;line-height:1.55;color:var(--ink)}
@@ -265,10 +268,10 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .tip{counter-increment:tip}
 .tip .pill::before{content:"第 " counter(tip) " 招";align-self:stretch;margin:-1px 10px -1px -11px;padding:1px 11px;background:#1f1b2e;color:#ffd43b;font-weight:900}
 .stp{margin:13px 0 0;padding:0;list-style:none}
-.stp li{display:flex;gap:11px;margin:0 0 10px}
+.stp li{display:flex;flex-wrap:wrap;gap:5px 11px;margin:0 0 10px}   /* 太窄的時候，標籤在上面、文字在下面 */
 .stp .sl{flex:none;width:4.500em;text-align:center;align-self:flex-start;padding:3px 0;border-radius:9px;background:var(--cf);color:#fff;font-size:.9rem;font-weight:800;line-height:1.6}
 .s-purple{--cf:var(--purple-f)}.s-blue{--cf:var(--blue-f)}.s-amber{--cf:var(--amber-f)}.s-teal{--cf:var(--teal-f)}.s-coral{--cf:var(--coral-f)}
-.stp .st1{flex:1;min-width:0;line-height:1.75}
+.stp .st1{flex:1 1 10em;min-width:0;line-height:1.75}
 .q1+.fg{margin-top:12px}
 .q1{padding:12px 15px;border-radius:13px;background:var(--cb)}
 .more{margin:13px 0 0}
@@ -392,7 +395,7 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .mvin th,.mvin td{padding:6px 4px;text-align:left;font-weight:800}.mvin thead th{font-size:.88rem;color:var(--sub)}.mvin tbody th{font-weight:700;color:var(--sub)}.mvin td+td,.mvin thead th:last-child{color:var(--blue)}
 .mvin .told{margin:9px 0 13px}.mvin .tbtn{background:var(--card)}.fb .btnrow{margin:9px 0 3px!important}
 /* 最窄的手機：條號可以在「第 n 條」前面換行，不然括號、冒號會被擠到下一行開頭 */
-@media (max-width:350px){.lkl.nb{white-space:normal}.hello .stk{width:100px}.nums,.fork,.tree .bs{grid-template-columns:1fr}.tree .bs::before,.tree .bs::after{display:none}.tree .bs{margin-top:10px}.tree .n3 .br:nth-child(3){grid-template-columns:1fr}.hd>.stk{width:84px}}
+@media (max-width:350px){wbr.sg{display:inline}.hello .stk{width:100px}.nums,.fork,.tree .bs{grid-template-columns:1fr}.tree .bs::before,.tree .bs::after{display:none}.tree .bs{margin-top:10px}.tree .n3 .br:nth-child(3){grid-template-columns:1fr}.hd>.stk{width:84px}}
 
 /* ── 考古題 ── */
 .kask{display:inline-block;margin:2px 0 0!important;padding:3px 13px;border-radius:10px;background:var(--cb);font-weight:700;line-height:1.7}
