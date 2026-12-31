@@ -150,7 +150,7 @@
   }
   /* 口訣：一個字一個字的直排籤 */
   function charm(r) { return '<div><p class="cp" data-say="' + esc(r[0]) + '">' + r[0].split(/[、，]/).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + P(r[1]) + '</div>'; }
-  function more(q, h) { return '<details class="more"><summary>' + q + '</summary>' + h + '</details>'; }
+  function more(q, h) { return '<details class="more"><summary><span>' + q + '</span></summary>' + h + '</details>'; }
   function P(s, c) { return '<p data-say' + (c ? ' class="' + c + '"' : '') + '>' + rich(s) + '</p>'; }
   function H(b) { return b.h ? '<h3 data-say>' + words(rich(b.h).replace(DE, '的<wbr>')) + '</h3>' : ''; }
   /* 四步驟固定顏色：爭點紫、規定藍、套用橘、結論綠 */
@@ -220,7 +220,7 @@
     tip: function (b, c) { return '<div class="blk card tip"><span class="pill">' + esc(b.k) + '</span>' + H(b) + P(b.x) + eg(b.eg) + (c.quick ? '' : eg(b.no, 1)) + '</div>'; },
     demo: function (b) {
       return '<div class="blk card"><span class="pill">例題</span>' + H(b) + P(b.q, 'q1') + steps(b.s) +
-        (b.more ? '<details class="more"><summary>' + rich(b.more.q) + '</summary>' + P(b.more.a) + '</details>' : '') + '</div>';
+        (b.more ? '<details class="more"><summary><span>' + rich(b.more.q) + '</span></summary>' + P(b.more.a) + '</details>' : '') + '</div>';
     },
     back: function (b, c) {
       var g = c.st.guess, o = c.guess && c.guess.o, m = '';
@@ -243,7 +243,7 @@
     essay: function (b) {
       return '<div class="blk card"><span class="pill">自編題</span>' + H(b) + P(b.q, 'q1') + (b.f ? FIGS.draw(b.f).replace('<svg ', '<svg aria-label="' + esc(b.alt) + '" ') : '') + steps(b.s) +
         '<details class="more"><summary>看參考擬答（先自己寫寫看）</summary><div class="ans">' + b.ans.map(function (s) { return P(s); }).join('') + '</div><p class="warn">自編題，擬答是學習用的參考寫法，不是官方答案。</p></details>' +
-        (b.vary ? '<details class="more"><summary>變化題：' + rich(b.vary.q) + '</summary>' + P(b.vary.a) + '</details>' : '') + '</div>';
+        (b.vary ? '<details class="more"><summary><span>變化題：' + rich(b.vary.q) + '</span></summary>' + P(b.vary.a) + '</details>' : '') + '</div>';
     },
     myth: function (b) {
       return '<div class="blk card">' + H(b) + '<div class="vd myth">' + b.l.map(function (r) { return duel('迷思', r[0], '真相', r[1]); }).join('') + '</div></div>';

@@ -20,13 +20,13 @@ addEventListener('error', function (e) {
 addEventListener('load', function () { if (!window.MISS) try { sessionStorage.removeItem('law_retry'); } catch (x) {} });
 </script>
 <script src="lock_config.js"></script>
-<script src="lock.js?v=17"></script>
-<script src="prefs.js?v=17"></script>
+<script src="lock.js?v=18"></script>
+<script src="prefs.js?v=18"></script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="ui.css?v=17">
-<link rel="stylesheet" href="law.css?v=17">
+<link rel="stylesheet" href="ui.css?v=18">
+<link rel="stylesheet" href="law.css?v=18">
 </head>
 <body data-sj="purple">
 <header><div class="wrap">
@@ -41,21 +41,21 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   <p>題目和選擇題的答案來自<a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx" target="_blank" rel="noopener">考選部考畢試題查詢平臺</a>。詳解、技巧和申論的寫法都是自己寫的，不是官方說法；條文以現行法為準，和考試那一年不一樣的地方會另外寫出來。</p>
   <p><a href="關於.html">關於這個網站：來源、授權、你的紀錄</a></p>
 </div></footer>
-<script src="law_text.js?v=17"></script>
-<script src="terms.js?v=17"></script>
-<script src="cast.js?v=17"></script>
-<script src="figs.js?v=17"></script>
-<script src="blocks.js?v=17"></script>
-<script src="sheet.js?v=17"></script>
-<script src="jy_intro.js?v=17"></script>
-<script src="kg_data.js?v=17"></script>
-<script src="store.js?v=17"></script>
-<script src="review.js?v=17"></script>
-<script src="tts.js?v=17"></script>
-<script src="kg.js?v=17"></script>
-<script src="drill.js?v=17"></script>
-<script src="room.js?v=17"></script>
-<script src="pwa.js?v=17" defer></script>
+<script src="law_text.js?v=18"></script>
+<script src="terms.js?v=18"></script>
+<script src="cast.js?v=18"></script>
+<script src="figs.js?v=18"></script>
+<script src="blocks.js?v=18"></script>
+<script src="sheet.js?v=18"></script>
+<script src="jy_intro.js?v=18"></script>
+<script src="kg_data.js?v=18"></script>
+<script src="store.js?v=18"></script>
+<script src="review.js?v=18"></script>
+<script src="tts.js?v=18"></script>
+<script src="kg.js?v=18"></script>
+<script src="drill.js?v=18"></script>
+<script src="room.js?v=18"></script>
+<script src="pwa.js?v=18" defer></script>
 <script>
 /* 考古題.html — 四個分頁和一題一題的畫面
    #（沒有）  選擇題：題目表      #essay 申論題　#tips 技巧　#trend 趨勢
@@ -184,7 +184,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
   function pc(a, b) { return Math.round(a / b * 100); }
   function bars() {
     var s = D.z.s.filter(function (x) { return x.k === SJ; })[0], max = s.t[0][1];
-    return '<p class="told tight">' + s.n + '五年 ' + s.all + ' 題，' + pc(s.not, s.all) + '% 問「錯的那一個」，' + pc(s.prac, s.all) + '% 寫明要照實務或大法官的說法。</p><ul class="tr">' + s.t.map(function (t, i) {
+    return '<p class="told tight">' + s.n + '五年 ' + s.all + ' 題，' + pc(s.not, s.all) + '% 問「錯的那一個」，' + pc(s.prac, s.all) + '% 寫明要照實務或大法官的說法。' + (s.d ? '另外 ' + B.rich(s.d) : '') + '</p><ul class="tr">' + s.t.map(function (t, i) {
       return '<li><button type="button" data-tr="' + i + '"><span class="a"><b>' + E(t[0]) + '</b><em>' + t[1] + ' 題</em></span><span class="b"><i style="width:' + (t[1] / max * 100).toFixed(1) + '%"></i></span></button></li>';
     }).join('') + '</ul>';
   }
@@ -255,7 +255,7 @@ addEventListener('load', function () { if (!window.MISS) try { sessionStorage.re
     if (d.redo) return redo(d.redo, setBy(d.set));
     if ('once' in d) { window.TTS.stop(); S.setIn('law_kg', NOW, undefined); play(NOW); return top0(); }
     if ('lucky' in d) { R.add('kg:' + NOW); t.closest('.rv').outerHTML = rev({ k: 'add', d: 1 }); return; }
-    if (d.sj) { SJ = d.sj; t.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); }); $('bars').innerHTML = bars(); return; }
+    if (d.sj) { SJ = d.sj; t.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === t); b.setAttribute('aria-pressed', b === t); }); window.SEGSHOW(t.parentNode); $('bars').innerHTML = bars(); return; }
     if (d.tr) return trendOf(+d.tr);
     if ('clue' in d) { var on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', on); t.textContent = on ? '收起線索' : '圈出線索'; $('e-q').classList.toggle('on', on); $('e-clue').hidden = !on; return; }
     if (d.jump) { var j = $(d.jump), far = Math.abs(j.getBoundingClientRect().top) > innerHeight * 1.5; return j.scrollIntoView({ block: 'start', behavior: far || calm.matches ? 'auto' : 'smooth' }); }

@@ -76,7 +76,7 @@
         (q.help ? '<div class="blk card kgx help">' + [].concat(q.help).map(function (s) { return '<p>' + B.rich(s) + '</p>'; }).join('') + '</div>' : '') +
         '<div class="blk card kgx">' + (q.l.length ? '<h3>用到的條文</h3><p class="told tight">點一下，看原文和白話。</p><div class="chips">' + q.l.map(function (l) { return '<button type="button" class="tbtn" data-law="' + l + '">' + B.cite(l) + '</button>'; }).join('') + '</div>' : '') +
         (e.length ? '<h3>同一個考點，也考過</h3><div class="chips">' + e.map(link).join('') + '</div>' : '') +
-        '<h3>再多看一點</h3><div class="chips">' + (ch ? '<a class="tbtn" href="講義.html#' + q.ch + '">講義第 ' + ch.c.no + ' 章：' + E(ch.c.t) + '</a>' : '') + '<a class="tbtn" href="' + url(id) + '" target="_blank" rel="noopener">官方試題（PDF）</a></div></div>';
+        '<h3>再多看一點</h3><div class="chips">' + (ch ? '<a class="tbtn" href="講義.html#' + q.ch + '">講義第 ' + ch.c.no + ' 章：' + E(ch.c.t) + '</a>' : '') + (q.u || []).map(function (u) { return '<a class="tbtn" href="' + E(u[1]) + '" target="_blank" rel="noopener">' + E(u[0]) + '</a>'; }).join('') + '<a class="tbtn" href="' + url(id) + '" target="_blank" rel="noopener">官方試題（PDF）</a></div></div>';
     });
   }
   function tip(k) {
@@ -147,7 +147,7 @@
           return '<h4><span>' + E(g.h) + '</span><small>' + sc.g[i][0] + '／' + sc.g[i][1] + '</small></h4><ul>' + g.i.map(function (r) { var y = got.indexOf(k) >= 0; return '<li><label class="' + (y ? 'y' : '') + '"><input type="checkbox" data-s="' + (k++) + '"' + (y ? ' checked' : '') + '><span>' + nb(B.plain(r[1])) + '</span><em>' + r[0] + ' 分</em></label></li>'; }).join('') + '</ul>';
         }).join('') + '<div class="btnrow kgo"><button type="button" class="tbtn" data-sclear>全部取消打勾</button></div><p class="told">配分是自己抓的，不是考選部的給分標準。</p></div>' +
         '<div class="blk card kgx"><h3>常見的失分</h3>' + li(x.lose) + '<h3>這題用到的寫法</h3><ol class="kst">' + x.use.map(function (u) { return '<li><b>' + E(D.e[u[0]].n) + '</b>：' + B.rich(u[1]) + '</li>'; }).join('') + '</ol><div class="chips"><a class="tbtn" href="#tips">看六招寫法</a></div></div>' +
-        '<div class="blk card kgx"><h3>換個條件，答案會變</h3>' + x.vary.map(function (v) { return '<details class="more"><summary>' + B.rich(v[0]) + '</summary><p>' + B.rich(v[1]) + '</p></details>'; }).join('') + '</div>' +
+        '<div class="blk card kgx"><h3>換個條件，答案會變</h3>' + x.vary.map(function (v) { return '<details class="more"><summary><span>' + B.rich(v[0]) + '</span></summary><p>' + B.rich(v[1]) + '</p></details>'; }).join('') + '</div>' +
         '<div class="blk card kgx"><h3>用到的條文</h3><p class="told tight">點一下，看原文和白話。</p>' + groups(x.l) +
         '<h3>引用的實務見解</h3><ul>' + x.r.map(function (r) { return '<li><a href="' + (/^http/.test(r[2]) ? E(r[2]) : r[2].indexOf('J:') ? E(B.url(x.w + '-' + r[2]).replace(/LawSingle\.aspx\?pcode=([A-Z]\d+)&flno=/i, 'LawSingleRela.aspx?PCODE=$1&FLNO=')) + '&amp;ty=J' : 'https://judgment.judicial.gov.tw/FJUD/data.aspx?ty=JD&amp;id=' + encodeURIComponent(r[2].slice(2))) + '" target="_blank" rel="noopener">' + E(r[0]) + '</a>：' + B.rich(r[1]) + '</li>'; }).join('') + '</ul><p class="told">重點是自己整理的，不是原文。連到全國法規資料庫，或司法院的網頁。查證日期：' + B.roc(x.c) + '。</p></div>';
     });

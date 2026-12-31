@@ -17,7 +17,7 @@
          guitar 電吉他（琴頸朝上）、clock 時鐘、sheet 一張文件、fw 煙火、hat 派對帽（和人物放在同一組）、
          cart 豆花三輪車（車頭朝左）、bowl 豆花碗、env 信封、lamp 紅綠燈、sling 手臂吊帶（和人物放在同一組）、
          tea 珍珠奶茶、tome 法律書、mitt 拳套、boxer 戴拳套的法律書、
-         nocar 禁止車輛的牌子、pram 嬰兒車（寶寶豆豆）、kick 電動滑板車、ambu 救護車、horse 馬、bike 腳踏車（或微型電動二輪車）、
+         nocar 禁止車輛的牌子、pram 嬰兒車（寶寶豆豆）、kick 電動滑板車、ambu 救護車、horse 馬、bike 腳踏車（或微型電動二輪車）、sweep 掃地機器人、
          boom 漫畫大字、burst 爆炸框、rays 放射線、speed 速度線、tone 網點
    外框一律深墨色 INK；整隻獬獬有白色貼紙邊（law.css 的 .stk），深色主題也看得清楚。 */
 (function () {
@@ -444,7 +444,15 @@
     return put(ink(wh(-38) + wh(38) + (e ? P('M-38 22H-6L6 6H26L18 -30', '', sw(12)) + P('M-38 22H-6L6 6H26L18 -30', '', 'stroke="' + c + '" ' + sw(6)) + P('M-32 -10H-4V12H-32Z', '#4a4560') + P('M-17 -7l-7 9h7l-4 8 12-11h-7l4-6Z', '#ffe45c', sw(1.4)) + P('M-38 -20H-4C0 -20 0 -12 -4 -12H-38C-44 -12 -44 -20 -38 -20Z', '#3a3347') + P('M18 -30L30 22M8 -36H28', '', sw(6)) + C(27, -22, 4.4, '#ffe45c', sw(2)) :
       P('M-38 22L-18 -8H20L0 22ZM-18 -8L0 22M38 22L18 -20', '', sw(8)) + P('M-38 22L-18 -8H20L0 22ZM-18 -8L0 22M38 22L18 -20', '', 'stroke="' + c + '" ' + sw(3.6)) + P('M-18 -8L-22 -18M-32 -20H-13', '', sw(6)) + P('M18 -20C18 -28 26 -30 32 -26', '', sw(5)) + C(0, 22, 6, '#fff', sw(2.4)) + P('M0 22L8 33M4 34h9', '', sw(3)))), x, y, s);
   }
+  /* ──────── 第 8 章的道具：掃地機器人 ──────── */
+  /* o.brow 被畫了眉毛、o.scar 有刮痕、o.off 沒開機；寬約 92、高約 50 */
+  function sweep(x, y, s, o) {
+    o = o || {};
+    return put(ink(P('M-41 15l-13 3M-42 20l-10 8M41 15l13 3M42 20l10 8', '', sw(3)) + P('M-46 -4V13C-46 34 46 34 46 13V-4Z', '#bcd9f2') + E(0, -4, 46, 17, '#fff') + E(0, -9, 16, 5, '#dfe9f5', sw(2.2)) + C(0, -9, 2.4, '#2fbf71', sw(1.4)) +
+      P('M-29 12C-13 20 13 20 29 12V20C13 28 -13 28 -29 20Z', '#2f2a44', sw(2.4)) + (o.off ? P('M-15 21h8M7 21h8', '', 'stroke="#7df0ff" ' + sw(2.6)) : E(-11, 20.5, 2.8, 3.4, '#7df0ff', NO) + E(11, 20.5, 2.8, 3.4, '#7df0ff', NO)) +
+      (o.brow ? P('M-23 1L-7 8M23 1L7 8', '', sw(5.4)) : '') + (o.scar ? P('M24 -14l9 5M21 -9l9 5', '', 'stroke="#e5392d" ' + sw(2.4)) : '')), x, y, s, o.r);
+  }
   window.CAST = { INK: INK, C: C, E: E, P: P, NO: NO, sw: sw, ink: ink, put: put, flip: flip, limb: limb, boom: boom, svg: svg,
     xie: xie, xieG: xieG, xHead: xHead, butt: butt, charge: charge, nap: nap, kid: kid, avatar: avatar, name: function (w) { return NAME[w] || w; }, tint: TINT,
-    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone, tea: tea, tome: tome, mitt: mitt, boxer: boxer, pup: pup, brick: brick, flame: flame, nocar: nocar, pram: pram, kick: kick, ambu: ambu, horse: horse, bike: bike };
+    wallet: wallet, wallet2: wallet2, bill: bill, idcard: idcard, bench: bench, cam: cam, lawbook: lawbook, scooter: scooter, dino: dino, carton: carton, notice: notice, phone: phone, guitar: guitar, clock: clock, sheet: sheet, fw: fw, hat: hat, cart: cart, bowl: bowl, env: env, lamp: lamp, sling: sling, star: star, burst: burst, rays: rays, speed: speed, tone: tone, tea: tea, tome: tome, mitt: mitt, boxer: boxer, pup: pup, brick: brick, flame: flame, nocar: nocar, pram: pram, kick: kick, ambu: ambu, horse: horse, bike: bike, sweep: sweep };
 })();

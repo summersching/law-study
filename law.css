@@ -277,6 +277,7 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .more{margin:13px 0 0}
 .more summary{display:flex;gap:10px;min-height:36px;padding:3px 0;font-weight:800;color:var(--c);cursor:pointer;line-height:1.7;list-style:none}
 .more summary::-webkit-details-marker{display:none}
+.more summary>span{flex:1;min-width:0}   /* 題目裡有粗體、條文連結時，不要被切成好幾欄 */
 .more summary::before{content:"";flex:none;width:8px;height:8px;margin:.62em 0 0 2px;border-right:2.500px solid;border-bottom:2.500px solid;transform:rotate(-45deg)}
 .more[open] summary::before{transform:rotate(45deg);margin-top:.5em}
 .more p{margin:6px 0 0}
@@ -377,10 +378,12 @@ details.law{padding:0 16px}details.law[open]{padding-bottom:14px}
 .sum li{position:relative;padding:5px 0 5px 38px;line-height:1.75;counter-increment:n}
 .sum li::before{content:counter(n);position:absolute;left:0;top:.4em;width:1.850em;height:1.850em;border-radius:50%;background:#ffd43b;color:#1f1b2e;text-align:center;font-size:.88rem;font-weight:900;line-height:1.850em}
 .sum li:nth-child(5n+2)::before{background:#9fe8cb}.sum li:nth-child(5n+3)::before{background:#a8d8ff}.sum li:nth-child(5n+4)::before{background:#d2c1ff}.sum li:nth-child(5n)::before{background:#ffb8ac}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(9.3rem,calc(50% - 5px)),1fr));gap:10px}   /* 兩欄；字放大到放不下時，自動變一欄 */
 .nums div{padding:12px 14px 13px;border-radius:15px;background:#ffd43b;color:#1f1b2e;font-size:.95rem;line-height:1.55}
 .nums div:nth-child(6n+2){background:#a8d8ff}.nums div:nth-child(6n+3){background:#9fe8cb}.nums div:nth-child(6n+4){background:#d2c1ff}.nums div:nth-child(6n+5){background:#ffc48a}.nums div:nth-child(6n){background:#fff}
 .nums b{display:block;font-size:1.5rem;font-weight:900;line-height:1.35}
+.nums .lkl{color:inherit}   /* 卡片是彩色的，連結跟著卡片的字色 */
+summary .hl{color:var(--ink)}   /* 深色主題：螢光筆上面的字要夠亮 */
 .mn .cp{display:flex;justify-content:center;gap:10px;margin:0}
 .mn .cp span{writing-mode:vertical-rl;padding:16px 9px 14px;border-radius:5px;background:#c8281d;color:#ffe9b5;font-family:"Noto Serif TC","Songti TC","DFKai-SB",serif;font-size:1.4rem;font-weight:800;line-height:1.35;letter-spacing:.14em;box-shadow:inset 0 0 0 2px #c8281d,inset 0 0 0 3px #f0c45c}
 .mn p{margin:11px 0 0;text-align:center;line-height:1.7}
